@@ -1,0 +1,29 @@
+Keyano
+Copyright (c) 2026 Darrin Lin and contributors.
+Original project code is provided under the MIT License (LICENSE).
+Third-party material remains under its respective license.
+
+Salamander Grand Piano v3: Alexander Holm, CC BY 3.0 Unported.
+15 MP3 samples from Tonejs/audio; files are unmodified. Playback may
+transpose, filter and envelope them. https://creativecommons.org/licenses/by/3.0/
+https://github.com/sfzinstruments/SalamanderGrandPiano
+https://github.com/Tonejs/audio/tree/master/salamander
+
+Bravura: Copyright (c) 2026 Steinberg Media Technologies GmbH,
+with Reserved Font Name "Bravura". SIL Open Font License 1.1.
+See src/fonts/Bravura-LICENSE.txt.
+
+Basic Pitch 1.0.1: Copyright 2022 Spotify AB, Apache 2.0.
+TensorFlow.js 3.21.0: Copyright Google LLC and contributors, Apache 2.0;
+TFJS Layers also includes MIT-licensed Keras-derived portions.
+See src/transcription/NOTICE.txt and licenses/web/ for retained notices,
+including bundled dependencies and WASM support libraries.
+
+PDF.js 4.10.38: Mozilla Foundation and contributors, Apache 2.0.
+PDF font files include Foxit (BSD-3-Clause) and Liberation (OFL-1.1).
+fflate 0.8.3: Copyright (c) 2020 Arjun Barrett, MIT.
+
+Full component inventory, license texts and source links are listed in
+THIRD_PARTY_NOTICES.md. Audiveris and its bundled Java runtime are not
+included in the static website; optional local OMR has separate terms.
+No endorsement by these authors or organizations is implied.

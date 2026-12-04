@@ -12,5 +12,11 @@
     "esbuild": "0.25.12",
     "fflate": "0.8.3",
     "pdfjs-dist": "4.10.38"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Darrin-Lin/keyano.git"
+  },
+  "homepage": "https://keyano.darrin.cc"
 }

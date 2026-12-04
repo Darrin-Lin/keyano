@@ -2,6 +2,10 @@
 name = "keylight"
 version = "0.2.0"
 edition = "2021"
+license = "MIT"
+description = "Keyano piano, score editor and practice app"
+repository = "https://github.com/Darrin-Lin/keyano"
+homepage = "https://keyano.darrin.cc"
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 [dependencies]

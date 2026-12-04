@@ -1,0 +1,243 @@
+[
+  {
+    "name": "@spotify/basic-pitch",
+    "version": "1.0.1",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      "licenses/web/spotify-basic-pitch-LICENSE"
+    ],
+    "licenseSha256": {
+      "licenses/web/spotify-basic-pitch-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs-backend-cpu",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git",
+      "directory": "tfjs-backend-cpu"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs-backend-wasm",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git",
+      "directory": "tfjs-backend-wasm"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs-backend-webgl",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs-converter",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git",
+      "directory": "tfjs-converter"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs-core",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git",
+      "directory": "tfjs-core"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs-data",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git",
+      "directory": "tfjs-data"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  {
+    "name": "@tensorflow/tfjs-layers",
+    "version": "3.21.0",
+    "license": "Apache-2.0 AND MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tensorflow/tfjs.git",
+      "directory": "tfjs-layers"
+    },
+    "licenseFiles": [
+      "licenses/web/tensorflow-Apache-2.0.txt",
+      "licenses/web/tensorflow-layers-LICENSE.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/tensorflow-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "licenses/web/tensorflow-layers-LICENSE.txt": "a79c269bc0e74de72571cea54c5f92ed74cbc6e8d1250a9fdb40357383d9dc4b"
+    }
+  },
+  {
+    "name": "@tonejs/midi",
+    "version": "2.0.28",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/Tonejs/Midi.git"
+    },
+    "licenseFiles": [
+      "licenses/web/tonejs-midi-LICENSE.md"
+    ],
+    "licenseSha256": {
+      "licenses/web/tonejs-midi-LICENSE.md": "6debbf1ddd278dcf5d8e7b6c42c7a827cb944943401fc37ee017e172bbccbaea"
+    }
+  },
+  {
+    "name": "array-flatten",
+    "version": "3.0.0",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/blakeembrey/array-flatten.git"
+    },
+    "licenseFiles": [
+      "licenses/web/array-flatten-LICENSE"
+    ],
+    "licenseSha256": {
+      "licenses/web/array-flatten-LICENSE": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25"
+    }
+  },
+  {
+    "name": "fflate",
+    "version": "0.8.3",
+    "license": "MIT",
+    "repository": "https://github.com/101arrowz/fflate",
+    "licenseFiles": [
+      "licenses/web/fflate-LICENSE"
+    ],
+    "licenseSha256": {
+      "licenses/web/fflate-LICENSE": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+    }
+  },
+  {
+    "name": "long",
+    "version": "4.0.0",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/dcodeIO/long.js.git"
+    },
+    "licenseFiles": [
+      "licenses/web/long-LICENSE"
+    ],
+    "licenseSha256": {
+      "licenses/web/long-LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    }
+  },
+  {
+    "name": "midi-file",
+    "version": "1.2.4",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/carter-thaxton/midi-file.git"
+    },
+    "licenseFiles": [
+      "licenses/web/midi-file-LICENSE.md"
+    ],
+    "licenseSha256": {
+      "licenses/web/midi-file-LICENSE.md": "fd9d36e800b506237769b003ca988319db06f585a9ebe27eb739a34f1be30d5f"
+    }
+  },
+  {
+    "name": "pdfjs-dist",
+    "version": "4.10.38",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/mozilla/pdf.js.git"
+    },
+    "licenseFiles": [
+      "licenses/web/pdfjs-dist-LICENSE"
+    ],
+    "licenseSha256": {
+      "licenses/web/pdfjs-dist-LICENSE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    }
+  },
+  {
+    "name": "seedrandom",
+    "version": "3.0.5",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/davidbau/seedrandom.git"
+    },
+    "licenseFiles": [
+      "licenses/web/seedrandom-LICENSE.txt"
+    ],
+    "licenseSha256": {
+      "licenses/web/seedrandom-LICENSE.txt": "35239de2e7f05b0ae7dd0f521f21cfb4045898973091b9331e1a044a3cf01e3b"
+    }
+  }
+]

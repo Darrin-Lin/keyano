@@ -18,3 +18,4 @@ src/score/zip.js linguist-generated=true
 
 # Preserve the upstream license verbatim, including its original spacing.
 src/score/LICENSE_LIBERATION.txt -whitespace
+licenses/web/* -text -whitespace

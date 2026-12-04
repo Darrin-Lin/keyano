@@ -3,8 +3,9 @@
 (() => {
   "use strict";
   const selector =
-    'button,summary,label.button,[role="button"],input:not([type="hidden"]):not([type="file"]),select';
+    'button,summary,a[aria-label],label.button,[role="button"],input:not([type="hidden"]):not([type="file"]),select';
   const help = {
+    sourceRepo: "在新分頁查看 Keyano 的 GitHub 原始碼、使用說明與問題回報。",
     record: "按音鍵逐拍編譜；Tab 輸入休止符，Backspace 刪除前一組音。",
     perform: "從目前位置開始，依練習設定預備，再核對音高與拍點。",
     play: "從目前位置播放；位置在曲尾時從曲首開始，並清除演奏評分。",

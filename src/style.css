@@ -2013,3 +2013,54 @@ button[aria-pressed="true"]:focus-visible {
   border-radius: 50%;
   background: currentColor;
 }
+
+/* Small source/attribution links stay outside the music workspace. */
+a.icon-button {
+  color: var(--ink, #171717);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+a.icon-button:hover {
+  background: #eee;
+}
+.site-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 14px 24px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.site-footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.credits-page main {
+  max-width: 760px;
+  padding: 32px 24px;
+  line-height: 1.7;
+}
+.credits-page h1 {
+  font-size: 24px;
+  margin: 24px 0 16px;
+}
+.credits-page h2 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+.credits-page a {
+  color: #222;
+  text-underline-offset: 3px;
+}
+.credits-page dt {
+  font-weight: 600;
+  margin-top: 16px;
+}
+.credits-page dd {
+  margin: 4px 0 0;
+}
+.credits-page li {
+  overflow-wrap: anywhere;
+}

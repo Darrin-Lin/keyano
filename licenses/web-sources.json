@@ -1,0 +1,87 @@
+[
+  {
+    "file": "tensorflow-Apache-2.0.txt",
+    "source": "https://github.com/tensorflow/tfjs/blob/tfjs-v3.21.0/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "tensorflow-layers-LICENSE.txt",
+    "source": "https://github.com/tensorflow/tfjs/blob/tfjs-v3.21.0/tfjs-layers/LICENSE",
+    "sha256": "a79c269bc0e74de72571cea54c5f92ed74cbc6e8d1250a9fdb40357383d9dc4b"
+  },
+  {
+    "file": "seedrandom-LICENSE.txt",
+    "source": "https://github.com/davidbau/seedrandom/blob/3.0.5/seedrandom.js",
+    "sha256": "35239de2e7f05b0ae7dd0f521f21cfb4045898973091b9331e1a044a3cf01e3b"
+  },
+  {
+    "file": "XNNPACK-LICENSE.txt",
+    "source": "https://github.com/google/XNNPACK/blob/5e8033a72a8d0f1c2b1f06e29137cc697c6b661d/LICENSE",
+    "sha256": "63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada"
+  },
+  {
+    "file": "FP16-LICENSE.txt",
+    "source": "https://github.com/Maratyszcza/FP16/blob/3c54eacb74f6f5e39077300c5564156c424d77ba/LICENSE",
+    "sha256": "17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf"
+  },
+  {
+    "file": "FXdiv-LICENSE.txt",
+    "source": "https://github.com/Maratyszcza/FXdiv/blob/b408327ac2a15ec3e43352421954f5b1967701d1/LICENSE",
+    "sha256": "7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3"
+  },
+  {
+    "file": "pthreadpool-LICENSE.txt",
+    "source": "https://github.com/Maratyszcza/pthreadpool/blob/545ebe9f225aec6dca49109516fac02e973a3de2/LICENSE",
+    "sha256": "57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a"
+  },
+  {
+    "file": "clog-LICENSE.txt",
+    "source": "https://github.com/pytorch/cpuinfo/blob/d5e37adf1406cf899d7d9ec1d317c47506ccb970/LICENSE",
+    "sha256": "3a1fcacb580eebdadcdaa7c2041acd36e800d88dd249ea71fff1c9f116bccfd9"
+  },
+  {
+    "file": "cpuinfo-LICENSE.txt",
+    "source": "https://github.com/pytorch/cpuinfo/blob/ed8b86a253800bafdb7b25c5c399f91bff9cb1f3/LICENSE",
+    "sha256": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70"
+  },
+  {
+    "file": "psimd-LICENSE.txt",
+    "source": "https://github.com/Maratyszcza/psimd/blob/072586a71b55b7f8c584153d223e95687148a900/LICENSE",
+    "sha256": "984ce1e0b8ee89d234e28b960381f240e03a07a8031f35012f9c3256f56964e2"
+  },
+  {
+    "file": "Emscripten-LICENSE.txt",
+    "source": "https://github.com/emscripten-core/emscripten/blob/3.1.23/LICENSE",
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+  },
+  {
+    "file": "Salamander-CC-BY-3.0.txt",
+    "source": "https://github.com/sfzinstruments/SalamanderGrandPiano/blob/3382bf9496bba2486f5ab0de55a264d1dfc38404/LICENSE",
+    "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76"
+  },
+  {
+    "file": "compiler-rt-LICENSE.txt",
+    "source": "https://github.com/emscripten-core/emscripten/blob/3.1.23/system/lib/compiler-rt/LICENSE.TXT",
+    "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+  },
+  {
+    "file": "musl-COPYRIGHT.txt",
+    "source": "https://github.com/emscripten-core/emscripten/blob/3.1.23/system/lib/libc/musl/COPYRIGHT",
+    "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+  },
+  {
+    "file": "libcxx-LICENSE.txt",
+    "source": "https://github.com/emscripten-core/emscripten/blob/3.1.23/system/lib/libcxx/LICENSE.TXT",
+    "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+  },
+  {
+    "file": "libcxxabi-LICENSE.txt",
+    "source": "https://github.com/emscripten-core/emscripten/blob/3.1.23/system/lib/libcxxabi/LICENSE.TXT",
+    "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+  },
+  {
+    "file": "libunwind-LICENSE.txt",
+    "source": "https://github.com/emscripten-core/emscripten/blob/3.1.23/system/lib/libunwind/LICENSE.TXT",
+    "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+  }
+]
