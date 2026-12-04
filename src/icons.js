@@ -8,6 +8,9 @@
       '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M5 8h14M5 12h14M5 16h14"/><path d="M5 8h14M5 12h14" stroke-width="3"/>',
     "score-file":
       '<path d="M14 2H5v20h14V7ZM14 2v5h5M8 11h8m-8 3h8m-8 3h8M11 10v8"/>',
+    "live-staff":
+      '<path d="M2 5h20M2 9h20M2 13h20M2 17h20M2 21h20M15 4v11"/><ellipse cx="12" cy="16" rx="3" ry="2" fill="currentColor"/>',
+    start: '<path d="M6 4v16m14-15-10 7 10 7Z"/>',
     previous: '<path d="m15 5-7 7 7 7"/>',
     next: '<path d="m9 5 7 7-7 7"/>',
     "audio-file": '<path d="M14 2H5v20h14V7ZM14 2v5h5M9 11v7m3-9v11m3-7v3"/>',

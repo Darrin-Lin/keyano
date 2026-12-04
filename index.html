@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Keylight 鋼琴練習室</title>
-    <link rel="stylesheet" href="src/fonts/font.css?v=20261204.3" />
-    <link rel="stylesheet" href="src/style.css?v=20261204.3" />
+    <link rel="stylesheet" href="src/fonts/font.css?v=20261204.4" />
+    <link rel="stylesheet" href="src/style.css?v=20261204.4" />
   </head>
   <body>
     <header>
@@ -27,15 +27,13 @@
           </dl>
           <h2>演奏與節拍器</h2>
           <p>
-            演奏模式先預備 8
-            拍，再核對音高、同拍和弦、起音與放開時機。錯音、漏音、拍點或長度不符會標紅，樂譜持續前進。休止符期間不應按鍵。預備拍預設發聲，音量可在設定調整；演奏中節拍聲由「節拍器」開關控制。BPM
+            演奏模式從目前位置開始，依練習設定預備後，再核對音高、同拍和弦、起音與放開時機。錯音、漏音、拍點或長度不符會標紅，樂譜持續前進。休止符期間不應按鍵。預備拍預設發聲，音量可在設定調整；演奏中節拍聲由「節拍器」開關控制。BPM
             以四分音符計，6/8 每次節拍聲為八分音符。
           </p>
           <h2>音色與練習設定</h2>
           <p>
             設定中可選 8
-            種音色並試聽；明亮度、殘響、起音、放音與力度可分別調整。練習可選雙手／左手／右手，並設定拍點誤差、放鍵核對和延遲補償。循環按鈕使用設定中的起迄拍數，每輪演奏都先預備
-            8 拍。
+            種音色並試聽；明亮度、殘響、起音、放音與力度可分別調整。練習可選雙手／左手／右手，並設定拍點誤差、放鍵核對和延遲補償。循環按鈕使用設定中的起迄拍數，每輪依設定重新預備。
           </p>
           <h2>三連音與匯出</h2>
           <p>
@@ -45,7 +43,9 @@
           </p>
           <h2>編輯</h2>
           <p>
-            點音符、樂譜空白處，或輸入「位置」拍數，再按錄音。新輸入覆蓋相同時間區間，保留區間前後內容。「曲尾」切回接續輸入；「復原／重做」可還原刪除、覆蓋及清空。未錄音時
+            點音符、樂譜空白處，或輸入「位置」拍數，指定錄音、播放與練習的起點。「曲首」回到第
+            0
+            拍。按錄音後，新輸入覆蓋相同時間區間，保留區間前後內容。「曲尾」切回接續輸入；「復原／重做」可還原刪除、覆蓋及清空。未錄音時
             Ctrl／⌘+Z 復原，Shift+Ctrl／⌘+Z 重做。Esc
             停止並關閉設定。作品會自動保存在此裝置；匯出專案可另存備份。
           </p>
@@ -248,6 +248,15 @@
               </div>
             </fieldset>
             <label
+              >練習預備拍<input
+                id="countInBeats"
+                type="number"
+                min="0"
+                max="32"
+                step="1"
+                value="8"
+            /></label>
+            <label
               >拍點容許誤差（ms）<input
                 id="tolerance"
                 type="number"
@@ -303,7 +312,8 @@
                 step=".01"
             /></label>
             <p class="setting-note">
-              循環演奏每輪預備 8 拍。延遲補償正值會把收到的按鍵時間往前移。
+              預備拍可設為 0–32 拍；0
+              直接開始。延遲補償正值會把收到的按鍵時間往前移。
             </p>
           </div>
           <div
@@ -484,7 +494,9 @@
             max="10000"
             step=".25"
             value="0"
-            aria-label="編輯位置（拍）" /></label
+            aria-label="編輯與播放起點（四分音符拍）" /></label
+        ><button id="fromStart" data-icon="start" aria-label="移至曲首">
+          曲首</button
         ><button id="toEnd" data-icon="end" aria-label="移至曲尾">曲尾</button
         ><span id="position">0.0 拍</span>
       </div>
@@ -606,6 +618,14 @@
             >
               鍵盤配置</button
             ><button
+              id="pitchPreviewToggle"
+              data-icon="live-staff"
+              aria-label="按音五線譜預覽"
+              aria-pressed="false"
+              title="獨立顯示目前按音在五線譜的位置"
+            >
+              按音預覽</button
+            ><button
               id="editKeys"
               data-icon="tune"
               aria-label="逐鍵自訂音高"
@@ -622,6 +642,18 @@
             </button>
           </div>
         </div>
+        <section
+          id="pitchPreview"
+          class="pitch-preview"
+          aria-label="按音五線譜預覽"
+          hidden
+        >
+          <div class="pitch-preview-heading">
+            <strong>按音位置</strong
+            ><output aria-live="polite" aria-atomic="true">按下音鍵預覽</output>
+          </div>
+          <svg role="img" aria-label="按音位置五線譜"></svg>
+        </section>
         <p id="placementHint" class="placement-hint" role="status"></p>
         <div class="keyboard-scroll">
           <div class="keyboard-bed">
@@ -898,21 +930,23 @@
         </div>
       </div>
     </dialog>
-    <script src="src/icons.js?v=20261204.3"></script>
-    <script src="src/tooltips.js?v=20261204.3"></script>
-    <script src="src/midi.js?v=20261204.3"></script>
-    <script src="src/practice.js?v=20261204.3"></script>
-    <script src="src/audio/sample-bank.js?v=20261204.3"></script>
-    <script src="src/audio.js?v=20261204.3"></script>
-    <script src="src/notation.js?v=20261204.3"></script>
-    <script src="src/music.js?v=20261204.3"></script>
-    <script src="src/musicxml.js?v=20261204.3"></script>
-    <script src="src/score-io.js?v=20261204.3"></script>
-    <script src="src/score-import.js?v=20261204.3"></script>
-    <script src="src/engraving.js?v=20261204.3"></script>
-    <script src="src/transcribe.js?v=20261204.3"></script>
-    <script src="src/keyboard-mapping.js?v=20261204.3"></script>
-    <script src="src/notation-ui.js?v=20261204.3"></script>
-    <script src="src/app.js?v=20261204.3"></script>
+    <script src="src/icons.js?v=20261204.4"></script>
+    <script src="src/tooltips.js?v=20261204.4"></script>
+    <script src="src/midi.js?v=20261204.4"></script>
+    <script src="src/practice.js?v=20261204.4"></script>
+    <script src="src/audio/sample-bank.js?v=20261204.4"></script>
+    <script src="src/audio.js?v=20261204.4"></script>
+    <script src="src/notation.js?v=20261204.4"></script>
+    <script src="src/music.js?v=20261204.4"></script>
+    <script src="src/musicxml.js?v=20261204.4"></script>
+    <script src="src/score-io.js?v=20261204.4"></script>
+    <script src="src/score-import.js?v=20261204.4"></script>
+    <script src="src/engraving.js?v=20261204.4"></script>
+    <script src="src/transcribe.js?v=20261204.4"></script>
+    <script src="src/keyboard-mapping.js?v=20261204.4"></script>
+    <script src="src/notation-ui.js?v=20261204.4"></script>
+    <script src="src/transport.js?v=20261204.4"></script>
+    <script src="src/live-notation.js?v=20261204.4"></script>
+    <script src="src/app.js?v=20261204.4"></script>
   </body>
 </html>

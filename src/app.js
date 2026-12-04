@@ -24,6 +24,8 @@
     loopStart: 0,
     loopEnd: 4,
     clickVolume: 0.5,
+    countInBeats: 8,
+    showPitchPreview: false,
     showLabels: false,
     showRoll: true,
     showTargets: true,
@@ -49,11 +51,14 @@
       loopEnd: [0.25, 10000],
       clickVolume: [0, 1],
       scoreZoom: [0.75, 1.5],
+      countInBeats: [0, 32],
     };
     for (const [k, [a, b]] of Object.entries(ranges))
       if (!Number.isFinite(out[k]) || out[k] < a || out[k] > b)
         out[k] = settingsDefaults[k];
     out.touch = Math.round(out.touch);
+    if (!Number.isInteger(out.countInBeats))
+      out.countInBeats = settingsDefaults.countInBeats;
     if (!PianoAudio.presets[out.wave]) out.wave = "felt";
     if (!["all", "left", "right"].includes(out.practiceHand))
       out.practiceHand = "all";
@@ -160,7 +165,10 @@
     practiceOrigin = 0,
     practiceRate = 1,
     practiceVersion = -1,
-    practiceEnd = 0;
+    practiceEnd = 0,
+    practiceStart = 0,
+    practiceCountIn = 8,
+    metroMusicOffset = 0;
   let metroOn = false,
     metroTimer = null,
     metroAnchor = 0,
@@ -273,6 +281,10 @@
       when,
     );
     voice.pitch = pitch;
+    voice.inputPreview = manual;
+    voice.previewPitch = mapped;
+    voice.previewHand = hand;
+    voice.previewHz = custom?.hz || hz || null;
     voices.set(key, voice);
     paintKeys();
   }
@@ -319,6 +331,18 @@
     }
   }
   function paintKeys() {
+    if (settings.showPitchPreview)
+      LiveNotation.render(
+        $("pitchPreview"),
+        [...voices.values()]
+          .filter((v) => v.inputPreview)
+          .map((v) => ({
+            pitch: v.previewPitch,
+            hand: v.previewHand,
+            hz: v.previewHz,
+          })),
+        keySignature,
+      );
     const direct = new Set(
       bindings()
         .filter((k) => k.direct)
@@ -1587,9 +1611,9 @@
     clearTimeout(transportTimer);
     transportTimer = null;
     allOff();
-    beat = 0;
+    beat = recordCursor;
     scheduled.clear();
-    $("position").textContent = "0.0 拍";
+    $("position").textContent = formatBeat(recordCursor) + " 拍";
     document.querySelector(".playhead")?.setAttribute("visibility", "hidden");
     document
       .querySelector(".cursor-line")
@@ -1608,7 +1632,10 @@
   function frame() {
     if (!playing) return;
     const rate = scoreRate();
-    const elapsed = (ctx.currentTime - origin) * rate;
+    const elapsed = Math.max(
+      playbackPlan.start,
+      (ctx.currentTime - origin) * rate,
+    );
     beat = playbackPlan
       ? ScoreNotation.scorePosition(playbackPlan, elapsed)
       : elapsed;
@@ -1647,6 +1674,10 @@
     if (loopOn && beat >= settings.loopEnd) {
       allOff();
       scheduled.clear();
+      playbackPlan = ScoreTransport.plan(projectData(), settings.loopStart, {
+        start: settings.loopStart,
+        end: settings.loopEnd,
+      });
       origin = ctx.currentTime - settings.loopStart / rate;
       if (metroOn) resetMetronome(origin);
       nextTransportFrame(frame);
@@ -1672,16 +1703,22 @@
   });
   $("play").onclick = () => {
     stop();
+    clearAssessment();
     if (!notes.length) return status("先載入 MIDI、示範或新增音符");
     audio();
     try {
-      playbackPlan = loopOn ? null : ScoreNotation.playback(projectData());
+      playbackPlan = ScoreTransport.plan(
+        projectData(),
+        recordCursor,
+        loopOn ? { start: settings.loopStart, end: settings.loopEnd } : null,
+      );
     } catch (e) {
       return status(e.message);
     }
+    if (!playbackPlan.notes.length) return status("此起點之後沒有可播放的音符");
+    if (playbackPlan.reset) status("位置已在曲尾，從曲首播放");
     playing = true;
-    origin =
-      ctx.currentTime + 0.08 - (loopOn ? settings.loopStart / scoreRate() : 0);
+    origin = ctx.currentTime + 0.08 - playbackPlan.start / scoreRate();
     if (metroOn) resetMetronome(origin);
     frame();
   };
@@ -1700,6 +1737,7 @@
     "scoreZoom",
     "loopStart",
     "loopEnd",
+    "countInBeats",
   ].forEach((k) => {
     $(k).value = settings[k];
     $(k).onchange = () => {
@@ -1926,6 +1964,8 @@
         ),
       );
     $("cursor").value = formatBeat(recordCursor);
+    if (!playing && !performing)
+      $("position").textContent = formatBeat(recordCursor) + " 拍";
     $("record").setAttribute("aria-pressed", String(recording));
     UIIcons.set(
       $("record"),
@@ -2064,6 +2104,7 @@
       e.target.blur();
     }
   };
+  $("fromStart").onclick = () => setCursor(0);
   $("toEnd").onclick = () =>
     setCursor(Math.max(0, ...notes.map((n) => n.start + n.duration)));
   $("staff").addEventListener("click", (e) => {
@@ -2490,8 +2531,7 @@
     return (ctx.currentTime - practiceOrigin) * practiceRate;
   }
   function assessmentBeat() {
-    return ctx.currentTime <
-      practiceOrigin + (loopOn ? settings.loopStart / practiceRate : 0)
+    return ctx.currentTime < practiceOrigin + practiceStart / practiceRate
       ? -1
       : practiceNow() - (settings.latency / 1000) * practiceRate;
   }
@@ -2504,7 +2544,7 @@
     );
     document.body.classList.toggle("performing", active);
     for (const el of document.querySelectorAll(
-      "#notationSettings,#record,#play,#tempo,#speed,#cursor,#toEnd,#single,#hand,#undo,#clear,#add,#meter,#rest,#durations button,#import,#project,#placeLeft,#placeRight,#reset,#tuning,#presets button,#triplet,#redo,#practiceSettings input,#practiceSettings button,#keyboardSettings input,#keyboardSettings button,#editKeys,#applyKey,#loop",
+      "#notationSettings,#record,#play,#tempo,#speed,#cursor,#fromStart,#toEnd,#single,#hand,#undo,#clear,#add,#meter,#rest,#durations button,#import,#project,#placeLeft,#placeRight,#reset,#tuning,#presets button,#triplet,#redo,#practiceSettings input,#practiceSettings button,#keyboardSettings input,#keyboardSettings button,#editKeys,#applyKey,#loop",
     ))
       el.disabled = active;
     $("undo").disabled = active || !history.length;
@@ -2560,19 +2600,34 @@
     );
     metroPulseTimers.add(timer);
   }
+  function nextMetroIndex(time) {
+    let at = (time - metroAnchor) * metroClickRate;
+    if (performing && at >= practiceCountIn) at -= metroMusicOffset;
+    return Math.max(0, Math.ceil(at));
+  }
+  function metroTime(index) {
+    return (
+      metroAnchor +
+      (index +
+        (performing && index >= practiceCountIn ? metroMusicOffset : 0)) /
+        metroClickRate
+    );
+  }
   function pumpMetronome() {
     if (!ctx) return;
     const now = ctx.currentTime;
-    metroIndex = Math.max(
-      metroIndex,
-      Math.ceil((now - 0.04 - metroAnchor) * metroClickRate),
-    );
-    while (metroAnchor + metroIndex / metroClickRate < now + 0.12) {
+    metroIndex = Math.max(metroIndex, nextMetroIndex(now - 0.04));
+    while (metroTime(metroIndex) < now + 0.12) {
       const index = metroIndex++,
-        when = metroAnchor + index / metroClickRate;
+        when = metroTime(index);
       if (when < now - 0.005) continue;
-      if (metroOn || (performing && index < 8)) {
-        const musicalIndex = performing && index >= 8 ? index - 8 : index;
+      if (metroOn || (performing && index < practiceCountIn)) {
+        const musicalIndex =
+          performing && index >= practiceCountIn
+            ? index -
+              practiceCountIn +
+              Math.ceil((practiceStart * meter[1]) / 4 - 1e-7)
+            : index;
         tickSound(Math.max(when, now + 0.001), musicalIndex % meter[0] === 0);
       }
     }
@@ -2604,10 +2659,7 @@
         } catch {}
       }
       metroNodes.clear();
-      metroIndex = Math.max(
-        0,
-        Math.ceil((ctx.currentTime - metroAnchor) * metroClickRate),
-      );
+      metroIndex = Math.max(0, nextMetroIndex(ctx.currentTime));
       pumpMetronome();
     } else resetMetronome(playing ? origin : undefined);
   };
@@ -2736,15 +2788,18 @@
   function performanceFrame() {
     if (!performing) return;
     const raw = practiceNow();
-    beat = practicePlan ? ScoreNotation.scorePosition(practicePlan, raw) : raw;
+    beat =
+      raw < practiceStart
+        ? practicePlan.scoreStart
+        : ScoreNotation.scorePosition(practicePlan, raw);
     const state = $("practiceState");
     state.dataset.beat = raw.toFixed(4);
-    if (raw < (loopOn ? settings.loopStart : 0)) {
+    if (practiceCountIn > 0 && raw < practiceStart - 1e-7) {
       const count = Math.min(
-        8,
+        practiceCountIn,
         Math.max(
           1,
-          8 -
+          practiceCountIn -
             Math.max(
               0,
               Math.floor((ctx.currentTime - metroAnchor) * metroClickRate),
@@ -2762,7 +2817,7 @@
       practiceRun.advance(raw - (settings.latency / 1000) * practiceRate);
       $("position").textContent = raw.toFixed(1) + " 拍";
     }
-    updatePlayhead(Math.max(loopOn ? settings.loopStart : 0, beat));
+    updatePlayhead(raw < practiceStart ? practicePlan.scoreStart : beat);
     drawRoll();
     paintKeys();
     paintPractice();
@@ -2781,27 +2836,32 @@
       resetMetronome();
       paintPractice();
       if (loopOn)
-        auditionTimers.push(setTimeout(() => $("perform").click(), 450));
+        auditionTimers.push(
+          setTimeout(() => startPerformance(settings.loopStart), 450),
+        );
       return;
     }
     nextTransportFrame(performanceFrame);
   }
-  $("perform").onclick = () => {
-    if (performing) {
-      stop();
-      return;
-    }
+  $("perform").onclick = () => (performing ? stop() : startPerformance());
+  function startPerformance(startOverride) {
     stop();
     if (!notes.length) return status("先載入或輸入樂譜");
     audio();
     setPlacement(null);
     practiceRate = scoreRate();
     try {
-      practicePlan = loopOn ? null : ScoreNotation.playback(projectData());
+      practicePlan = ScoreTransport.plan(
+        projectData(),
+        startOverride ?? recordCursor,
+        loopOn ? { start: settings.loopStart, end: settings.loopEnd } : null,
+      );
     } catch (e) {
       return status(e.message);
     }
-    const practiceNotes = (practicePlan?.notes || notes)
+    practiceStart = practicePlan.start;
+    practiceCountIn = settings.countInBeats;
+    const practiceNotes = practicePlan.notes
       .filter(
         (n) =>
           (settings.practiceHand === "all" ||
@@ -2837,15 +2897,17 @@
     $("editor").replaceChildren();
     lockPerformance(true);
     $("performanceStatus").hidden = false;
-    const anchor = ctx.currentTime + 0.12;
+    const anchor = ctx.currentTime + (practiceCountIn ? 0.12 : 0);
     practiceOrigin =
       anchor +
-      8 / ((practiceRate * meter[1]) / 4) -
-      (loopOn ? settings.loopStart / practiceRate : 0);
+      practiceCountIn / ((practiceRate * meter[1]) / 4) -
+      practiceStart / practiceRate;
+    const unitStart = (practiceStart * meter[1]) / 4;
+    metroMusicOffset = Math.ceil(unitStart - 1e-7) - unitStart;
     resetMetronome(anchor);
     render();
     performanceFrame();
-  };
+  }
   function refreshShortcutLabels() {
     for (const el of document.querySelectorAll("#durations [data-duration]")) {
       const value = +el.dataset.duration,
@@ -2981,6 +3043,12 @@
     rangeOutputs();
     document.body.classList.toggle("show-labels", settings.showLabels);
     $("roll").hidden = !settings.showRoll;
+    $("pitchPreview").hidden = !settings.showPitchPreview;
+    $("pitchPreviewToggle").setAttribute(
+      "aria-pressed",
+      String(settings.showPitchPreview),
+    );
+    if (settings.showPitchPreview) paintKeys();
     for (const [id, key, on, off] of [
       ["showLabels", "showLabels", "顯示", "隱藏"],
       ["showRoll", "showRoll", "顯示", "隱藏"],
@@ -3022,6 +3090,11 @@
   $("quickSound").onclick = () => {
     document.querySelector(".settings").open = true;
     $("soundTab").click();
+  };
+  $("pitchPreviewToggle").onclick = () => {
+    settings.showPitchPreview = !settings.showPitchPreview;
+    saveSettings();
+    refreshView();
   };
   presets();
   PianoAudio.ready.then(
@@ -3134,6 +3207,7 @@
         "scoreZoom",
         "loopStart",
         "loopEnd",
+        "countInBeats",
       ])
         $(k).value = settings[k];
       soundEngine?.update();

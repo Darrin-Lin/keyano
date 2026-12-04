@@ -138,13 +138,24 @@ fn main() {
                         const notationRoundTrip=MusicXML.parse(MusicTheory.musicXML(notationProject)).project,notationPlan=ScoreNotation.playback(notationRoundTrip);
                         const notation={fifths:notationRoundTrip.keySignature.fifths,flat:notationRoundTrip.notes[0].written?.alter===-1,repeat:notationRoundTrip.repeats.length,expanded:notationPlan.notes.filter(n=>!n.rest).length};
                         if(notation.fifths!==-3||!notation.flat||notation.repeat!==1||notation.expanded!==2)throw Error('Native score notation round trip failed');
+                        const transportPlan=ScoreTransport.plan(notationProject,.5);
+                        if(transportPlan.start!==.5||transportPlan.notes[0].duration!==.5)throw Error('Native selected start failed');
+                        const previewButton=document.querySelector('#pitchPreviewToggle'),previewWasOn=previewButton.getAttribute('aria-pressed')==='true';
+                        if(!previewWasOn)previewButton.click();
+                        const previewKey=document.querySelector('.key[data-pitch="60"]');
+                        previewKey.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',bubbles:true,cancelable:true}));
+                        const livePreview=!!document.querySelector('#pitchPreview .live-note');
+                        previewKey.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',code:'Enter',bubbles:true,cancelable:true}));
+                        if(!livePreview||document.querySelector('#pitchPreview .live-note'))throw Error('Native live notation failed');
+                        if(!previewWasOn)previewButton.click();
+                        const transport={start:transportPlan.start,clipped:transportPlan.notes[0].duration,livePreview,countSetting:!!document.querySelector('#countInBeats')};
                         document.querySelector('#openKeyboardSettings').click();
                         document.querySelector('#physicalKeyboard [data-code="KeyZ"]').click();
                         const keyboard={physicalKeys:document.querySelectorAll('#physicalKeyboard button').length,functionKeys:document.querySelectorAll('#physicalKeyboard [data-code^="F"]').length,editor:!!document.querySelector('#physicalPitch'),rowLabels:document.querySelector('#placeLeft').getAttribute('aria-label').includes('下排')};
                         if(keyboard.physicalKeys!==59||keyboard.functionKeys!==12||!keyboard.editor||!keyboard.rowLabels)throw Error('Native keyboard configuration failed');
                         const pianoKeys=[...document.querySelectorAll('.key')],whiteKeys=document.querySelectorAll('.key.white').length,blackKeys=document.querySelectorAll('.key.black').length;
                         if(pianoKeys.length!==88||whiteKeys!==52||blackKeys!==36||pianoKeys[0].dataset.pitch!=='21'||pianoKeys.at(-1).dataset.pitch!=='108')throw Error('Native 88-key piano range failed');
-                        report={samples:count,keys:pianoKeys.length,whiteKeys,blackKeys,presets:document.querySelectorAll('#presets button').length,font:document.fonts.check('40px Bravura'),bridge:!!window.__TAURI__.core.invoke,peak,transcription:{backend:result.backend,matched,recognized:result.notes.length},omr:{preview:preview.width,pdfPages,notes:score.project.notes.length,chord},keyboard,notation,errors:[]};
+                        report={samples:count,keys:pianoKeys.length,whiteKeys,blackKeys,presets:document.querySelectorAll('#presets button').length,font:document.fonts.check('40px Bravura'),bridge:!!window.__TAURI__.core.invoke,peak,transcription:{backend:result.backend,matched,recognized:result.notes.length},omr:{preview:preview.width,pdfPages,notes:score.project.notes.length,chord},keyboard,notation,transport,errors:[]};
                       } catch(e) { report={errors:[String(e),String(e.cause||'')]}; }
                       await window.__TAURI__.core.invoke('smoke_result',{report:JSON.stringify(report)});
                     };

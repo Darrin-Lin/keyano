@@ -1883,3 +1883,30 @@ button[aria-pressed="true"]:focus-visible {
     padding: 12px;
   }
 }
+.pitch-preview {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 6px 0 10px;
+  background: var(--surface);
+}
+.pitch-preview[hidden] {
+  display: none;
+}
+.pitch-preview-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.pitch-preview-heading output {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.pitch-preview svg {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  overflow: visible;
+}
