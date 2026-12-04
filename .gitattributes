@@ -6,3 +6,6 @@ src/fonts/font.css linguist-generated=true
 src/transcription/runtime.js linguist-generated=true
 src/score/pdf.js linguist-generated=true
 src/score/zip.js linguist-generated=true
+
+# Preserve the upstream license verbatim, including its original spacing.
+src/score/LICENSE_LIBERATION.txt -whitespace
