@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Keylight 鋼琴練習室</title>
+    <link rel="stylesheet" href="src/fonts/font.css" />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">KEYLIGHT <span>鋼琴練習室</span></div>
+      <details class="shortcuts">
+        <summary data-icon="help" aria-label="使用說明">使用說明</summary>
+        <div class="shortcut-panel">
+          <h2>步進錄音</h2>
+          <dl id="durationHelp"></dl>
+          <dl>
+            <dt>同時按多個音鍵</dt>
+            <dd>輸入同一拍的和弦</dd>
+            <dt>Tab</dt>
+            <dd>輸入休止符</dd>
+            <dt>Backspace（可長按）</dt>
+            <dd>刪除前一組音／休止符並退回</dd>
+            <dt>Space</dt>
+            <dd>切換延音</dd>
+          </dl>
+          <h2>演奏與節拍器</h2>
+          <p>
+            演奏模式先預備 8
+            拍，再核對音高、同拍和弦、起音與放開時機。錯音、漏音、拍點或長度不符會標紅，樂譜持續前進。休止符期間不應按鍵。預備拍預設發聲，音量可在設定調整；演奏中節拍聲由「節拍器」開關控制。BPM
+            以四分音符計，6/8 每次節拍聲為八分音符。
+          </p>
+          <h2>音色與練習設定</h2>
+          <p>
+            設定中可選 8
+            種音色並試聽；明亮度、殘響、起音、放音與力度可分別調整。練習可選雙手／左手／右手，並設定拍點誤差、放鍵核對和延遲補償。循環按鈕使用設定中的起迄拍數，每輪演奏都先預備
+            8 拍。
+          </p>
+          <h2>三連音與匯出</h2>
+          <p>
+            3:2 開啟後，新輸入時值乘以 ⅔；3 個八分三連音合計 1 拍。MusicXML 可在
+            MuseScore 等記譜軟體開啟並列印；MIDI
+            用於演奏資料，專案檔保留可編輯內容。
+          </p>
+          <h2>編輯</h2>
+          <p>
+            點音符、樂譜空白處，或輸入「位置」拍數，再按錄音。新輸入覆蓋相同時間區間，保留區間前後內容。「曲尾」切回接續輸入；「復原／重做」可還原刪除、覆蓋及清空。未錄音時
+            Ctrl／⌘+Z 復原，Shift+Ctrl／⌘+Z 重做。Esc
+            停止並關閉設定。作品會自動保存在此裝置；匯出專案可另存備份。
+          </p>
+          <h2>演奏按鍵</h2>
+          <dl id="keyboardHelp"></dl>
+          <p>
+            按上／下排起點，再點白鍵移動音域。鍵盤圖示開啟列配置、反向與逐鍵音高設定；上排與下排指電腦鍵盤的兩組按鍵，音域可重疊。F1～F12
+            視系統設定可能需搭配 Fn。 調音圖示或
+            Shift＋點琴鍵可調整畫面琴鍵；錄音中 Shift 用於時值。未錄音時 Tab
+            保留焦點導覽。
+            焦點在琴鍵時，方向鍵移動、Enter／空白鍵彈奏；樂譜可用左右方向鍵選音，Enter
+            開啟編輯。
+          </p>
+          <p>1 拍以四分音符計算；6/8 中每個八分音符為 ½ 拍。</p>
+        </div>
+      </details>
+      <details class="settings">
+        <summary data-icon="settings" aria-label="設定">設定</summary>
+        <aside>
+          <div class="settings-tabs" role="tablist" aria-label="設定分類">
+            <button
+              id="soundTab"
+              data-caption="音色"
+              data-icon="sound"
+              aria-label="音色與調音"
+              role="tab"
+              aria-selected="true"
+              aria-controls="soundSettings"
+            >
+              音色與調音</button
+            ><button
+              id="keyboardTab"
+              data-caption="鍵盤"
+              data-icon="keyboard"
+              aria-label="鍵盤配置"
+              role="tab"
+              aria-selected="false"
+              aria-controls="keyboardSettings"
+            >
+              鍵盤</button
+            ><button
+              id="practiceTab"
+              data-caption="練習"
+              data-icon="perform"
+              aria-label="練習設定"
+              role="tab"
+              aria-selected="false"
+              aria-controls="practiceSettings"
+            >
+              練習</button
+            ><button
+              id="viewTab"
+              data-caption="介面"
+              data-icon="settings"
+              aria-label="介面設定"
+              role="tab"
+              aria-selected="false"
+              aria-controls="viewSettings"
+            >
+              介面</button
+            ><button
+              id="shortcutTab"
+              data-caption="快捷鍵"
+              data-icon="keyboard"
+              aria-label="拍數快捷鍵"
+              role="tab"
+              aria-selected="false"
+              aria-controls="shortcutSettings"
+            >
+              拍數快捷鍵
+            </button>
+          </div>
+          <div id="soundSettings" role="tabpanel" aria-labelledby="soundTab">
+            <label
+              >中央 A 音準（Hz）<input
+                id="tuning"
+                type="number"
+                min="400"
+                max="480"
+                step=".1"
+                value="440"
+            /></label>
+            <fieldset class="preset-field">
+              <legend>音色</legend>
+              <div id="presets" class="preset-grid"></div>
+              <span id="audioState" role="status">準備鋼琴採樣…</span>
+            </fieldset>
+            <button id="audition" data-icon="play" aria-label="試聽音色">
+              試聽</button
+            ><label
+              >明亮度<input
+                id="brightness"
+                type="range"
+                min="0"
+                max="1"
+                step=".01" /></label
+            ><label
+              >殘響<input
+                id="reverb"
+                type="range"
+                min="0"
+                max=".6"
+                step=".01" /></label
+            ><label
+              >起音<input
+                id="attack"
+                type="range"
+                min=".5"
+                max="3"
+                step=".05" /></label
+            ><label
+              >放音<input
+                id="release"
+                type="range"
+                min=".3"
+                max="3"
+                step=".05" /></label
+            ><label
+              >鍵盤力度<input
+                id="touch"
+                type="range"
+                min="20"
+                max="127"
+                step="1" /></label
+            ><label
+              >音量<input
+                id="volume"
+                type="range"
+                min="0"
+                max="1"
+                step=".01"
+                value=".6" /></label
+            ><button
+              id="sustain"
+              data-icon="pedal"
+              aria-label="延音關閉 · Space"
+              aria-pressed="false"
+            >
+              延音關閉 · Space
+            </button>
+            <hr />
+            <h3>逐鍵自訂</h3>
+            <div id="keyEditor">Shift＋點琴鍵</div>
+            <button id="reset" data-icon="reset" aria-label="重設琴鍵">
+              重設琴鍵
+            </button>
+          </div>
+          <div
+            id="keyboardSettings"
+            role="tabpanel"
+            aria-labelledby="keyboardTab"
+            hidden
+          >
+            <div class="keyboard-range-bar">
+              <span id="keyboardRanges"></span>
+              <button id="swapRanges" title="交換上下排起點">上下交換</button>
+            </div>
+            <div class="direction-controls">
+              <button id="lowerDirection" aria-pressed="false">
+                下排 低 → 高
+              </button>
+              <button id="upperDirection" aria-pressed="false">
+                上排 低 → 高
+              </button>
+            </div>
+            <div id="keyboardLanes"></div>
+            <p class="setting-note">
+              選用中的列會互換。逐鍵指定的音高不隨起點或方向變動。
+            </p>
+            <div class="physical-section-head">
+              <h3>逐鍵音高</h3>
+              <button id="capturePhysical" aria-pressed="false">
+                擷取按鍵
+              </button>
+            </div>
+            <div id="physicalKeyboard" aria-label="選擇實體按鍵"></div>
+            <div id="physicalEditor">
+              <p class="setting-note">點按鍵設定音高，也可先按「擷取按鍵」。</p>
+            </div>
+            <div class="keyboard-actions">
+              <button id="resetKeyboard">恢復鍵盤預設</button>
+            </div>
+            <p id="keyboardStatus" role="status" aria-live="polite"></p>
+            <p class="setting-note">
+              F1～F12 可能需搭配 Fn；系統保留的快捷鍵無法攔截。
+            </p>
+          </div>
+          <div
+            id="practiceSettings"
+            role="tabpanel"
+            aria-labelledby="practiceTab"
+            hidden
+          >
+            <fieldset>
+              <legend>練習聲部</legend>
+              <div class="segments" id="practiceHands">
+                <button data-hand="all" aria-pressed="true">雙手</button
+                ><button data-hand="left" aria-pressed="false">左手</button
+                ><button data-hand="right" aria-pressed="false">右手</button>
+              </div>
+            </fieldset>
+            <label
+              >拍點容許誤差（ms）<input
+                id="tolerance"
+                type="number"
+                min="40"
+                max="400"
+                step="10" /></label
+            ><label
+              >輸入延遲補償（ms）<input
+                id="latency"
+                type="number"
+                min="-300"
+                max="300"
+                step="5"
+            /></label>
+            <div class="setting-row">
+              <span>核對放鍵長度</span
+              ><button id="gradeRelease" aria-pressed="true">開啟</button>
+            </div>
+            <fieldset>
+              <legend>循環區間（四分音符拍）</legend>
+              <div class="range-row">
+                <label
+                  >從<input
+                    id="loopStart"
+                    type="number"
+                    min="0"
+                    max="9999"
+                    step=".25"
+                    value="0" /></label
+                ><label
+                  >到<input
+                    id="loopEnd"
+                    type="number"
+                    min=".25"
+                    max="10000"
+                    step=".25"
+                    value="4" /></label
+                ><button
+                  id="loopSelection"
+                  data-icon="end"
+                  aria-label="以編輯位置為起點、曲尾為終點"
+                >
+                  選取區間
+                </button>
+              </div>
+            </fieldset>
+            <label
+              >節拍器音量<input
+                id="clickVolume"
+                type="range"
+                min="0"
+                max="1"
+                step=".01"
+            /></label>
+            <p class="setting-note">
+              循環演奏每輪預備 8 拍。延遲補償正值會把收到的按鍵時間往前移。
+            </p>
+          </div>
+          <div
+            id="viewSettings"
+            role="tabpanel"
+            aria-labelledby="viewTab"
+            hidden
+          >
+            <div class="setting-row">
+              <span>按鈕文字</span
+              ><button id="showLabels" aria-pressed="false">隱藏</button>
+            </div>
+            <div class="setting-row">
+              <span>落下音鍵提示</span
+              ><button id="showRoll" aria-pressed="true">顯示</button>
+            </div>
+            <div class="setting-row">
+              <span>琴鍵目標提示</span
+              ><button id="showTargets" aria-pressed="true">顯示</button>
+            </div>
+            <label
+              >樂譜縮放<input
+                id="scoreZoom"
+                type="range"
+                min=".75"
+                max="1.5"
+                step=".05"
+            /></label>
+            <div class="settings-actions">
+              <button
+                id="saveConfig"
+                data-icon="save"
+                aria-label="匯出個人設定"
+              >
+                匯出設定</button
+              ><label
+                class="button"
+                data-icon="folder"
+                aria-label="匯入個人設定"
+                >匯入設定<input
+                  id="configFile"
+                  type="file"
+                  accept=".json"
+                  hidden
+              /></label>
+            </div>
+            <p class="setting-note">
+              作品與個人設定會分開保存在此裝置。匯出檔可用於備份或其他裝置。
+            </p>
+          </div>
+          <div
+            id="shortcutSettings"
+            role="tabpanel"
+            aria-labelledby="shortcutTab"
+            hidden
+          >
+            <div id="shortcutRows"></div>
+            <p id="shortcutStatus" role="status"></p>
+            <div class="settings-actions">
+              <button
+                id="applyShortcuts"
+                data-icon="save"
+                aria-label="儲存快捷鍵"
+              >
+                儲存快捷鍵</button
+              ><button
+                id="resetShortcuts"
+                data-icon="reset"
+                aria-label="恢復預設快捷鍵"
+              >
+                恢復預設
+              </button>
+            </div>
+          </div>
+        </aside>
+      </details>
+    </header>
+    <main>
+      <nav>
+        <button
+          id="scoreImport"
+          data-icon="score-file"
+          data-caption="琴譜"
+          aria-label="PDF／圖片／MusicXML 琴譜匯入"
+        >
+          琴譜匯入
+        </button>
+        <button
+          id="audioImport"
+          data-icon="audio-file"
+          data-caption="MP3"
+          aria-label="MP3／音訊轉譜"
+        >
+          MP3 轉譜
+        </button>
+        <label class="button primary" data-icon="import" aria-label="匯入 MIDI"
+          >＋ 匯入 MIDI<input
+            id="import"
+            type="file"
+            accept=".mid,.midi"
+            hidden /></label
+        ><button id="demo" data-icon="demo" aria-label="載入示範">
+          載入示範</button
+        ><button id="export" data-icon="export" aria-label="匯出 MIDI">
+          匯出 MIDI</button
+        ><button
+          id="exportScore"
+          data-caption="譜"
+          data-icon="export"
+          aria-label="匯出 MusicXML 樂譜"
+        >
+          匯出樂譜</button
+        ><button id="save" data-icon="save" aria-label="儲存專案">
+          儲存專案</button
+        ><label class="button" data-icon="folder" aria-label="開啟專案"
+          >開啟專案<input
+            id="project"
+            type="file"
+            accept=".json"
+            hidden /></label
+        ><span id="draftState" role="status" aria-live="polite"></span>
+      </nav>
+      <div class="transport">
+        <button
+          id="record"
+          data-icon="record"
+          aria-label="開始錄音"
+          aria-pressed="false"
+        >
+          ● 錄音</button
+        ><span id="recordState" hidden></span
+        ><button
+          id="perform"
+          data-icon="perform"
+          aria-label="演奏模式"
+          aria-pressed="false"
+        >
+          演奏模式</button
+        ><button
+          id="loop"
+          data-icon="loop"
+          aria-label="循環區間"
+          aria-pressed="false"
+        >
+          循環</button
+        ><button
+          id="metronome"
+          data-icon="metronome"
+          aria-label="節拍器"
+          aria-pressed="false"
+        >
+          節拍器</button
+        ><span id="metroPulse" aria-hidden="true"></span
+        ><button id="play" data-icon="play" aria-label="播放" class="primary">
+          ▶ 播放</button
+        ><button id="stop" data-icon="stop" aria-label="停止">■ 停止</button
+        ><label
+          >BPM
+          <input
+            id="tempo"
+            type="number"
+            min="30"
+            max="240"
+            value="100" /></label
+        ><label
+          >速度
+          <select id="speed">
+            <option value=".5">0.5×</option>
+            <option value=".75">0.75×</option>
+            <option value="1" selected>1×</option>
+          </select></label
+        ><label
+          >位置
+          <input
+            id="cursor"
+            type="number"
+            min="0"
+            max="10000"
+            step=".25"
+            value="0"
+            aria-label="編輯位置（拍）" /></label
+        ><button id="toEnd" data-icon="end" aria-label="移至曲尾">曲尾</button
+        ><span id="position">0.0 拍</span>
+      </div>
+      <section class="workspace">
+        <div id="performanceStatus" hidden>
+          <strong id="practiceState" role="status" aria-live="polite"></strong
+          ><span id="practiceSummary"></span>
+        </div>
+        <div class="section-heading">
+          <button id="meter" aria-label="切換拍號">4/4</button>
+          <h1>樂譜與練習</h1>
+          <span id="noteCount"></span>
+        </div>
+        <div id="emptyScore">
+          <strong>從第一個音開始</strong
+          ><span>錄音後按音鍵；Tab 輸入休止符。</span
+          ><button
+            id="emptyRecord"
+            data-icon="record"
+            data-caption="錄音"
+            aria-label="開始步進錄音"
+          >
+            開始錄音</button
+          ><button
+            id="emptyDemo"
+            data-icon="demo"
+            data-caption="示範"
+            aria-label="載入示範曲"
+          >
+            示範曲
+          </button>
+        </div>
+        <div class="notation-tools" aria-label="樂譜輸入工具">
+          <strong>樂譜輸入</strong>
+          <div id="durations" role="group" aria-label="樂譜時值"></div>
+          <button
+            id="rest"
+            title="休止符 · Tab（錄音中）"
+            aria-label="休止符，錄音中按 Tab"
+          >
+            <span class="music">&#xE4E5;</span><kbd>Tab</kbd></button
+          ><button
+            id="triplet"
+            aria-label="三連音，時值乘以三分之二"
+            aria-pressed="false"
+            title="三連音：3 音佔原本 2 音的時間"
+          >
+            3:2
+          </button>
+        </div>
+        <div class="score-scroll">
+          <svg
+            id="staff"
+            width="900"
+            height="220"
+            role="group"
+            aria-label="雙譜表樂譜預覽"
+          ></svg>
+        </div>
+        <nav>
+          <button id="single" data-icon="finger" aria-label="單指簡化">
+            單指簡化</button
+          ><button id="hand" data-icon="hand" aria-label="單手簡化">
+            單手簡化</button
+          ><button id="undo" data-icon="undo" aria-label="復原">復原</button
+          ><button id="redo" data-icon="redo" aria-label="重做">重做</button
+          ><button id="clear" data-icon="trash" aria-label="清空樂譜">
+            清空</button
+          ><button id="add" data-icon="add" aria-label="新增音符">
+            ＋ 音符
+          </button>
+        </nav>
+        <div id="editor"></div>
+      </section>
+      <div id="status" role="status"></div>
+      <section class="instrument">
+        <div class="piano-toolbar">
+          <strong>88 鍵鋼琴 <span>A0–C8</span></strong
+          ><button
+            id="quickSound"
+            data-icon="sound"
+            data-caption="毛氈鋼琴"
+            aria-label="選擇音色"
+          >
+            選擇音色
+          </button>
+          <div
+            class="placement-controls"
+            role="group"
+            aria-label="直接設定琴鍵音域"
+          >
+            <button
+              id="placeLeft"
+              data-caption="下"
+              data-icon="lower-rows"
+              aria-label="設定下排起點"
+              aria-pressed="false"
+            >
+              下排起點</button
+            ><button
+              id="placeRight"
+              data-caption="上"
+              data-icon="upper-rows"
+              aria-label="設定上排起點"
+              aria-pressed="false"
+            >
+              上排起點</button
+            ><button
+              id="openKeyboardSettings"
+              data-icon="keyboard"
+              aria-label="鍵盤配置與逐鍵音高"
+            >
+              鍵盤配置</button
+            ><button
+              id="editKeys"
+              data-icon="tune"
+              aria-label="逐鍵自訂音高"
+              aria-pressed="false"
+            >
+              逐鍵調音</button
+            ><button
+              id="cancelPlacement"
+              data-icon="close"
+              aria-label="取消設定起點"
+              hidden
+            >
+              取消
+            </button>
+          </div>
+        </div>
+        <p id="placementHint" class="placement-hint" role="status"></p>
+        <div class="keyboard-scroll">
+          <div class="keyboard-bed">
+            <div id="roll">
+              <div id="falling"></div>
+              <div class="hit-line"></div>
+            </div>
+            <div
+              id="keyboard"
+              role="group"
+              aria-label="88 鍵鋼琴，可用方向鍵移動、Enter 或空白鍵彈奏"
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="transcribeDialog" aria-labelledby="transcribeTitle">
+      <div class="transcribe-heading">
+        <h2 id="transcribeTitle">音訊轉譜</h2>
+        <button id="audioClose" data-icon="close" aria-label="關閉音訊轉譜">
+          關閉
+        </button>
+      </div>
+      <p class="muted audio-intro">
+        本機辨識，不上傳。鋼琴獨奏較準確；人聲、鼓與混音需校正。
+      </p>
+      <div class="audio-source">
+        <button id="audioChoose">選擇 MP3／音訊</button
+        ><input
+          id="audioFile"
+          type="file"
+          accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg"
+          hidden
+        /><span id="audioName">尚未選取</span>
+      </div>
+      <audio
+        id="audioOriginal"
+        controls
+        preload="metadata"
+        hidden
+        aria-label="原始音訊"
+      ></audio>
+      <details id="audioRangeSection" open>
+        <summary id="audioRangeSummary">分析範圍</summary>
+        <fieldset id="audioRange" disabled>
+          <legend>分析範圍（秒）</legend>
+          <div class="audio-fields">
+            <label
+              >開始<input
+                id="audioStart"
+                type="number"
+                min="0"
+                step=".1"
+                value="0" /></label
+            ><label
+              >長度<input
+                id="audioLength"
+                type="number"
+                min=".3"
+                max="300"
+                step=".1"
+                value="30" /></label
+            ><button id="audioAnalyze">開始辨識</button>
+          </div>
+          <small>每次最多 5 分鐘・檔案上限 50 MB</small>
+        </fieldset>
+      </details>
+      <div id="audioProgressArea" hidden>
+        <progress
+          id="audioProgress"
+          max="1"
+          value="0"
+          aria-label="轉譜進度"
+        ></progress
+        ><button id="audioCancel">取消辨識</button>
+      </div>
+      <p id="audioMessage" role="status" aria-live="polite">選擇音檔後開始。</p>
+      <fieldset id="audioAdjust" hidden>
+        <legend>轉譜校正</legend>
+        <div class="audio-fields">
+          <label
+            >BPM<input
+              id="audioBpm"
+              type="number"
+              min="30"
+              max="240"
+              step="1"
+              value="100" /></label
+          ><button id="audioEstimate">估算 BPM</button
+          ><button id="audioTrim" aria-pressed="true">首音歸零</button>
+        </div>
+        <div
+          id="audioGrid"
+          class="audio-fields"
+          role="group"
+          aria-label="節奏對齊"
+        >
+          <span>對齊</span
+          ><button data-grid="0.25" aria-pressed="true">十六分</button
+          ><button data-grid="0.5" aria-pressed="false">八分</button
+          ><button data-grid="0.3333333333333333" aria-pressed="false">
+            三連音</button
+          ><button data-grid="0" aria-pressed="false">原時值</button>
+        </div>
+        <details>
+          <summary>辨識調整</summary>
+          <div class="audio-fields">
+            <label
+              >起音門檻<input
+                id="audioThreshold"
+                type="range"
+                min=".15"
+                max=".8"
+                step=".05"
+                value=".6"
+              /><output id="audioThresholdValue">0.60</output></label
+            ><label
+              >最短音（ms）<input
+                id="audioMin"
+                type="number"
+                min="40"
+                max="500"
+                step="10"
+                value="90" /></label
+            ><button id="audioRefilter">重新篩選</button>
+          </div>
+          <small>門檻越高，雜音越少，也可能漏掉輕聲。</small>
+        </details>
+        <svg
+          id="audioPreview"
+          viewBox="0 0 640 100"
+          role="img"
+          aria-label="辨識音符時間預覽"
+        ></svg>
+        <p id="audioSummary"></p>
+        <button id="audioApply" class="primary">套用至樂譜</button
+        ><small>會取代目前樂譜，可復原。原音僅保留於本次開啟。</small>
+      </fieldset>
+    </dialog>
+    <dialog id="scoreDialog" aria-labelledby="scoreTitle">
+      <div class="transcribe-heading">
+        <h2 id="scoreTitle">琴譜匯入</h2>
+        <button id="scoreClose" data-icon="close" aria-label="關閉琴譜匯入">
+          關閉
+        </button>
+      </div>
+      <p class="muted">
+        PDF／JPG／PNG 以本機 Audiveris 辨識；MusicXML／MXL
+        可直接匯入。印刷五線譜較適合，結果需校正。
+      </p>
+      <div class="audio-source">
+        <button id="scoreChoose">選擇琴譜</button
+        ><input
+          id="scoreFile"
+          type="file"
+          accept=".pdf,.jpg,.jpeg,.png,.musicxml,.xml,.mxl"
+          hidden
+        /><span id="scoreName">尚未選取</span>
+      </div>
+      <details id="scoreConnection">
+        <summary id="scoreConnectionLabel">本機辨識連線</summary>
+        <p id="scoreConnectionHelp">
+          網頁使用時：開啟同一台電腦的 Keylight App → 琴譜 →
+          啟用網頁連線，再貼上配對碼。琴譜只傳給這台電腦。
+        </p>
+        <div class="audio-fields">
+          <input
+            id="scoreToken"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="本機辨識配對碼"
+            placeholder="配對碼"
+          /><button id="scoreConnect">連線</button
+          ><button id="scoreEnableBridge" hidden>啟用網頁連線</button
+          ><button id="scoreCopyToken" hidden>複製配對碼</button>
+        </div>
+      </details>
+      <div class="score-import-grid">
+        <details id="scoreOriginal" hidden open>
+          <summary>原譜對照</summary>
+          <div class="audio-fields score-page-tools">
+            <button id="scorePrev" data-icon="previous" aria-label="上一頁">
+              上一頁</button
+            ><label
+              >頁<input
+                id="scorePage"
+                type="number"
+                min="1"
+                value="1"
+                aria-label="預覽頁碼" /></label
+            ><span id="scorePageCount"></span
+            ><button id="scoreNext" data-icon="next" aria-label="下一頁">
+              下一頁</button
+            ><button id="scoreZoom" aria-pressed="false" aria-label="放大原譜">
+              放大
+            </button>
+          </div>
+          <div
+            id="scorePaper"
+            tabindex="0"
+            aria-label="原始琴譜，可捲動查看"
+          ></div>
+        </details>
+        <div>
+          <fieldset id="scoreRange" hidden>
+            <legend>辨識頁數（最多 20 頁）</legend>
+            <div class="audio-fields">
+              <label
+                >從<input
+                  id="scoreFrom"
+                  type="number"
+                  min="1"
+                  value="1" /></label
+              ><label
+                >至<input id="scoreTo" type="number" min="1" value="1" /></label
+              ><button id="scoreRecognize" class="primary">辨識琴譜</button>
+            </div>
+          </fieldset>
+          <div id="scoreProgressArea" hidden>
+            <progress
+              id="scoreProgress"
+              max="1"
+              value="0"
+              aria-label="琴譜辨識進度"
+            ></progress
+            ><button id="scoreCancel">取消</button>
+          </div>
+          <p id="scoreMessage" role="status" aria-live="polite">
+            選擇琴譜後預覽。
+          </p>
+          <section id="scoreResult" hidden aria-label="辨識結果校正">
+            <div
+              id="scoreMovements"
+              class="audio-fields"
+              role="group"
+              aria-label="選擇樂章"
+              hidden
+            ></div>
+            <div
+              id="scoreParts"
+              class="audio-fields"
+              role="group"
+              aria-label="選擇聲部"
+            ></div>
+            <div class="audio-fields">
+              <label
+                >BPM<input
+                  id="scoreBpm"
+                  type="number"
+                  min="30"
+                  max="240"
+                  step="1"
+                  value="100" /></label
+              ><span id="scoreSummary"></span>
+            </div>
+            <ul id="scoreWarnings"></ul>
+            <button id="scoreApply" class="primary">套用至樂譜</button
+            ><small>取代目前樂譜，可復原。原譜僅保留於本次開啟。</small>
+          </section>
+        </div>
+      </div>
+    </dialog>
+    <script src="src/icons.js"></script>
+    <script src="src/midi.js"></script>
+    <script src="src/practice.js"></script>
+    <script src="src/audio/sample-bank.js"></script>
+    <script src="src/audio.js"></script>
+    <script src="src/music.js"></script>
+    <script src="src/musicxml.js"></script>
+    <script src="src/score-io.js"></script>
+    <script src="src/score-import.js"></script>
+    <script src="src/engraving.js"></script>
+    <script src="src/transcribe.js"></script>
+    <script src="src/keyboard-mapping.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
