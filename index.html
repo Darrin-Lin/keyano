@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Keylight 鋼琴練習室</title>
-    <link rel="stylesheet" href="src/fonts/font.css" />
-    <link rel="stylesheet" href="src/style.css" />
+    <link rel="stylesheet" href="src/fonts/font.css?v=20261204.3" />
+    <link rel="stylesheet" href="src/style.css?v=20261204.3" />
   </head>
   <body>
     <header>
@@ -496,6 +496,13 @@
         <div class="section-heading">
           <button id="meter" aria-label="切換拍號">4/4</button>
           <h1>樂譜與練習</h1>
+          <button
+            id="notationSettings"
+            data-icon="settings"
+            aria-label="調號與反覆"
+            title="設定全譜調號、反覆與分段結尾"
+          ></button
+          ><span id="keySignatureLabel" class="setting-note">C 大調</span>
           <span id="noteCount"></span>
         </div>
         <div id="emptyScore">
@@ -809,7 +816,11 @@
             ><span id="scorePageCount"></span
             ><button id="scoreNext" data-icon="next" aria-label="下一頁">
               下一頁</button
-            ><button id="scoreZoom" aria-pressed="false" aria-label="放大原譜">
+            ><button
+              id="scorePreviewZoom"
+              aria-pressed="false"
+              aria-label="放大原譜"
+            >
               放大
             </button>
           </div>
@@ -834,6 +845,15 @@
               ><button id="scoreRecognize" class="primary">辨識琴譜</button>
             </div>
           </fieldset>
+          <div class="setting-row" id="scoreEnhanceRow" hidden>
+            <span>低解析度圖片改善</span
+            ><button id="scoreEnhance" aria-pressed="true">自動</button>
+          </div>
+          <p id="scorePreparation" class="setting-note" role="status"></p>
+          <details id="scoreErrorDetails" hidden>
+            <summary>辨識失敗原因</summary>
+            <pre id="scoreDiagnostic"></pre>
+          </details>
           <div id="scoreProgressArea" hidden>
             <progress
               id="scoreProgress"
@@ -878,18 +898,21 @@
         </div>
       </div>
     </dialog>
-    <script src="src/icons.js"></script>
-    <script src="src/midi.js"></script>
-    <script src="src/practice.js"></script>
-    <script src="src/audio/sample-bank.js"></script>
-    <script src="src/audio.js"></script>
-    <script src="src/music.js"></script>
-    <script src="src/musicxml.js"></script>
-    <script src="src/score-io.js"></script>
-    <script src="src/score-import.js"></script>
-    <script src="src/engraving.js"></script>
-    <script src="src/transcribe.js"></script>
-    <script src="src/keyboard-mapping.js"></script>
-    <script src="src/app.js"></script>
+    <script src="src/icons.js?v=20261204.3"></script>
+    <script src="src/tooltips.js?v=20261204.3"></script>
+    <script src="src/midi.js?v=20261204.3"></script>
+    <script src="src/practice.js?v=20261204.3"></script>
+    <script src="src/audio/sample-bank.js?v=20261204.3"></script>
+    <script src="src/audio.js?v=20261204.3"></script>
+    <script src="src/notation.js?v=20261204.3"></script>
+    <script src="src/music.js?v=20261204.3"></script>
+    <script src="src/musicxml.js?v=20261204.3"></script>
+    <script src="src/score-io.js?v=20261204.3"></script>
+    <script src="src/score-import.js?v=20261204.3"></script>
+    <script src="src/engraving.js?v=20261204.3"></script>
+    <script src="src/transcribe.js?v=20261204.3"></script>
+    <script src="src/keyboard-mapping.js?v=20261204.3"></script>
+    <script src="src/notation-ui.js?v=20261204.3"></script>
+    <script src="src/app.js?v=20261204.3"></script>
   </body>
 </html>

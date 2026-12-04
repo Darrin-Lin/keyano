@@ -61,6 +61,98 @@ async function runKeyboardTests() {
     file("configFile", { settings: { ...base, keyboard, ...extra } });
   click("stop");
   try {
+    await test("88 contiguous piano keys include 52 white keys and 36 black keys from A0 to C8", () => {
+      const keys = [...document.querySelectorAll(".key")];
+      assert(
+        keys.length === 88 && keys.every((k, i) => +k.dataset.pitch === 21 + i),
+        "incomplete piano range",
+      );
+      assert(
+        document.querySelectorAll(".key.white").length === 52 &&
+          document.querySelectorAll(".key.black").length === 36,
+        "incorrect key colors",
+      );
+      assert(
+        keys[0].getAttribute("aria-label").startsWith("A0") &&
+          keys.at(-1).getAttribute("aria-label").startsWith("C8"),
+        "range labels",
+      );
+      const layout = K.defaults();
+      assert(
+        K.validRanges(48, 89, layout) &&
+          K.automatic(layout, 48, 89).some((k) => k.pitch === 108),
+        "new upper range rejected",
+      );
+      assert(!K.validRanges(48, 91, layout), "C8 overflow accepted");
+    });
+    await test("C8 is reachable, playable, recordable and retains custom tuning on settings import", async () => {
+      await configure();
+      await load([]);
+      document.querySelector('.key[tabindex="0"]').focus();
+      document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "End",
+          code: "End",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      const top = document.activeElement;
+      assert(+top.dataset.pitch === 108, "End does not reach C8");
+      top.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "ArrowRight",
+          code: "ArrowRight",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      assert(document.activeElement === top, "navigation exceeds C8");
+      click("record");
+      top.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Enter",
+          code: "Enter",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      assert(top.classList.contains("active"), "C8 silent");
+      top.dispatchEvent(
+        new KeyboardEvent("keyup", {
+          key: "Enter",
+          code: "Enter",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      click("stop");
+      assert(
+        heads().some((n) => +n.dataset.pitch === 108),
+        "C8 not recorded",
+      );
+      top.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          bubbles: true,
+          cancelable: true,
+          shiftKey: true,
+          pointerId: 88,
+        }),
+      );
+      $("keyPitch").value = "107";
+      click("applyKey");
+      const tuning = saved().map;
+      assert(tuning[108]?.pitch === 107, "C8 tuning not saved");
+      await configure(K.defaults(), { map: tuning });
+      assert(
+        saved().map[108]?.pitch === 107 &&
+          document
+            .querySelector('.key[data-pitch="108"]')
+            .classList.contains("custom-key"),
+        "C8 tuning discarded on import",
+      );
+      close();
+    });
     await test("legacy settings migrate to the original 37 physical keys", async () => {
       await file("configFile", { settings: base });
       const list = K.bindings(saved().keyboard, 48, 60);
@@ -327,14 +419,14 @@ async function runKeyboardTests() {
       click("openKeyboardSettings");
       document.querySelector('#physicalKeyboard [data-code="F12"]').click();
       click("pickPhysical");
-      document.querySelector('.key[data-pitch="66"]').dispatchEvent(
+      document.querySelector('.key[data-pitch="108"]').dispatchEvent(
         new PointerEvent("pointerdown", {
           bubbles: true,
           cancelable: true,
           pointerId: 40,
         }),
       );
-      assert(saved().keyboard.keys.F12.pitch === 66, "piano note not picked");
+      assert(saved().keyboard.keys.F12.pitch === 108, "piano note not picked");
       assert(
         document.querySelector(".settings").open &&
           !$("keyboardSettings").hidden,

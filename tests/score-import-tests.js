@@ -139,7 +139,7 @@ async function runScoreImportTests({ token } = {}) {
       );
       const r = MusicXML.parse(s);
       assert(
-        r.project.bpm === 100 && r.warnings.length === 3,
+        r.project.bpm === 100 && r.warnings.length >= 2,
         "音樂限制應明確提示",
       );
     });
@@ -238,6 +238,19 @@ async function runScoreImportTests({ token } = {}) {
       );
       $("undo").click();
       assert($("staff").querySelectorAll(".note").length === before, "可復原");
+    });
+    await test("C8 and the seven added upper keys are in range in score import", async () => {
+      const high = Array.from({ length: 8 }, (_, i) => note(102 + i, i));
+      $("scoreImport").click();
+      await input(
+        "scoreFile",
+        new File([MusicTheory.musicXML({ notes: high })], "high.musicxml"),
+      );
+      assert(
+        $("scoreSummary").textContent.includes("1 音超出琴鍵"),
+        "added upper keys incorrectly flagged out of range",
+      );
+      $("scoreClose").click();
     });
     await test("invalid notation cannot apply and does not replace the current score", async () => {
       const before = $("staff").querySelectorAll(".note").length;

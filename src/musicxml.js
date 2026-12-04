@@ -66,8 +66,10 @@
     if (!chosen.length) throw Error("找不到所選聲部");
     let bpm = tempoOf(root),
       meter = null,
-      count = 0;
-    const measures = [];
+      count = 0,
+      keySignature = null;
+    const measures = [],
+      notationBars = [];
     for (const part of chosen) {
       let divisions = 1,
         currentMeter = [4, 4],
@@ -90,6 +92,19 @@
                 divisions > 1e7
               )
                 throw Error("無效的 MusicXML divisions");
+              const keyElement = child(el, "key");
+              if (keyElement && child(keyElement, "fifths")) {
+                const candidate = ScoreNotation.key({
+                  fifths: number(keyElement, "fifths"),
+                  mode:
+                    text(keyElement, "mode", "major") === "minor"
+                      ? "minor"
+                      : "major",
+                });
+                if (!keySignature) keySignature = candidate;
+                else if (keySignature.fifths !== candidate.fifths)
+                  warn("變調號暫以首調顯示，實際音高與音名保留");
+              }
               const time = child(el, "time");
               if (time) {
                 const beats = text(time, "beats")
@@ -150,12 +165,11 @@
                 sound?.hasAttribute("dalsegno") ||
                 sound?.hasAttribute("tocoda")
               )
-                warn("反覆與跳奏未展開，依譜面順序匯入");
+                warn("D.C.／D.S.／Coda 跳奏未展開，依譜面順序匯入");
               break;
             }
             case "barline":
-              if (el.querySelector("repeat,ending"))
-                warn("反覆與跳奏未展開，依譜面順序匯入");
+              /* Repeat barlines are collected below, independently of note timing. */
               break;
             case "note": {
               if (child(el, "grace")) {
@@ -225,6 +239,16 @@
                         ? "left"
                         : "right",
                 ...(hz ? { hz } : {}),
+                ...(!rest && pitch && !transpose && !hz
+                  ? {
+                      written: {
+                        step: text(pitch, "step"),
+                        alter: number(pitch, "alter"),
+                        octave: number(pitch, "octave"),
+                      },
+                      ...(child(el, "accidental") ? { accidental: true } : {}),
+                    }
+                  : {}),
                 ...(Number(
                   el.querySelector("time-modification actual-notes")
                     ?.textContent,
@@ -245,6 +269,25 @@
           extent,
           nominal: (currentMeter[0] * 4) / currentMeter[1],
           implicit: measure.getAttribute("implicit") === "yes",
+          markers:
+            part === chosen[0]
+              ? children(measure, "barline").map((b) => ({
+                  location: b.getAttribute("location") || "right",
+                  repeat: child(b, "repeat")?.getAttribute("direction"),
+                  times: Number(child(b, "repeat")?.getAttribute("times")) || 2,
+                  ending: child(b, "ending")
+                    ? {
+                        type: child(b, "ending").getAttribute("type"),
+                        passes: (
+                          child(b, "ending").getAttribute("number") || ""
+                        )
+                          .split(/[, ]+/)
+                          .filter(Boolean)
+                          .map(Number),
+                      }
+                    : null,
+                }))
+              : [],
         });
       }
       measures.push(local);
@@ -277,9 +320,17 @@
             if (n._stop) warn("部分延音線缺少起點，已保留為獨立音符");
           }
         }
-      offset += pickup ? extent : Math.max(extent, nominal);
+      const length = pickup ? extent : Math.max(extent, nominal);
+      notationBars.push({
+        start: offset,
+        end: offset + length,
+        markers: bars[0].markers,
+      });
+      offset += length;
       if (offset > 10000) throw Error("樂譜總長上限 10,000 拍");
     }
+    if (!meter) warn("未辨識到拍號，先以 4/4 預覽，請對照原譜校正");
+    if (!keySignature) warn("未辨識到調號，先以 C 大調記譜，請對照原譜校正");
     meter ||= [4, 4];
     if (
       ![
@@ -291,6 +342,65 @@
     ) {
       warn(`原譜 ${meter.join("/")}，介面以 4/4 預覽；音符時間保留`);
       meter = [4, 4];
+    }
+    const repeatSections = [],
+      endings = [];
+    let repeatStart = 0,
+      endingStart = null,
+      openRepeat = false,
+      complexRepeats = false;
+    for (const b of notationBars)
+      for (const m of b.markers || []) {
+        if (m.repeat === "forward") {
+          if (openRepeat) complexRepeats = true;
+          openRepeat = true;
+          repeatStart = b.start;
+        }
+        if (m.ending?.type === "start")
+          endingStart = {
+            start: m.location === "right" ? b.end : b.start,
+            passes: m.ending.passes,
+          };
+        if (
+          m.ending &&
+          ["stop", "discontinue"].includes(m.ending.type) &&
+          endingStart
+        ) {
+          endings.push({
+            ...endingStart,
+            end: m.location === "left" ? b.start : b.end,
+          });
+          endingStart = null;
+        }
+        if (m.repeat === "backward") {
+          repeatSections.push({
+            start: repeatStart,
+            end: b.end,
+            times: Math.min(8, Math.max(2, m.times)),
+          });
+          repeatStart = b.end;
+          openRepeat = false;
+        }
+      }
+    for (const r of repeatSections) {
+      r.endings = endings.filter((e) => e.start >= r.start && e.start < r.end);
+      let edge = r.end;
+      for (const e of endings)
+        if (e.start === edge && r.endings.length) {
+          r.endings.push(e);
+          edge = e.end;
+        }
+      if (!r.endings.length) delete r.endings;
+    }
+    let repeats = [];
+    try {
+      if (complexRepeats) throw Error("巢狀反覆");
+      repeats = ScoreNotation.repeats(
+        repeatSections,
+        ((meter?.[0] || 4) * 4) / (meter?.[1] || 4),
+      );
+    } catch {
+      warn("部分反覆為巢狀、未對齊小節或互相重疊，請在調號與反覆設定中校正");
     }
     bpm ||= fallbackBpm;
     if (bpm < 30 || bpm > 240) warn("BPM 已限制於 30～240");
@@ -346,6 +456,8 @@
       project: MusicTheory.validate({
         bpm,
         meter,
+        keySignature: keySignature || { fifths: 0, mode: "major" },
+        repeats,
         notes: normalized.sort(
           (a, b) => a.start - b.start || a.pitch - b.pitch,
         ),

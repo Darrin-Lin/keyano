@@ -353,7 +353,7 @@
         const musical = draft.notes.filter((n) => !n.rest),
           rests = draft.notes.length - musical.length;
         const outside = musical.filter(
-          (n) => n.pitch < 21 || n.pitch > 108,
+          (n) => !KeyboardMapping.isPianoPitch(n.pitch),
         ).length;
         $("audioSummary").textContent =
           `${musical.length} 音・${rests} 休止${outside ? `・${outside} 音超出 88 鍵音域` : ""}・待校正`;

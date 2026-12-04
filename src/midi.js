@@ -38,6 +38,7 @@ window.Midi = (() => {
       tempos = [];
     let id = 0,
       meter = [4, 4],
+      keySignature = { fifths: 0, mode: "major" },
       lastTick = 0;
     for (let t = 0; t < tracks; t++) {
       if (str(4) !== "MTrk") throw Error("找不到 MIDI 音軌");
@@ -70,6 +71,12 @@ window.Midi = (() => {
             });
           if (type === 88 && n === 4 && tick === 0)
             meter = [d.getUint8(p), 2 ** d.getUint8(p + 1)];
+          if (type === 89 && n === 2 && tick === 0) {
+            const fifths = d.getInt8(p),
+              mode = d.getUint8(p + 1);
+            if (Math.abs(fifths) <= 7 && mode <= 1)
+              keySignature = { fifths, mode: mode ? "minor" : "major" };
+          }
           p += n;
           running = 0;
           continue;
@@ -146,9 +153,15 @@ window.Midi = (() => {
       notes: notes.sort((a, b) => a.start - b.start || a.pitch - b.pitch),
       bpm,
       meter,
+      keySignature,
     };
   }
-  function encode(notes, bpm, meter = [4, 4]) {
+  function encode(
+    notes,
+    bpm,
+    meter = [4, 4],
+    keySignature = { fifths: 0, mode: "major" },
+  ) {
     const vlq = (n) => {
       let a = [n & 127];
       while ((n >>= 7)) a.unshift((n & 127) | 128);
@@ -192,6 +205,18 @@ window.Midi = (() => {
         8,
       ],
       last = 0;
+    if (
+      Number.isInteger(keySignature.fifths) &&
+      Math.abs(keySignature.fifths) <= 7
+    )
+      track.push(
+        0,
+        255,
+        89,
+        2,
+        keySignature.fifths & 255,
+        keySignature.mode === "minor" ? 1 : 0,
+      );
     for (const e of events) {
       track.push(...vlq(e.t - last), e.on ? 144 : 128, e.p, e.v);
       last = e.t;

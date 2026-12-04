@@ -6,6 +6,31 @@
   --surface: #fff;
   --bg: #f4f4f4;
 }
+.control-tooltip {
+  position: fixed;
+  z-index: 10000;
+  inset: auto;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #171717;
+  border-radius: 4px;
+  background: #171717;
+  color: #fff;
+  font:
+    12px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-align: left;
+  pointer-events: auto;
+}
+.control-tooltip[hidden] {
+  display: none;
+}
 * {
   box-sizing: border-box;
 }
@@ -1758,4 +1783,103 @@ button[aria-pressed="true"]:focus-visible {
 }
 .settings-tabs {
   flex-wrap: wrap;
+}
+
+#notationDialog {
+  width: min(640px, calc(100vw - 24px));
+  max-height: 85vh;
+  overflow: auto;
+}
+.notation-config {
+  padding: 16px;
+}
+.key-choices {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0;
+}
+.key-choices button {
+  padding: 6px 4px;
+  min-width: 0;
+}
+.repeat-config {
+  padding: 8px 0;
+  border-bottom: 1px solid #d4d4d4;
+  line-height: 2.4;
+}
+.repeat-config input {
+  width: 64px;
+  padding: 4px;
+}
+.repeat-config details {
+  font-size: 12px;
+  line-height: 2;
+}
+.ending-config {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 5px 0;
+}
+.ending-config input {
+  width: 52px;
+}
+.accidental-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.accidental-tools span {
+  min-width: 45px;
+  font-weight: 600;
+}
+#notationError {
+  color: #b91c1c;
+}
+#scoreDiagnostic {
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 160px;
+  overflow: auto;
+}
+#notationDialog {
+  padding: 0;
+  border: 1px solid #999;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+}
+#notationDialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+#notationDialog .dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+#notationDialog h2 {
+  margin: 0;
+  font-size: 16px;
+}
+#notationDialog .segmented {
+  display: flex;
+  gap: 4px;
+}
+@media (max-width: 480px) {
+  .key-choices {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .repeat-config input {
+    width: 48px;
+  }
+  .notation-config {
+    padding: 12px;
+  }
 }

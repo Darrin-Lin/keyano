@@ -67,6 +67,16 @@
       return {
         pitch: n.pitch,
         ...(n.hz ? { hz: n.hz } : {}),
+        ...(ScoreNotation.validWritten(n.written, n.pitch)
+          ? {
+              written: {
+                step: n.written.step,
+                alter: n.written.alter,
+                octave: n.written.octave,
+              },
+              ...(n.accidental ? { accidental: true } : {}),
+            }
+          : {}),
         start: round(n.start),
         duration: round(n.duration),
         velocity: n.velocity,
@@ -86,7 +96,9 @@
         ? data.meter
         : [4, 4];
     return {
-      version: 3,
+      version: 4,
+      keySignature: ScoreNotation.key(data.keySignature),
+      repeats: ScoreNotation.repeats(data.repeats, (meter[0] * 4) / meter[1]),
       notes,
       bpm: Number.isFinite(+data.bpm)
         ? Math.min(240, Math.max(30, +data.bpm))
@@ -94,11 +106,7 @@
       meter: [...meter],
     };
   }
-  const spelling = (p) => ({
-    step: ["C", "C", "D", "D", "E", "F", "F", "G", "G", "A", "A", "B"][p % 12],
-    alter: [1, 3, 6, 8, 10].includes(p % 12) ? 1 : 0,
-    octave: Math.floor(p / 12) - 1,
-  });
+  const spelling = ScoreNotation.spelling;
   const type = (base) =>
     base >= 4
       ? "whole"
@@ -120,7 +128,14 @@
   function musicXML(data) {
     const project = validate(data),
       bar = (project.meter[0] * 4) / project.meter[1],
-      end = Math.max(bar, ...project.notes.map((n) => n.start + n.duration)),
+      end = Math.max(
+        bar,
+        ...project.notes.map((n) => n.start + n.duration),
+        ...project.repeats.flatMap((r) => [
+          r.end,
+          ...(r.endings || []).map((e) => e.end),
+        ]),
+      ),
       bars = Math.ceil((end - 1e-7) / bar),
       div = 960;
     // Partition overlapping events into independent voices. Equal-onset, equal-length
@@ -232,7 +247,11 @@
         xml +=
           "<attributes><divisions>" +
           div +
-          "</divisions><key><fifths>0</fifths></key><time><beats>" +
+          "</divisions><key><fifths>" +
+          project.keySignature.fifths +
+          "</fifths><mode>" +
+          project.keySignature.mode +
+          "</mode></key><time><beats>" +
           project.meter[0] +
           "</beats><beat-type>" +
           project.meter[1] +
@@ -241,6 +260,17 @@
           '</per-minute></metronome></direction-type><sound tempo="' +
           project.bpm +
           '"/></direction>';
+      for (const r of project.repeats) {
+        if (Math.abs(r.start - b * bar) < 1e-6)
+          xml +=
+            '<barline location="left"><repeat direction="forward"/></barline>';
+        for (const e of r.endings || [])
+          if (Math.abs(e.start - b * bar) < 1e-6)
+            xml +=
+              '<barline location="left"><ending number="' +
+              e.passes.join(",") +
+              '" type="start"/></barline>';
+      }
       lanes.forEach((lane, i) => {
         if (i)
           xml +=
@@ -260,12 +290,12 @@
             if (s.rest)
               xml += measureRest ? '<rest measure="yes"/>' : "<rest/>";
             else {
-              const p = spelling(n.pitch);
+              const p = spelling(n.pitch, project.keySignature, n.written);
               xml +=
                 "<pitch><step>" +
                 p.step +
                 "</step>" +
-                (p.alter ? "<alter>1</alter>" : "") +
+                (p.alter ? "<alter>" + p.alter + "</alter>" : "") +
                 "<octave>" +
                 p.octave +
                 "</octave></pitch>";
@@ -285,6 +315,17 @@
                   type(s.base) +
                   "</type>" +
                   (s.dotted ? "<dot/>" : "")) +
+              (!s.rest && n.accidental && !s.tieIn
+                ? "<accidental>" +
+                  {
+                    "-2": "flat-flat",
+                    "-1": "flat",
+                    0: "natural",
+                    1: "sharp",
+                    2: "double-sharp",
+                  }[spelling(n.pitch, project.keySignature, n.written).alter] +
+                  "</accidental>"
+                : "") +
               (s.tuplet
                 ? "<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>"
                 : "") +
@@ -305,6 +346,29 @@
           });
         }
       });
+      for (const r of project.repeats) {
+        const stop = Math.abs(r.end - (b + 1) * bar) < 1e-6;
+        const endings = (r.endings || []).filter(
+          (e) => Math.abs(e.end - (b + 1) * bar) < 1e-6,
+        );
+        if (stop || endings.length)
+          xml +=
+            '<barline location="right">' +
+            endings
+              .map(
+                (e) =>
+                  '<ending number="' +
+                  e.passes.join(",") +
+                  '" type="' +
+                  (stop ? "stop" : "discontinue") +
+                  '"/>',
+              )
+              .join("") +
+            (stop
+              ? '<repeat direction="backward" times="' + r.times + '"/>'
+              : "") +
+            "</barline>";
+      }
       xml += "</measure>";
     }
     return xml + "</part></score-partwise>";

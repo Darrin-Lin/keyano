@@ -18,6 +18,17 @@ use std::{
 use tiny_http::{Header, Method, Response, Server, StatusCode};
 use uuid::Uuid;
 const MAX_FILE: usize = 32_000_000;
+fn engine_error(log: &str) -> String {
+    if log.contains("too low interline") || log.contains("resolution is too low") {
+        "琴譜解析度太低，五線譜線距不足；請開啟圖片自動改善，或改用較高解析度原圖（建議 300 DPI）。".into()
+    } else if log.contains("OutOfMemoryError") || log.contains("Java heap space") {
+        "辨識記憶體不足，請減少頁數或分批辨識。".into()
+    } else if log.contains("No staff") || log.contains("No staves") {
+        "未找到可辨識的五線譜，請使用清晰、端正的印刷琴譜。".into()
+    } else {
+        "辨識引擎未能完成，請展開失敗原因，或嘗試較清晰的原圖及較少頁數。".into()
+    }
+}
 struct Running(std::process::Child);
 impl std::ops::Deref for Running {type Target=std::process::Child;fn deref(&self)->&Self::Target{&self.0}}
 impl std::ops::DerefMut for Running {fn deref_mut(&mut self)->&mut Self::Target{&mut self.0}}
@@ -34,6 +45,7 @@ pub struct JobStatus {
     pub progress: f64,
     pub message: String,
     pub scores: Vec<ScoreFile>,
+    pub diagnostic: String,
 }
 struct Job {
     status: Mutex<JobStatus>,
@@ -101,6 +113,7 @@ impl OmrManager {
                 progress: 0.,
                 message: "準備琴譜辨識…".into(),
                 scores: vec![],
+                diagnostic: String::new(),
             }),
             cancel: AtomicBool::new(false),
         });
@@ -181,7 +194,8 @@ impl OmrManager {
                     }
                     if let Some(status) = process.try_wait().map_err(|e| e.to_string())? {
                         if !status.success() {
-                            return Err("辨識引擎未能完成，請檢查琴譜清晰度或縮小範圍".into());
+                            let text = fs::read_to_string(&log).unwrap_or_default();
+                            return Err(engine_error(&text));
                         }
                         break;
                     }
@@ -250,6 +264,12 @@ impl OmrManager {
                 }
                 Ok(scores)
             })();
+            let log = fs::read_to_string(folder.join("engine.log")).unwrap_or_default();
+            let diagnostic = log.lines()
+                .filter(|l| l.contains("WARN") || l.contains("ERROR") || l.contains("Exception") || l.contains("Caused by:"))
+                .rev().take(12).collect::<Vec<_>>().into_iter().rev()
+                .collect::<Vec<_>>().join("\n")
+                .replace(&folder.to_string_lossy().to_string(), "[暫存目錄]");
             let _ = fs::remove_dir_all(folder);
             let mut s = job.status.lock().unwrap();
             match result {
@@ -260,6 +280,7 @@ impl OmrManager {
                     s.scores = scores;
                 }
                 Err(message) => {
+                    s.diagnostic = diagnostic.chars().take(3000).collect();
                     s.state = if job.cancel.load(Ordering::Relaxed) {
                         "cancelled"
                     } else {
@@ -418,6 +439,12 @@ impl OmrManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn recognition_errors_explain_low_resolution_and_memory() {
+        assert!(engine_error("With a too low interline value of 3 pixels").contains("解析度太低"));
+        assert!(engine_error("java.lang.OutOfMemoryError: Java heap space").contains("記憶體不足"));
+        assert!(engine_error("No staves found").contains("五線譜"));
+    }
     #[test]
     fn documents_and_pages_are_bounded() {
         assert!(validate("score.pdf", b"%PDF-1.7", &[1, 2]).is_ok());

@@ -65,8 +65,7 @@
     for (const [key, v] of Object.entries(raw.map || {})) {
       if (
         !/^\d+$/.test(key) ||
-        +key < 21 ||
-        +key > 108 ||
+        !KeyboardMapping.isPianoPitch(+key) ||
         !v ||
         !Number.isInteger(v.pitch) ||
         v.pitch < 0 ||
@@ -125,9 +124,9 @@
     );
   }
 
-  const pianoStart = 21,
-    pianoEnd = 108;
+  const { start: pianoStart, end: pianoEnd } = KeyboardMapping.pianoRange;
   const isBlack = KeyboardMapping.isBlack;
+  const trebleFor = (n) => (n.hand ? n.hand === "right" : n.pitch >= 60);
   const rowName = (hand) => (hand === "left" ? "下排" : "上排");
   const handEnd = (hand, base) =>
     Math.max(
@@ -174,7 +173,12 @@
     recordCursor = 0,
     cursorExplicit = false,
     inputDuration = settings.durationShortcuts[0],
-    meter = [4, 4];
+    meter = [4, 4],
+    keySignature = { fifths: 0, mode: "major" },
+    repeats = [],
+    scoreLeft = 120,
+    playbackPlan = null,
+    practicePlan = null;
   let keyEditing = false,
     physicalSelection = null,
     physicalPicking = false,
@@ -869,7 +873,14 @@
       $("physicalPitch").focus();
   }
   function projectData() {
-    return { version: 3, bpm: +$("tempo").value, meter, notes };
+    return {
+      version: 4,
+      bpm: +$("tempo").value,
+      meter,
+      keySignature,
+      repeats,
+      notes,
+    };
   }
   function stateData() {
     return JSON.stringify({ ...projectData(), cursor: recordCursor, selected });
@@ -914,12 +925,27 @@
     recordCursor = state.cursor;
     selected = state.selected;
     meter = state.meter;
+    keySignature = ScoreNotation.key(state.keySignature);
+    repeats = ScoreNotation.repeats(state.repeats, (meter[0] * 4) / meter[1]);
     $("tempo").value = state.bpm;
     cursorExplicit = true;
     $("meter").textContent = meter.join("/");
     recordUI();
     $("editor").replaceChildren();
     render();
+  }
+  // Reserve engraving space at bar boundaries for accidentals and repeat dots.
+  function scoreX(at) {
+    const bar = (meter[0] * 4) / meter[1];
+    return scoreLeft + at * 64 + Math.floor((at + 1e-7) / bar) * 40;
+  }
+  function scoreBeat(x) {
+    const bar = (meter[0] * 4) / meter[1],
+      relative = Math.max(0, x - scoreLeft),
+      index = Math.floor(relative / (bar * 64 + 40));
+    return (
+      index * bar + Math.min(bar, (relative - index * (bar * 64 + 40)) / 64)
+    );
   }
   function render() {
     notes.sort((a, b) => a.start - b.start || a.pitch - b.pitch);
@@ -928,23 +954,29 @@
     $("undo").disabled = performing || !history.length;
     $("redo").disabled = performing || !future.length;
     $("noteCount").textContent = notes.filter((n) => !n.rest).length + " 音";
+    scoreLeft = 144 + Math.abs(keySignature.fifths) * 11;
+    $("keySignatureLabel").textContent = ScoreNotation.keyName(keySignature);
     const svg = $("staff"),
       bar = (meter[0] * 4) / meter[1],
-      end = Math.max(bar, ...notes.map((n) => n.start + n.duration)),
-      width = Math.max(900, 170 + Math.ceil(end / bar) * bar * 64);
-    const pitchY = (p) =>
-      p >= 60
-        ? 90 -
-          ([0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][p % 12] +
-            7 * Math.floor(p / 12) -
-            35) *
-            5
-        : 155 -
-          ([0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][p % 12] +
-            7 * Math.floor(p / 12) -
-            28) *
-            5;
-    const ys = notes.filter((n) => !n.rest).map((n) => pitchY(n.pitch)),
+      end = Math.max(
+        bar,
+        ...notes.map((n) => n.start + n.duration),
+        ...repeats.flatMap((r) => [
+          r.end,
+          ...(r.endings || []).map((e) => e.end),
+        ]),
+      ),
+      width = Math.max(900, scoreX(Math.ceil(end / bar) * bar) + 50);
+    const written = (n) =>
+      ScoreNotation.spelling(n.pitch, keySignature, n.written);
+    const pitchY = (p, n) => {
+      const w = written(n || notes.find((v) => v.pitch === p) || { pitch: p }),
+        step = ScoreNotation.steps.indexOf(w.step) + 7 * (w.octave + 1);
+      return trebleFor(n || { pitch: p })
+        ? 90 - (step - 35) * 5
+        : 155 - (step - 28) * 5;
+    };
+    const ys = notes.filter((n) => !n.rest).map((n) => pitchY(n.pitch, n)),
       minY = Math.min(0, ...ys.map((y) => y - 42)),
       maxY = Math.max(200, ...ys.map((y) => y + 32)),
       height = maxY - minY;
@@ -981,20 +1013,41 @@
       { x: 25, y: 140, "font-size": 40, fill: "#171717", class: "music" },
       "\uE062",
     );
+    const keyPositions =
+      keySignature.fifths > 0
+        ? [40, 55, 35, 50, 65, 45, 60]
+        : [60, 45, 65, 50, 70, 55, 75];
+    for (let i = 0; i < Math.abs(keySignature.fifths); i++)
+      for (const offset of [0, 100])
+        add(
+          "text",
+          {
+            x: 60 + i * 11,
+            y: keyPositions[i] + offset,
+            "font-size": 40,
+            class: "music key-signature",
+          },
+          keySignature.fifths > 0 ? "\uE262" : "\uE260",
+        );
     for (const y of [55, 145]) {
       add(
         "text",
-        { x: 80, y, "font-size": 18, "text-anchor": "middle" },
+        { x: scoreLeft - 64, y, "font-size": 18, "text-anchor": "middle" },
         String(meter[0]),
       );
       add(
         "text",
-        { x: 80, y: y + 19, "font-size": 18, "text-anchor": "middle" },
+        {
+          x: scoreLeft - 64,
+          y: y + 19,
+          "font-size": 18,
+          "text-anchor": "middle",
+        },
         String(meter[1]),
       );
     }
     for (let t = 0; t <= Math.ceil(end / bar) * bar; t += bar) {
-      const x = 120 + t * 64 - 12;
+      const x = scoreX(t) - 40;
       add("line", {
         x1: x,
         x2: x,
@@ -1009,10 +1062,58 @@
         String(Math.round(t / bar) + 1),
       );
     }
+    for (const r of repeats) {
+      for (const [at, forward] of [
+        [r.start, true],
+        [r.end, false],
+      ]) {
+        const x = scoreX(at) - 40,
+          d = forward ? 1 : -1;
+        add("line", {
+          x1: x,
+          x2: x,
+          y1: 40,
+          y2: 170,
+          stroke: "#171717",
+          "stroke-width": 3,
+          class: "repeat-bar",
+        });
+        add("line", {
+          x1: x + d * 5,
+          x2: x + d * 5,
+          y1: 40,
+          y2: 170,
+          stroke: "#171717",
+        });
+        for (const y of [55, 65, 145, 155])
+          add("circle", {
+            cx: x + d * 11,
+            cy: y,
+            r: 2,
+            fill: "#171717",
+            class: "repeat-dot",
+          });
+      }
+      for (const e of r.endings || []) {
+        const x = scoreX(e.start) - 40,
+          end = scoreX(e.end) - 40;
+        add("path", {
+          d: `M ${x} 23 V 9 H ${end} V 23`,
+          fill: "none",
+          stroke: "#171717",
+          class: "ending-bracket",
+        });
+        add(
+          "text",
+          { x: x + 5, y: 20, "font-size": 10 },
+          e.passes.join(",") + ".",
+        );
+      }
+    }
     const scoreY = pitchY;
     const chordGroups = new Map();
     for (const n of notes.filter((n) => !n.rest)) {
-      const key = [n.start, n.duration, n.pitch >= 60].join(":");
+      const key = [n.start, n.duration, trebleFor(n)].join(":");
       if (!chordGroups.has(key)) chordGroups.set(key, []);
       chordGroups.get(key).push(n);
     }
@@ -1020,20 +1121,20 @@
     for (const n of notes) {
       const peers = n.rest
           ? []
-          : chordGroups.get([n.start, n.duration, n.pitch >= 60].join(":")),
+          : chordGroups.get([n.start, n.duration, trebleFor(n)].join(":")),
         ordered = (peers || [])
           .slice()
-          .sort((a, b) => scoreY(b.pitch) - scoreY(a.pitch)),
+          .sort((a, b) => scoreY(b.pitch, b) - scoreY(a.pitch, a)),
         offsets = new Map();
       const stemDown =
         !n.rest &&
-        ordered.reduce((total, v) => total + scoreY(v.pitch), 0) /
+        ordered.reduce((total, v) => total + scoreY(v.pitch, v), 0) /
           ordered.length <
-          (n.pitch >= 60 ? 60 : 150);
+          (trebleFor(n) ? 60 : 150);
       let previousY = null,
         shifted = false;
       for (const peer of ordered) {
-        const py = scoreY(peer.pitch);
+        const py = scoreY(peer.pitch, peer);
         shifted =
           previousY !== null && Math.abs(py - previousY) <= 5
             ? !shifted
@@ -1060,30 +1161,27 @@
           dotted = fullBarRest ? false : part.dotted,
           base = fullBarRest ? 4 : part.base;
         at = part.start;
-        const pc = n.pitch % 12,
-          step =
-            [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][pc] +
-            7 * Math.floor(n.pitch / 12),
-          treble = n.pitch >= 60,
+        const w = written(n),
+          step = ScoreNotation.steps.indexOf(w.step) + 7 * (w.octave + 1),
+          treble = trebleFor(n),
           y = n.rest
             ? 60
             : treble
               ? 90 - (step - 35) * 5
               : 155 - (step - 28) * 5,
           x =
-            120 +
-            at * 64 +
+            scoreX(at) +
             (fullBarRest ? bar * 32 - 12 : 0) +
             (offsets.get(n.id) || 0),
-          stemX = 120 + at * 64 + (stemDown ? -5 : 5),
+          stemX = scoreX(at) + (stemDown ? -5 : 5),
           leader = n.rest ? false : ordered[0]?.id === n.id,
           stemTop = n.rest
             ? 0
-            : Math.min(...ordered.map((v) => scoreY(v.pitch))) -
+            : Math.min(...ordered.map((v) => scoreY(v.pitch, v))) -
               (stemDown ? 0 : 28),
           stemBottom = n.rest
             ? 0
-            : Math.max(...ordered.map((v) => scoreY(v.pitch))) +
+            : Math.max(...ordered.map((v) => scoreY(v.pitch, v))) +
               (stemDown ? 28 : 0);
         let element;
         if (n.rest) {
@@ -1186,13 +1284,15 @@
               treble,
               step,
             ].join(":"),
-            alter = isBlack(n.pitch) ? 1 : 0,
-            oldAlter = accidentalState.get(accidentalKey) || 0;
-          if (previous === null && alter !== oldAlter) {
+            alter = w.alter,
+            oldAlter =
+              accidentalState.get(accidentalKey) ??
+              ScoreNotation.keyAlter(keySignature)[w.step];
+          if (previous === null && (alter !== oldAlter || n.accidental)) {
             add(
               "text",
               { x: x - 18, y: y + 4, "font-size": 14, class: "accidental" },
-              alter ? "♯" : "♮",
+              { "-2": "𝄫", "-1": "♭", 0: "♮", 1: "♯", 2: "𝄪" }[alter],
             );
             accidentalState.set(accidentalKey, alter);
           }
@@ -1293,7 +1393,7 @@
     }
     ScoreEngraving.beams(svg, add, meter);
     ScoreEngraving.tuplets(svg, add);
-    const cursorX = 120 + recordCursor * 64;
+    const cursorX = scoreX(recordCursor);
     add("line", {
       x1: cursorX,
       x2: cursorX,
@@ -1306,8 +1406,8 @@
       "pointer-events": "none",
     });
     add("line", {
-      x1: 120,
-      x2: 120,
+      x1: scoreLeft,
+      x2: scoreLeft,
       y1: 30,
       y2: 182,
       stroke: "#171717",
@@ -1345,6 +1445,62 @@
       $("np").parentElement.hidden = true;
       $("nv").parentElement.hidden = true;
     }
+    if (!n.rest) {
+      const box = document.createElement("div");
+      box.className = "accidental-tools";
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", "音符升降記號");
+      const name = document.createElement("span");
+      name.textContent = ScoreNotation.writtenName(
+        ScoreNotation.spelling(n.pitch, keySignature, n.written),
+      );
+      box.append(name);
+      for (const [text, alter] of [
+        ["自動", null],
+        ["♯", 1],
+        ["♭", -1],
+        ["♮", 0],
+      ]) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.title =
+          alter === null
+            ? "依調號自動記譜"
+            : { 1: "升半音記號", "-1": "降半音記號", 0: "還原記號" }[alter];
+        b.onclick = () => {
+          const w = ScoreNotation.spelling(n.pitch, keySignature, n.written),
+            p =
+              alter === null ? n.pitch : ScoreNotation.pitchOf({ ...w, alter });
+          if (p < 0 || p > 127) return;
+          stop();
+          snapshot();
+          if (alter === null) {
+            delete n.written;
+            delete n.accidental;
+          } else {
+            n.pitch = p;
+            n.written = { ...w, alter };
+            n.accidental = true;
+          }
+          edit(n.id);
+        };
+        box.append(b);
+      }
+      const enh = document.createElement("button");
+      enh.textContent = "等音";
+      enh.title = "切換等音寫法，保持音高";
+      enh.onclick = () => {
+        const w = ScoreNotation.spelling(n.pitch, keySignature, n.written);
+        const next = ScoreNotation.spelling(n.pitch, w.alter > 0 ? -7 : 7);
+        stop();
+        snapshot();
+        n.written = next;
+        n.accidental = true;
+        edit(n.id);
+      };
+      box.append(enh);
+      $("editor").prepend(box);
+    }
     $("update").onclick = () => {
       const [p, s, d, v] = ["np", "ns", "nd", "nv"].map((k) => +$(k).value),
         hz = $("nh").value === "" ? null : +$("nh").value;
@@ -1367,6 +1523,10 @@
         return status("音符數值超出範圍");
       stop();
       snapshot();
+      if (p !== n.pitch) {
+        delete n.written;
+        delete n.accidental;
+      }
       Object.assign(n, { pitch: p, start: s, duration: d, velocity: v });
       if (hz === null) delete n.hz;
       else n.hz = hz;
@@ -1448,8 +1608,11 @@
   function frame() {
     if (!playing) return;
     const rate = scoreRate();
-    beat = (ctx.currentTime - origin) * rate;
-    for (const n of notes) {
+    const elapsed = (ctx.currentTime - origin) * rate;
+    beat = playbackPlan
+      ? ScoreNotation.scorePosition(playbackPlan, elapsed)
+      : elapsed;
+    for (const n of playbackPlan?.notes || notes) {
       if (
         n.rest ||
         (loopOn &&
@@ -1458,9 +1621,9 @@
         scheduled.has(n.id)
       )
         continue;
-      if (n.start <= beat + rate * 0.12) {
+      if (n.start <= elapsed + rate * 0.12) {
         scheduled.add(n.id);
-        if (n.start + n.duration > beat) {
+        if (n.start + n.duration > elapsed) {
           const start = Math.max(ctx.currentTime, origin + n.start / rate),
             end =
               origin +
@@ -1489,7 +1652,12 @@
       nextTransportFrame(frame);
       return;
     }
-    if (beat > Math.max(0, ...notes.map((n) => n.start + n.duration)) + 0.5) {
+    if (
+      elapsed >
+      (playbackPlan?.duration ??
+        Math.max(0, ...notes.map((n) => n.start + n.duration))) +
+        0.5
+    ) {
       stop();
       return;
     }
@@ -1506,6 +1674,11 @@
     stop();
     if (!notes.length) return status("先載入 MIDI、示範或新增音符");
     audio();
+    try {
+      playbackPlan = loopOn ? null : ScoreNotation.playback(projectData());
+    } catch (e) {
+      return status(e.message);
+    }
     playing = true;
     origin =
       ctx.currentTime + 0.08 - (loopOn ? settings.loopStart / scoreRate() : 0);
@@ -1848,7 +2021,7 @@
     const area = $("staff").parentElement;
     area.scrollLeft = Math.max(
       0,
-      (120 + recordCursor * 64) * settings.scoreZoom - area.clientWidth * 0.7,
+      scoreX(recordCursor) * settings.scoreZoom - area.clientWidth * 0.7,
     );
   }
 
@@ -1900,7 +2073,7 @@
         $("staff").getScreenCTM().inverse(),
       ),
       x = point.x;
-    setCursor(Math.max(0, Math.round(((x - 120) / 64) * 4) / 4));
+    setCursor(Math.max(0, Math.round(scoreBeat(x) * 4) / 4));
   });
   $("clear").onclick = () => {
     if (!notes.length) return;
@@ -1908,6 +2081,7 @@
     stop();
     snapshot();
     notes = [];
+    repeats = [];
     selected = null;
     recordCursor = 0;
     cursorExplicit = false;
@@ -1998,6 +2172,8 @@
     selected = null;
     recordUI();
     meter = data.meter;
+    keySignature = data.keySignature;
+    repeats = data.repeats;
     $("meter").textContent = meter.join("/");
     $("tempo").value = data.bpm;
     $("editor").replaceChildren();
@@ -2101,7 +2277,12 @@
   $("export").onclick = () =>
     download(
       "keylight.mid",
-      Midi.encode(notes, +$("tempo").value, meter),
+      Midi.encode(
+        ScoreNotation.playback(projectData()).notes,
+        +$("tempo").value,
+        meter,
+        keySignature,
+      ),
       "audio/midi",
     );
   $("add").onclick = () => {
@@ -2286,6 +2467,8 @@
     }
   };
   $("meter").onclick = () => {
+    if (repeats.length)
+      return status("請先在調號與反覆設定移除反覆，再變更拍號");
     stop();
     snapshot();
     const meters = [
@@ -2321,7 +2504,7 @@
     );
     document.body.classList.toggle("performing", active);
     for (const el of document.querySelectorAll(
-      "#record,#play,#tempo,#speed,#cursor,#toEnd,#single,#hand,#undo,#clear,#add,#meter,#rest,#durations button,#import,#project,#placeLeft,#placeRight,#reset,#tuning,#presets button,#triplet,#redo,#practiceSettings input,#practiceSettings button,#keyboardSettings input,#keyboardSettings button,#editKeys,#applyKey,#loop",
+      "#notationSettings,#record,#play,#tempo,#speed,#cursor,#toEnd,#single,#hand,#undo,#clear,#add,#meter,#rest,#durations button,#import,#project,#placeLeft,#placeRight,#reset,#tuning,#presets button,#triplet,#redo,#practiceSettings input,#practiceSettings button,#keyboardSettings input,#keyboardSettings button,#editKeys,#applyKey,#loop",
     ))
       el.disabled = active;
     $("undo").disabled = active || !history.length;
@@ -2431,7 +2614,7 @@
   function updatePlayhead(position) {
     const line = document.querySelector(".playhead");
     if (!line) return;
-    const x = 120 + Math.max(0, position) * 64;
+    const x = scoreX(Math.max(0, position));
     line.setAttribute("x1", x);
     line.setAttribute("x2", x);
     line.setAttribute("visibility", "visible");
@@ -2457,8 +2640,18 @@
     if (!force && (!practiceRun || practiceVersion === practiceRun.version))
       return;
     practiceVersion = practiceRun?.version ?? -1;
+    const resultsBySource = new Map(),
+      rank = { wrong: 4, holding: 3, pending: 2, correct: 1 };
+    for (const n of practiceRun?.notes || []) {
+      const id = n.sourceId ?? n.id,
+        r = practiceRun.results.get(n.id),
+        old = resultsBySource.get(id);
+      if (r && (!old || rank[r.status] > rank[old.status]))
+        resultsBySource.set(id, r);
+    }
+    const sourceResult = (id) => resultsBySource.get(id);
     for (const el of document.querySelectorAll("#staff .note")) {
-      const r = practiceRun?.results.get(+el.dataset.id);
+      const r = sourceResult(+el.dataset.id);
       el.classList.toggle("practice-wrong", r?.status === "wrong");
       el.classList.toggle("practice-holding", r?.status === "holding");
       if (!r && el.dataset.baseLabel)
@@ -2493,7 +2686,7 @@
         "practice-wrong",
         el.dataset.practiceIds
           .split(",")
-          .some((id) => practiceRun?.results.get(+id)?.status === "wrong"),
+          .some((id) => sourceResult(+id)?.status === "wrong"),
       );
     const marks = $("practiceMarks");
     if (marks) {
@@ -2505,14 +2698,21 @@
           "http://www.w3.org/2000/svg",
           "text",
         );
-        text.setAttribute("x", 120 + n.start * 64);
-        text.setAttribute("y", n.pitch < 60 && !n.rest ? 195 : 15);
+        text.setAttribute("x", scoreX(n.sourceStart ?? n.start));
+        text.setAttribute("y", !trebleFor(n) && !n.rest ? 195 : 15);
         text.setAttribute("class", "assessment-mark");
         text.textContent = "×";
         marks.append(text);
       }
       for (const m of practiceRun?.mistakes ?? []) {
-        const x = 120 + Math.max(0, m.beat) * 64,
+        const x = scoreX(
+            Math.max(
+              0,
+              practicePlan
+                ? ScoreNotation.scorePosition(practicePlan, m.beat)
+                : m.beat,
+            ),
+          ),
           path = document.createElementNS("http://www.w3.org/2000/svg", "path");
         path.setAttribute("d", "M " + (x - 4) + " 104 l 8 8 m -8 0 l 8 -8");
         path.setAttribute("stroke", "#b91c1c");
@@ -2536,7 +2736,7 @@
   function performanceFrame() {
     if (!performing) return;
     const raw = practiceNow();
-    beat = raw;
+    beat = practicePlan ? ScoreNotation.scorePosition(practicePlan, raw) : raw;
     const state = $("practiceState");
     state.dataset.beat = raw.toFixed(4);
     if (raw < (loopOn ? settings.loopStart : 0)) {
@@ -2562,7 +2762,7 @@
       practiceRun.advance(raw - (settings.latency / 1000) * practiceRate);
       $("position").textContent = raw.toFixed(1) + " 拍";
     }
-    updatePlayhead(Math.max(loopOn ? settings.loopStart : 0, raw));
+    updatePlayhead(Math.max(loopOn ? settings.loopStart : 0, beat));
     drawRoll();
     paintKeys();
     paintPractice();
@@ -2596,7 +2796,12 @@
     audio();
     setPlacement(null);
     practiceRate = scoreRate();
-    const practiceNotes = notes
+    try {
+      practicePlan = loopOn ? null : ScoreNotation.playback(projectData());
+    } catch (e) {
+      return status(e.message);
+    }
+    const practiceNotes = (practicePlan?.notes || notes)
       .filter(
         (n) =>
           (settings.practiceHand === "all" ||
@@ -2977,6 +3182,18 @@
     for (const detail of document.querySelectorAll("header details[open]"))
       if (!detail.contains(e.target)) detail.open = false;
   });
+  NotationUI.mount({
+    getProject: projectData,
+    onStatus: status,
+    onApply: (p) => {
+      stop();
+      snapshot();
+      keySignature = p.keySignature;
+      repeats = p.repeats;
+      render();
+      status("已更新調號與反覆");
+    },
+  });
   refreshView();
   populateShortcutSettings();
   refreshShortcutLabels();
@@ -2989,6 +3206,8 @@
       restoring = true;
       notes = data.notes.map((n) => ({ ...n, id: nextId++ }));
       meter = data.meter;
+      keySignature = data.keySignature;
+      repeats = data.repeats;
       $("meter").textContent = meter.join("/");
       $("tempo").value = data.bpm;
       recordCursor = Math.min(10000, Math.max(0, +saved.cursor || 0));

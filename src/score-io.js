@@ -190,6 +190,9 @@
     return {
       kind: "image",
       pages: 1,
+      async prepare() {
+        return prepareImage(image, file);
+      },
       async canvas() {
         const scale = Math.min(
             1,
@@ -211,5 +214,127 @@
       },
     };
   }
-  globalThis.ScoreIO = { open, xml, bytes };
+  async function prepareImage(image, original) {
+    const width = image.naturalWidth || image.width,
+      height = image.naturalHeight || image.height;
+    const sample = document.createElement("canvas"),
+      ratio = Math.min(1, 1600 / width);
+    sample.width = Math.round(width * ratio);
+    sample.height = Math.round(height * ratio);
+    const sc = sample.getContext("2d", { willReadFrequently: true });
+    sc.fillStyle = "white";
+    sc.fillRect(0, 0, sample.width, sample.height);
+    sc.drawImage(image, 0, 0, sample.width, sample.height);
+    const data = sc.getImageData(0, 0, sample.width, sample.height).data,
+      peaks = [];
+    let inLine = false;
+    for (let y = 0; y < sample.height; y++) {
+      let dark = 0;
+      for (let x = 0; x < sample.width; x++) {
+        const i = (y * sample.width + x) * 4;
+        if (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114 < 205)
+          dark++;
+      }
+      const line = dark > sample.width * 0.3;
+      if (line && !inLine) peaks.push(y);
+      inLine = line;
+    }
+    const gaps = new Map();
+    for (let i = 1; i < peaks.length; i++) {
+      const gap = peaks[i] - peaks[i - 1];
+      if (gap >= 2 && gap <= 30) gaps.set(gap, (gaps.get(gap) || 0) + 1);
+    }
+    const likely = [...gaps].sort((a, b) => b[1] - a[1])[0];
+    const spacing = likely?.[1] >= 5 ? likely[0] / ratio : null;
+    const requested = spacing
+      ? Math.max(1, Math.ceil(12 / spacing))
+      : width < 800
+        ? 4
+        : 1;
+    const scale = Math.min(
+      4,
+      requested,
+      4000 / width,
+      Math.sqrt(16e6 / (width * height)),
+    );
+    if (scale <= 1.05) return { file: original, scale: 1, spacing };
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const c = canvas.getContext("2d");
+    c.fillStyle = "white";
+    c.fillRect(0, 0, canvas.width, canvas.height);
+    // A separable Lanczos filter preserves thin staff lines better than the
+    // browser's platform-dependent canvas scaler on small score images.
+    const source = document.createElement("canvas");
+    source.width = width;
+    source.height = height;
+    const gc = source.getContext("2d", { willReadFrequently: true });
+    gc.fillStyle = "white";
+    gc.fillRect(0, 0, width, height);
+    gc.drawImage(image, 0, 0);
+    const pixels = gc.getImageData(0, 0, width, height).data;
+    const gray = new Uint8ClampedArray(width * height);
+    for (let i = 0; i < gray.length; i++)
+      gray[i] = Math.round(
+        pixels[i * 4] * 0.299 +
+          pixels[i * 4 + 1] * 0.587 +
+          pixels[i * 4 + 2] * 0.114,
+      );
+    const kernel = (x) => {
+      x = Math.abs(x);
+      return x < 1e-8
+        ? 1
+        : x >= 3
+          ? 0
+          : (3 * Math.sin(Math.PI * x) * Math.sin((Math.PI * x) / 3)) /
+            (Math.PI * Math.PI * x * x);
+    };
+    const weights = (from, to) =>
+      Array.from({ length: to }, (_, i) => {
+        const center = ((i + 0.5) * from) / to - 0.5,
+          items = [];
+        let total = 0;
+        for (
+          let j = Math.max(0, Math.ceil(center - 3));
+          j <= Math.min(from - 1, Math.floor(center + 3));
+          j++
+        ) {
+          const w = kernel(center - j);
+          items.push([j, w]);
+          total += w;
+        }
+        return items.map(([j, w]) => [j, w / total]);
+      });
+    const wx = weights(width, canvas.width),
+      wy = weights(height, canvas.height),
+      horizontal = new Uint8ClampedArray(canvas.width * height);
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < canvas.width; x++) {
+        let v = 0;
+        for (const [j, w] of wx[x]) v += gray[y * width + j] * w;
+        horizontal[y * canvas.width + x] = Math.round(v);
+      }
+    const out = c.createImageData(canvas.width, canvas.height);
+    for (let y = 0; y < canvas.height; y++)
+      for (let x = 0; x < canvas.width; x++) {
+        let v = 0;
+        for (const [j, w] of wy[y]) v += horizontal[j * canvas.width + x] * w;
+        const i = (y * canvas.width + x) * 4;
+        out.data[i] = out.data[i + 1] = out.data[i + 2] = Math.round(v);
+        out.data[i + 3] = 255;
+      }
+    c.putImageData(out, 0, 0);
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/png"),
+    );
+    if (!blob || blob.size > 32e6)
+      throw Error("圖片改善後超過大小限制，請改用原圖或縮小範圍");
+    return {
+      file: new File([blob], "score-enhanced.png", { type: "image/png" }),
+      scale,
+      spacing,
+    };
+  }
+  globalThis.ScoreIO = { open, xml, bytes, prepareImage };
 })();

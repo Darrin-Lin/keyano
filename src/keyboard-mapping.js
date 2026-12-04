@@ -1,6 +1,9 @@
 /* Physical key positions, independent of the OS keyboard language. */
 (() => {
   "use strict";
+  const pianoRange = Object.freeze({ start: 21, end: 108 });
+  const isPianoPitch = (p) =>
+    Number.isInteger(p) && p >= pianoRange.start && p <= pianoRange.end;
   const rows = {
     function: {
       name: "F1–F12",
@@ -133,9 +136,8 @@
   }
   function validRanges(left, right, config) {
     return (
-      [left, right].every(
-        (p) => Number.isInteger(p) && p >= 21 && p <= 108 && !isBlack(p),
-      ) && automatic(config, left, right).every((k) => k.pitch <= 108)
+      [left, right].every((p) => isPianoPitch(p) && !isBlack(p)) &&
+      automatic(config, left, right).every((k) => isPianoPitch(k.pitch))
     );
   }
   function chooseRow(config, lane, row) {
@@ -150,6 +152,8 @@
     return next;
   }
   globalThis.KeyboardMapping = {
+    pianoRange,
+    isPianoPitch,
     rows,
     lanes,
     allCodes,

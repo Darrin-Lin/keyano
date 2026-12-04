@@ -102,3 +102,25 @@ document.querySelector("#scoreTests").onclick = async () => {
     result.textContent = e.stack;
   }
 };
+
+document.querySelector("#notationTests").onclick = async () => {
+  const result = document.querySelector("#result"),
+    frame = document.querySelector("#app");
+  try {
+    if (!frame.contentWindow.runNotationTests)
+      await new Promise((resolve, reject) => {
+        const s = frame.contentDocument.createElement("script");
+        s.src = "../tests/notation-tests.js";
+        s.onload = resolve;
+        s.onerror = reject;
+        frame.contentDocument.head.append(s);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runNotationTests(),
+      null,
+      2,
+    );
+  } catch (e) {
+    result.textContent = e.stack;
+  }
+};

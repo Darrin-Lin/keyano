@@ -103,6 +103,7 @@
         "scoreTo",
         "scoreRecognize",
         "scoreFile",
+        "scoreEnhance",
       ])
         $(id).disabled = value;
       $("scoreProgressArea").hidden = !value;
@@ -228,10 +229,20 @@
       $("scorePage").value = +$("scorePage").value + 1;
       paint();
     };
-    $("scoreZoom").onclick = () => {
-      const value = $("scoreZoom").getAttribute("aria-pressed") !== "true";
-      $("scoreZoom").setAttribute("aria-pressed", value);
+    $("scorePreviewZoom").onclick = () => {
+      const value =
+        $("scorePreviewZoom").getAttribute("aria-pressed") !== "true";
+      $("scorePreviewZoom").setAttribute("aria-pressed", value);
       $("scorePaper").classList.toggle("zoomed", value);
+    };
+    $("scoreEnhance").onclick = () => {
+      const active = $("scoreEnhance").getAttribute("aria-pressed") !== "true";
+      $("scoreEnhance").setAttribute("aria-pressed", String(active));
+      $("scoreEnhance").textContent = active ? "自動" : "原圖";
+      $("scorePreparation").textContent = "";
+      draft = null;
+      $("scoreApply").disabled = true;
+      $("scoreResult").hidden = true;
     };
     function preview(resetBpm = true) {
       draft = null;
@@ -255,7 +266,9 @@
           $("scoreParts").append(b);
         }
         const ns = draft.notes.filter((n) => !n.rest),
-          outside = ns.filter((n) => n.pitch < 21 || n.pitch > 108).length;
+          outside = ns.filter(
+            (n) => !KeyboardMapping.isPianoPitch(n.pitch),
+          ).length;
         $("scoreSummary").textContent =
           `${ns.length} 音・${draft.notes.length - ns.length} 休止・${draft.meter.join("/")}${outside ? "・" + outside + " 音超出琴鍵" : ""}`;
         $("scoreWarnings").replaceChildren();
@@ -300,6 +313,8 @@
       xmlText = "";
       rawScores = [];
       $("scoreResult").hidden = true;
+      $("scoreErrorDetails").hidden = true;
+      $("scorePreparation").textContent = "";
       $("scoreOriginal").hidden = true;
       $("scoreRange").hidden = true;
       $("scoreMovements").replaceChildren();
@@ -314,6 +329,7 @@
           return;
         }
         source = opened;
+        $("scoreEnhanceRow").hidden = source.kind !== "image";
         if (source.kind === "xml") {
           xmlText = source.xml;
           part = "all";
@@ -365,8 +381,23 @@
       $("scoreProgress").value = 0;
       message("準備辨識…");
       try {
+        $("scoreErrorDetails").hidden = true;
+        $("scorePreparation").textContent = "";
+        let input = file;
+        if (
+          source.kind === "image" &&
+          $("scoreEnhance").getAttribute("aria-pressed") === "true"
+        ) {
+          const prepared = await source.prepare();
+          if (seq !== sequence) return;
+          input = prepared.file;
+          $("scorePreparation").textContent =
+            prepared.scale > 1
+              ? `原圖解析度偏低，已放大 ${prepared.scale.toFixed(1)} 倍供辨識；放大不會補回遺失細節，結果仍需校正。`
+              : "使用原圖辨識；若線譜仍不清楚，請改用高解析度來源。";
+        }
         const result = await api.start(
-          file,
+          input,
           Array.from({ length: to - from + 1 }, (_, i) => from + i),
         );
         if (seq !== sequence) {
@@ -393,7 +424,13 @@
             await choose(0);
             break;
           }
-          if (status.state !== "running") throw Error(status.message);
+          if (status.state !== "running") {
+            $("scoreDiagnostic").textContent =
+              status.diagnostic || status.message;
+            $("scoreErrorDetails").hidden = false;
+            $("scoreErrorDetails").open = true;
+            throw Error(status.message);
+          }
           await new Promise((r) => setTimeout(r, 700));
         }
       } catch (e) {

@@ -86,6 +86,10 @@ fn smoke_result(app: tauri::AppHandle, report: String) -> Result<(), String> {
 }
 
 fn main() {
+    let mut context=tauri::generate_context!();
+    if cfg!(debug_assertions) && std::env::var("KEYLIGHT_SMOKE").as_deref()==Ok("1") {
+        context.config_mut().app.windows[0].url=tauri::WebviewUrl::App("index.html?test=1".into());
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![save_export, smoke_result,smoke_trace,omr_health,omr_start,omr_status,omr_cancel,omr_bridge])
@@ -130,11 +134,17 @@ fn main() {
                         const score=MusicXML.parse(await ScoreIO.xml(ScoreIO.bytes(state.scores[0].data)));
                         const chord=[60,64,67].every(p=>score.project.notes.some(n=>!n.rest&&n.pitch===p&&n.start===0));
                         if(!chord)throw Error('Native OMR chord missing');
+                        const notationProject=MusicTheory.validate({notes:[{pitch:61,start:0,duration:1,velocity:85,written:{step:'D',alter:-1,octave:4},accidental:true}],keySignature:{fifths:-3,mode:'major'},repeats:[{start:0,end:4,times:2}]});
+                        const notationRoundTrip=MusicXML.parse(MusicTheory.musicXML(notationProject)).project,notationPlan=ScoreNotation.playback(notationRoundTrip);
+                        const notation={fifths:notationRoundTrip.keySignature.fifths,flat:notationRoundTrip.notes[0].written?.alter===-1,repeat:notationRoundTrip.repeats.length,expanded:notationPlan.notes.filter(n=>!n.rest).length};
+                        if(notation.fifths!==-3||!notation.flat||notation.repeat!==1||notation.expanded!==2)throw Error('Native score notation round trip failed');
                         document.querySelector('#openKeyboardSettings').click();
                         document.querySelector('#physicalKeyboard [data-code="KeyZ"]').click();
                         const keyboard={physicalKeys:document.querySelectorAll('#physicalKeyboard button').length,functionKeys:document.querySelectorAll('#physicalKeyboard [data-code^="F"]').length,editor:!!document.querySelector('#physicalPitch'),rowLabels:document.querySelector('#placeLeft').getAttribute('aria-label').includes('下排')};
                         if(keyboard.physicalKeys!==59||keyboard.functionKeys!==12||!keyboard.editor||!keyboard.rowLabels)throw Error('Native keyboard configuration failed');
-                        report={samples:count,keys:document.querySelectorAll('.key').length,presets:document.querySelectorAll('#presets button').length,font:document.fonts.check('40px Bravura'),bridge:!!window.__TAURI__.core.invoke,peak,transcription:{backend:result.backend,matched,recognized:result.notes.length},omr:{preview:preview.width,pdfPages,notes:score.project.notes.length,chord},keyboard,errors:[]};
+                        const pianoKeys=[...document.querySelectorAll('.key')],whiteKeys=document.querySelectorAll('.key.white').length,blackKeys=document.querySelectorAll('.key.black').length;
+                        if(pianoKeys.length!==88||whiteKeys!==52||blackKeys!==36||pianoKeys[0].dataset.pitch!=='21'||pianoKeys.at(-1).dataset.pitch!=='108')throw Error('Native 88-key piano range failed');
+                        report={samples:count,keys:pianoKeys.length,whiteKeys,blackKeys,presets:document.querySelectorAll('#presets button').length,font:document.fonts.check('40px Bravura'),bridge:!!window.__TAURI__.core.invoke,peak,transcription:{backend:result.backend,matched,recognized:result.notes.length},omr:{preview:preview.width,pdfPages,notes:score.project.notes.length,chord},keyboard,notation,errors:[]};
                       } catch(e) { report={errors:[String(e),String(e.cause||'')]}; }
                       await window.__TAURI__.core.invoke('smoke_result',{report:JSON.stringify(report)});
                     };
@@ -144,7 +154,7 @@ fn main() {
             }
             Ok(())
         })
-        .build(tauri::generate_context!())
+        .build(context)
         .expect("無法啟動 Keylight")
         .run(|app,event|if matches!(event,tauri::RunEvent::ExitRequested{..}){app.state::<OmrState>().0.shutdown();std::thread::sleep(std::time::Duration::from_millis(300));});
 }
