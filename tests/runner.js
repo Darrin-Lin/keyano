@@ -1,0 +1,104 @@
+document.querySelector("#keyboardTests").onclick = async () => {
+  const result = document.querySelector("#result"),
+    frame = document.querySelector("#app");
+  try {
+    result.textContent = "鍵盤測試中…";
+    if (!frame.contentWindow.runKeyboardTests)
+      await new Promise((resolve, reject) => {
+        const s = frame.contentDocument.createElement("script");
+        s.src = "../tests/keyboard-tests.js";
+        s.onload = resolve;
+        s.onerror = reject;
+        frame.contentDocument.head.append(s);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runKeyboardTests(),
+      null,
+      2,
+    );
+  } catch (e) {
+    result.textContent = e.stack;
+  }
+};
+document.querySelector("#run").onclick = async () => {
+  const result = document.querySelector("#result");
+  try {
+    result.textContent = "測試中…";
+    result.textContent = JSON.stringify(
+      { practice: runPracticeTests(), quality: await runQualityTests() },
+      null,
+      2,
+    );
+  } catch (e) {
+    result.textContent = e.stack;
+  }
+};
+document.querySelector("#workflow").onclick = async () => {
+  const result = document.querySelector("#result");
+  try {
+    result.textContent = "測試中…";
+    const frame = document.querySelector("#app"),
+      doc = frame.contentDocument;
+    frame.scrollIntoView({ block: "start" });
+    frame.focus();
+    if (!frame.contentWindow.runWorkflowTests)
+      await new Promise((resolve, reject) => {
+        const script = doc.createElement("script");
+        script.src = "../tests/workflow-tests.js";
+        script.onload = resolve;
+        script.onerror = reject;
+        doc.head.append(script);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runWorkflowTests(),
+      null,
+      2,
+    );
+  } catch (e) {
+    result.textContent = e.stack;
+  }
+};
+document.querySelector("#transcription").onclick = async () => {
+  const result = document.querySelector("#result"),
+    frame = document.querySelector("#app");
+  try {
+    result.textContent = "MP3 測試中…";
+    if (!frame.contentWindow.runTranscriptionTests)
+      await new Promise((resolve, reject) => {
+        const script = frame.contentDocument.createElement("script");
+        script.src = "../tests/transcription-tests.js";
+        script.onload = resolve;
+        script.onerror = reject;
+        frame.contentDocument.head.append(script);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runTranscriptionTests(),
+      null,
+      2,
+    );
+  } catch (e) {
+    result.textContent = e.stack;
+  }
+};
+document.querySelector("#scoreTests").onclick = async () => {
+  const result = document.querySelector("#result"),
+    frame = document.querySelector("#app");
+  try {
+    result.textContent = "琴譜測試中…（已配對時含實際辨識）";
+    if (!frame.contentWindow.runScoreImportTests)
+      await new Promise((resolve, reject) => {
+        const s = frame.contentDocument.createElement("script");
+        s.src = "../tests/score-import-tests.js";
+        s.onload = resolve;
+        s.onerror = reject;
+        frame.contentDocument.head.append(s);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runScoreImportTests(),
+      null,
+      2,
+    );
+  } catch (e) {
+    result.textContent = e.stack;
+  }
+};

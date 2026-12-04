@@ -1,5 +1,14 @@
 * text=auto
 
+# Keep media byte-for-byte, including PDFs without binary headers.
+*.pdf binary
+*.mxl binary
+*.mp3 binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.icns binary
+
 # Bundled browser assets intentionally support direct, offline use.
 src/audio/sample-bank.js linguist-generated=true
 src/fonts/font.css linguist-generated=true

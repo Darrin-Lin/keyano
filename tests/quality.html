@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><title>Keylight 品質測試</title
+  ><style>
+    body {
+      font: 14px system-ui;
+      max-width: 1000px;
+      margin: 24px auto;
+    }
+    button {
+      padding: 8px 14px;
+    }
+    pre {
+      white-space: pre-wrap;
+    }
+    iframe {
+      width: 100%;
+      height: 650px;
+      border: 1px solid #ccc;
+    }
+  </style>
+  <h1>Keylight 品質測試</h1>
+  <p>
+    以 python3 -m http.server 8765 啟動專案，再開此頁。測試使用獨立的
+    keylight.test 儲存區。流程測試前，先點下方任一琴鍵啟用聲音。
+  </p>
+  <button id="run">音樂、評分與音訊測試</button
+  ><button id="workflow">完整操作流程測試（約 10 秒）</button>
+  <button id="transcription">MP3 轉譜測試</button>
+  <button id="keyboardTests">鍵盤配置測試</button>
+  <button id="scoreTests">PDF／圖片琴譜測試</button>
+  <pre id="result"></pre>
+  <iframe id="app" title="獨立測試用練習室" src="../index.html?test=1"></iframe>
+  <script src="../src/practice.js"></script>
+  <script src="../src/midi.js"></script>
+  <script src="../src/music.js"></script>
+  <script src="../src/audio/sample-bank.js"></script>
+  <script src="../src/audio.js"></script>
+  <script src="practice-tests.js"></script>
+  <script src="quality-tests.js"></script>
+  <script src="runner.js"></script>
+</html>
