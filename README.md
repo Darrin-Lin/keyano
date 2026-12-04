@@ -6,8 +6,6 @@
 
 [預定網站：keyano.darrin.cc](https://keyano.darrin.cc) · [完整使用說明](docs/USAGE.zh-TW.md) · [授權與署名](THIRD_PARTY_NOTICES.md)
 
-> 網站尚待 Cloudflare Pages 首次部署。原始碼與離線網頁資產均包含在此 repo。
-
 ## 功能
 
 - **88 鍵 A0–C8**，滑鼠、多點觸控與電腦鍵盤演奏；可切換鋼琴或黑白鍵帽視圖。
