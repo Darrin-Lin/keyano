@@ -1,0 +1,10 @@
+Salamander Grand Piano v3
+Author: Alexander Holm
+License: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Original: https://archive.org/details/SalamanderGrandPianoV3
+Source and license: https://github.com/sfzinstruments/SalamanderGrandPiano
+MP3 conversions: https://github.com/Tonejs/audio/tree/master/salamander
+Keylight bundles 15 unmodified MP3 samples, A0 and C/F-sharp in octaves 1–7.
+Keylight transposes, filters and envelopes these samples during playback.
+Other Keylight instruments are locally synthesized, without third-party samples.
