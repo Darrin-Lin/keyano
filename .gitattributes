@@ -1,0 +1,8 @@
+* text=auto
+
+# Bundled browser assets intentionally support direct, offline use.
+src/audio/sample-bank.js linguist-generated=true
+src/fonts/font.css linguist-generated=true
+src/transcription/runtime.js linguist-generated=true
+src/score/pdf.js linguist-generated=true
+src/score/zip.js linguist-generated=true

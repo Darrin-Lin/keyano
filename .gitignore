@@ -1,0 +1,31 @@
+# Dependencies and build output
+/node_modules/
+/dist/
+/build/
+/src-tauri/target/
+/src-tauri/gen/
+
+# Downloaded native OMR engine and OCR data (scripts/setup-omr.py)
+/vendor/omr/Audiveris.app/
+/vendor/omr/*.traineddata
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+/.venv/
+/venv/
+
+# Local secrets; examples can be shared
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# OS files, editor scratch files, and logs
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log

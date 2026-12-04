@@ -1,0 +1,16 @@
+{
+  "name": "keylight-transcription-assets",
+  "private": true,
+  "scripts": {
+    "build:transcriber": "node scripts/build-transcriber.mjs",
+    "build:score": "node scripts/build-score-assets.mjs"
+  },
+  "devDependencies": {
+    "@spotify/basic-pitch": "1.0.1",
+    "@tensorflow/tfjs": "3.21.0",
+    "@tensorflow/tfjs-backend-wasm": "3.21.0",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.3",
+    "pdfjs-dist": "4.10.38"
+  }
+}
