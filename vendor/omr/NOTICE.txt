@@ -1,4 +1,4 @@
-Keylight's local OMR engine is Audiveris 5.11.0, used unmodified as a
+Keyano's local OMR engine is Audiveris 5.11.0, used unmodified as a
 separate process via its public command-line interface.
 Copyright Audiveris contributors. GNU AGPL version 3 or later.
 License: LICENSE.txt. Original release, corresponding source and build files:

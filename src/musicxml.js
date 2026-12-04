@@ -1,4 +1,4 @@
-/* MusicXML score-partwise -> Keylight's editable quarter-note timeline.
+/* MusicXML score-partwise -> Keyano's editable quarter-note timeline.
  * Read written order; explicitly warn about features the practice model cannot
  * preserve. XML is parsed as data, never inserted into the document as markup. */
 (() => {
@@ -405,7 +405,7 @@
     bpm ||= fallbackBpm;
     if (bpm < 30 || bpm > 240) warn("BPM 已限制於 30～240");
     if (!notes.length) throw Error("未找到可匯入的音符或休止符");
-    // Keylight grades rests as silence across the selected parts. A rest in
+    // Keyano grades rests as silence across the selected parts. A rest in
     // one voice must not demand silence while another voice is sounding.
     const sounding = notes
       .filter((n) => !n.rest)

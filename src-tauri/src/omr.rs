@@ -95,7 +95,7 @@ impl OmrManager {
     ) -> Result<String, String> {
         let ext = validate(name, &data, &pages)?;
         if !self.available() {
-            return Err("找不到隨附的 Audiveris 引擎，請重新建置或使用完整 Keylight App".into());
+            return Err("找不到隨附的 Audiveris 引擎，請重新建置或使用完整 Keyano App".into());
         }
         pages.sort_unstable();
         pages.dedup();

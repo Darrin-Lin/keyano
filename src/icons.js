@@ -2,6 +2,8 @@
 (() => {
   "use strict";
   const paths = {
+    piano:
+      '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18"/><path d="M9 3v10m6-10v10" stroke-width="4"/>',
     "lower-rows":
       '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M5 8h14M5 12h14M5 16h14"/><path d="M5 12h14M5 16h14" stroke-width="3"/>',
     "upper-rows":

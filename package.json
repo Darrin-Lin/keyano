@@ -1,5 +1,5 @@
 {
-  "name": "keylight-transcription-assets",
+  "name": "keyano-transcription-assets",
   "private": true,
   "scripts": {
     "build:transcriber": "node scripts/build-transcriber.mjs",

@@ -1,4 +1,4 @@
-Keylight offline audio transcription runtime
+Keyano offline audio transcription runtime
 
 Basic Pitch 1.0.1 and its bundled TensorFlow.js model
 Copyright 2022 Spotify AB
@@ -11,7 +11,7 @@ https://github.com/tensorflow/tfjs
 Licensed under Apache License 2.0 (see LICENSE.txt).
 Third-party notices are retained in the generated runtime.
 
-Keylight uses Basic Pitch's original model and note decoder. The inference
+Keyano uses Basic Pitch's original model and note decoder. The inference
 adapter runs sequential windows in a worker and disposes tensors per window.
-Keylight adds local decoding, range selection, cancellation, rhythm alignment,
+Keyano adds local decoding, range selection, cancellation, rhythm alignment,
 rests, score editing, and preview. Pitch bends are not imported.

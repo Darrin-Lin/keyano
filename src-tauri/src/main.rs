@@ -34,9 +34,11 @@ fn export_extension(name: &str, size: usize) -> Result<&'static str, String> {
         return Err("匯出檔案超過 5 MB".into());
     }
     match name {
-        "keylight.json" | "keylight-settings.json" => Ok("json"),
-        "keylight.mid" => Ok("mid"),
-        "keylight.musicxml" => Ok("musicxml"),
+        "keyano.json" | "keyano-settings.json" | "keylight.json" | "keylight-settings.json" => {
+            Ok("json")
+        }
+        "keyano.mid" | "keylight.mid" => Ok("mid"),
+        "keyano.musicxml" | "keylight.musicxml" => Ok("musicxml"),
         _ => Err("不支援的匯出格式".into()),
     }
 }
@@ -49,9 +51,9 @@ async fn save_export(app: tauri::AppHandle, name: String, data: Vec<u8>) -> Resu
     let (sender, receiver) = std::sync::mpsc::channel();
     app.dialog()
         .file()
-        .set_title("儲存 Keylight 檔案")
+        .set_title("儲存 Keyano 檔案")
         .set_file_name(&name)
-        .add_filter("Keylight", &[extension])
+        .add_filter("Keyano", &[extension])
         .save_file(move |path| {
             let _ = sender.send(path);
         });
@@ -149,13 +151,18 @@ fn main() {
                         if(!livePreview||document.querySelector('#pitchPreview .live-note'))throw Error('Native live notation failed');
                         if(!previewWasOn)previewButton.click();
                         const transport={start:transportPlan.start,clipped:transportPlan.notes[0].duration,livePreview,countSetting:!!document.querySelector('#countInBeats')};
+                        const priorView=document.querySelector('#computerView').getAttribute('aria-pressed')==='true';
+                        document.querySelector('#computerView').click();
+                        const computer={keys:document.querySelectorAll('#computerKeyboard button').length,visible:!document.querySelector('#computerKeyboardView').hidden,colors:document.querySelector('#computerKeyboard [data-code="KeyZ"]').classList.contains('white')&&document.querySelector('#computerKeyboard [data-code="KeyS"]').classList.contains('black')};
+                        if(computer.keys!==59||!computer.visible||!computer.colors)throw Error('Native computer keyboard view failed');
+                        if(!priorView)document.querySelector('#pianoView').click();
                         document.querySelector('#openKeyboardSettings').click();
                         document.querySelector('#physicalKeyboard [data-code="KeyZ"]').click();
                         const keyboard={physicalKeys:document.querySelectorAll('#physicalKeyboard button').length,functionKeys:document.querySelectorAll('#physicalKeyboard [data-code^="F"]').length,editor:!!document.querySelector('#physicalPitch'),rowLabels:document.querySelector('#placeLeft').getAttribute('aria-label').includes('下排')};
                         if(keyboard.physicalKeys!==59||keyboard.functionKeys!==12||!keyboard.editor||!keyboard.rowLabels)throw Error('Native keyboard configuration failed');
                         const pianoKeys=[...document.querySelectorAll('.key')],whiteKeys=document.querySelectorAll('.key.white').length,blackKeys=document.querySelectorAll('.key.black').length;
                         if(pianoKeys.length!==88||whiteKeys!==52||blackKeys!==36||pianoKeys[0].dataset.pitch!=='21'||pianoKeys.at(-1).dataset.pitch!=='108')throw Error('Native 88-key piano range failed');
-                        report={samples:count,keys:pianoKeys.length,whiteKeys,blackKeys,presets:document.querySelectorAll('#presets button').length,font:document.fonts.check('40px Bravura'),bridge:!!window.__TAURI__.core.invoke,peak,transcription:{backend:result.backend,matched,recognized:result.notes.length},omr:{preview:preview.width,pdfPages,notes:score.project.notes.length,chord},keyboard,notation,transport,errors:[]};
+                        report={samples:count,keys:pianoKeys.length,whiteKeys,blackKeys,presets:document.querySelectorAll('#presets button').length,font:document.fonts.check('40px Bravura'),bridge:!!window.__TAURI__.core.invoke,peak,transcription:{backend:result.backend,matched,recognized:result.notes.length},omr:{preview:preview.width,pdfPages,notes:score.project.notes.length,chord},keyboard,notation,transport,computer,errors:[]};
                       } catch(e) { report={errors:[String(e),String(e.cause||'')]}; }
                       await window.__TAURI__.core.invoke('smoke_result',{report:JSON.stringify(report)});
                     };
@@ -166,7 +173,7 @@ fn main() {
             Ok(())
         })
         .build(context)
-        .expect("無法啟動 Keylight")
+        .expect("無法啟動 Keyano")
         .run(|app,event|if matches!(event,tauri::RunEvent::ExitRequested{..}){app.state::<OmrState>().0.shutdown();std::thread::sleep(std::time::Duration::from_millis(300));});
 }
 
@@ -175,11 +182,21 @@ mod tests {
     use super::*;
     #[test]
     fn exports_are_limited_to_known_names_and_size() {
+        for (name, extension) in [
+            ("keyano.json", "json"),
+            ("keyano-settings.json", "json"),
+            ("keyano.mid", "mid"),
+            ("keyano.musicxml", "musicxml"),
+        ] {
+            assert_eq!(export_extension(name, 1024).unwrap(), extension);
+        }
         assert_eq!(
             export_extension("keylight.musicxml", 1024).unwrap(),
             "musicxml"
         );
         assert!(export_extension("../private.json", 1024).is_err());
+        assert!(export_extension("../keyano.json", 1024).is_err());
+        assert!(export_extension("keyano.json", 5_000_001).is_err());
         assert!(export_extension("keylight.json", 5_000_001).is_err());
         assert!(export_extension("keylight.mid", 5_000_000).is_ok());
     }

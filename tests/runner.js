@@ -125,6 +125,27 @@ document.querySelector("#notationTests").onclick = async () => {
   }
 };
 
+document.querySelector("#computerTests").onclick = async () => {
+  const result = document.querySelector("#result"),
+    frame = document.querySelector("#app");
+  try {
+    if (!frame.contentWindow.runComputerTests)
+      await new Promise((resolve, reject) => {
+        const script = frame.contentDocument.createElement("script");
+        script.src = "../tests/computer-tests.js";
+        script.onload = resolve;
+        script.onerror = reject;
+        frame.contentDocument.head.append(script);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runComputerTests(),
+      null,
+      2,
+    );
+  } catch (e) {
+    result.textContent = e.stack;
+  }
+};
 document.querySelector("#transportTests").onclick = async () => {
   const result = document.querySelector("#result"),
     frame = document.querySelector("#app");

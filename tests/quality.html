@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-  <meta charset="utf-8" /><title>Keylight 品質測試</title
+  <meta charset="utf-8" /><title>Keyano 品質測試</title
   ><style>
     body {
       font: 14px system-ui;
@@ -19,7 +19,7 @@
       border: 1px solid #ccc;
     }
   </style>
-  <h1>Keylight 品質測試</h1>
+  <h1>Keyano 品質測試</h1>
   <p>
     以 python3 -m http.server 8765 啟動專案，再開此頁。測試使用獨立的
     keylight.test 儲存區。流程測試前，先點下方任一琴鍵啟用聲音。
@@ -31,6 +31,7 @@
   <button id="scoreTests">PDF／圖片琴譜測試</button>
   <button id="notationTests">調號與反覆測試</button>
   <button id="transportTests">播放起點與按音預覽測試</button>
+  <button id="computerTests">黑白電腦鍵盤視圖測試</button>
   <pre id="result"></pre>
   <iframe id="app" title="獨立測試用練習室" src="../index.html?test=1"></iframe>
   <script src="../src/practice.js"></script>

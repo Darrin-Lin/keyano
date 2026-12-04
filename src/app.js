@@ -3,6 +3,7 @@
   const $ = (id) => document.getElementById(id),
     names = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"],
     label = (n) => names[n % 12] + (Math.floor(n / 12) - 1);
+  // Keep the original storage namespace so existing scores and settings survive the rebrand.
   const storageKey = location.search.includes("test=1")
     ? "keylight.test"
     : "keylight";
@@ -26,6 +27,7 @@
     clickVolume: 0.5,
     countInBeats: 8,
     showPitchPreview: false,
+    keyboardView: "piano",
     showLabels: false,
     showRoll: true,
     showTargets: true,
@@ -62,6 +64,8 @@
     if (!PianoAudio.presets[out.wave]) out.wave = "felt";
     if (!["all", "left", "right"].includes(out.practiceHand))
       out.practiceHand = "all";
+    if (!["piano", "computer"].includes(out.keyboardView))
+      out.keyboardView = "piano";
     if (out.loopEnd <= out.loopStart) {
       out.loopStart = 0;
       out.loopEnd = 4;
@@ -177,6 +181,7 @@
   const metroNodes = new Set(),
     metroPulseTimers = new Set();
   let recordChord = null;
+  let recordRenderFrame = null;
   let recording = false,
     recordCursor = 0,
     cursorExplicit = false,
@@ -246,17 +251,30 @@
     when,
     hz,
     direct = false,
+    inputBinding = null,
   ) {
     audio();
     const manual = !key.startsWith("song") && !key.startsWith("preview");
-    const hand = bindings().find((k) =>
-      key.startsWith("kbd")
-        ? "kbd" + k.code === key
-        : k.pitch === pitch &&
-          (settings.practiceHand === "all" || k.hand === settings.practiceHand),
-    )?.hand;
+    const hand =
+      inputBinding?.hand ??
+      bindings().find((k) =>
+        key.startsWith("kbd")
+          ? "kbd" + k.code === key
+          : k.pitch === pitch &&
+            (settings.practiceHand === "all" ||
+              k.hand === settings.practiceHand),
+      )?.hand;
     if (recording && manual)
-      recordNote(pitch, velocity, duration, false, hand, direct, hz);
+      recordNote(
+        pitch,
+        velocity,
+        duration,
+        false,
+        hand,
+        direct,
+        hz,
+        key.startsWith("board-pointer") || key.startsWith("pointer"),
+      );
     const custom = manual && !direct ? settings.map[pitch] : null,
       mapped = custom?.pitch ?? pitch;
     if (
@@ -285,6 +303,8 @@
     voice.previewPitch = mapped;
     voice.previewHand = hand;
     voice.previewHz = custom?.hz || hz || null;
+    voice.inputCode =
+      inputBinding?.code ?? (key.startsWith("kbd") ? key.slice(3) : null);
     voices.set(key, voice);
     paintKeys();
   }
@@ -377,6 +397,12 @@
           (direct.has(p) && targets.has(p)),
       );
     });
+    ComputerKeyboard.paint(
+      $("computerKeyboard"),
+      voices.values(),
+      targets,
+      ctx?.currentTime ?? 0,
+    );
   }
   function keyboard() {
     const el = $("keyboard");
@@ -546,6 +572,21 @@
           center.offsetLeft + center.offsetWidth / 2 - area.clientWidth / 2,
         );
     }
+    ComputerKeyboard.render($("computerKeyboard"), bindingList, settings.map, {
+      label,
+      down: (key, binding, event) =>
+        press(
+          key,
+          binding.pitch,
+          settings.touch,
+          noteDuration(event),
+          undefined,
+          binding.hz,
+          binding.direct,
+          binding,
+        ),
+      up: lift,
+    });
     refreshKeyboardHelp();
     paintKeys();
   }
@@ -710,7 +751,11 @@
         button.dataset.code = code;
         button.tabIndex = code === (physicalSelection || "KeyZ") ? 0 : -1;
         button.className = binding
-          ? isBlack(binding.pitch)
+          ? isBlack(
+              binding.direct
+                ? binding.pitch
+                : (settings.map[binding.pitch]?.pitch ?? binding.pitch),
+            )
             ? "mapped-black"
             : "mapped-white"
           : "unmapped";
@@ -875,6 +920,7 @@
       const hand = $("physicalGroup").querySelector('[aria-pressed="true"]')
         .dataset.hand;
       setPlacement(null);
+      setInstrumentView("piano");
       physicalPicking = { code, hand };
       document.querySelector(".settings").open = false;
       $("keyboard").classList.add("placing");
@@ -974,7 +1020,7 @@
   function render() {
     notes.sort((a, b) => a.start - b.start || a.pitch - b.pitch);
     queueDraft();
-    $("emptyScore").hidden = notes.length > 0;
+    $("emptyScore").hidden = recording || notes.length > 0;
     $("undo").disabled = performing || !history.length;
     $("redo").disabled = performing || !future.length;
     $("noteCount").textContent = notes.filter((n) => !n.rest).length + " 音";
@@ -1593,6 +1639,11 @@
     }
   }
   function stop() {
+    if (recordRenderFrame !== null) {
+      cancelAnimationFrame(recordRenderFrame);
+      recordRenderFrame = null;
+      render();
+    }
     auditionTimers.forEach(clearTimeout);
     auditionTimers = [];
     const wasPerforming = performing;
@@ -1819,6 +1870,7 @@
     $("placementHint").textContent = message;
   }
   function setPlacement(hand) {
+    if (hand) setInstrumentView("piano");
     physicalPicking = false;
     keyEditing = false;
     $("editKeys").setAttribute("aria-pressed", "false");
@@ -1859,6 +1911,7 @@
     const next = !keyEditing;
     setPlacement(null);
     keyEditing = next;
+    if (next) setInstrumentView("piano");
     $("editKeys").setAttribute("aria-pressed", String(next));
     $("cancelPlacement").hidden = !next;
     $("keyboard").classList.toggle("placing", next);
@@ -1953,6 +2006,9 @@
     );
   }
   function recordUI(duration = inputDuration * (triplet ? 2 / 3 : 1)) {
+    // Hide the empty-score prompt before the first touch, so a chord cannot
+    // move the instrument between simultaneous pointerdown events.
+    $("emptyScore").hidden = recording || notes.length > 0;
     document
       .querySelectorAll("[data-duration]")
       .forEach((el) =>
@@ -2009,6 +2065,7 @@
     hand,
     direct = false,
     hz,
+    deferRender = false,
   ) {
     const now = performance.now(),
       join =
@@ -2054,15 +2111,22 @@
     );
     cursorExplicit = true;
     beat = recordCursor;
-    recordUI(duration);
-    $("position").textContent = formatBeat(recordCursor) + " 拍";
-    $("editor").replaceChildren();
-    render();
-    const area = $("staff").parentElement;
-    area.scrollLeft = Math.max(
-      0,
-      scoreX(recordCursor) * settings.scoreZoom - area.clientWidth * 0.7,
-    );
+    const paint = () => {
+      recordRenderFrame = null;
+      recordUI(duration);
+      $("position").textContent = formatBeat(recordCursor) + " 拍";
+      $("editor").replaceChildren();
+      render();
+      const area = $("staff").parentElement;
+      area.scrollLeft = Math.max(
+        0,
+        scoreX(recordCursor) * settings.scoreZoom - area.clientWidth * 0.7,
+      );
+    };
+    if (recordRenderFrame !== null) cancelAnimationFrame(recordRenderFrame);
+    // Let a simultaneous touch chord finish hit-testing before the staff grows.
+    if (deferRender) recordRenderFrame = requestAnimationFrame(paint);
+    else paint();
   }
 
   function deletePrevious() {
@@ -2311,13 +2375,13 @@
   }
   $("save").onclick = () =>
     download(
-      "keylight.json",
+      "keyano.json",
       JSON.stringify(projectData(), null, 2),
       "application/json",
     );
   $("export").onclick = () =>
     download(
-      "keylight.mid",
+      "keyano.mid",
       Midi.encode(
         ScoreNotation.playback(projectData()).notes,
         +$("tempo").value,
@@ -3043,6 +3107,16 @@
     rangeOutputs();
     document.body.classList.toggle("show-labels", settings.showLabels);
     $("roll").hidden = !settings.showRoll;
+    $("pianoKeyboardView").hidden = settings.keyboardView !== "piano";
+    $("computerKeyboardView").hidden = settings.keyboardView !== "computer";
+    $("pianoView").setAttribute(
+      "aria-pressed",
+      String(settings.keyboardView === "piano"),
+    );
+    $("computerView").setAttribute(
+      "aria-pressed",
+      String(settings.keyboardView === "computer"),
+    );
     $("pitchPreview").hidden = !settings.showPitchPreview;
     $("pitchPreviewToggle").setAttribute(
       "aria-pressed",
@@ -3095,6 +3169,24 @@
     settings.showPitchPreview = !settings.showPitchPreview;
     saveSettings();
     refreshView();
+  };
+  function setInstrumentView(view) {
+    for (const key of [...voices.keys()])
+      if (
+        key.startsWith("board-") ||
+        key.startsWith("pointer") ||
+        key.startsWith("focus")
+      )
+        lift(key);
+    settings.keyboardView = view;
+    saveSettings();
+    refreshView();
+    paintKeys();
+  }
+  $("pianoView").onclick = () => setInstrumentView("piano");
+  $("computerView").onclick = () => {
+    setPlacement(null);
+    setInstrumentView("computer");
   };
   presets();
   PianoAudio.ready.then(
@@ -3158,7 +3250,7 @@
   $("exportScore").onclick = () => {
     try {
       download(
-        "keylight.musicxml",
+        "keyano.musicxml",
         MusicTheory.musicXML(projectData()),
         "application/vnd.recordare.musicxml+xml",
       );
@@ -3168,7 +3260,7 @@
   };
   $("saveConfig").onclick = () =>
     download(
-      "keylight-settings.json",
+      "keyano-settings.json",
       JSON.stringify({ version: 1, settings }, null, 2),
       "application/json",
     );

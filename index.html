@@ -3,13 +3,37 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Keylight 鋼琴練習室</title>
-    <link rel="stylesheet" href="src/fonts/font.css?v=20261204.4" />
-    <link rel="stylesheet" href="src/style.css?v=20261204.4" />
+    <title>Keyano 鋼琴練習室</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="src/brand/icon.svg?v=20261204.9"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="src/brand/favicon.png?v=20261204.9"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="src/brand/apple-touch-icon.png?v=20261204.9"
+    />
+    <link rel="stylesheet" href="src/fonts/font.css?v=20261204.8" />
+    <link rel="stylesheet" href="src/style.css?v=20261204.8" />
   </head>
   <body>
     <header>
-      <div class="brand">KEYLIGHT <span>鋼琴練習室</span></div>
+      <div class="brand">
+        <img
+          src="src/brand/icon.svg?v=20261204.9"
+          width="28"
+          height="28"
+          alt=""
+        />KEYANO
+        <span>鋼琴練習室</span>
+      </div>
       <details class="shortcuts">
         <summary data-icon="help" aria-label="使用說明">使用說明</summary>
         <div class="shortcut-panel">
@@ -591,6 +615,29 @@
             選擇音色
           </button>
           <div
+            id="instrumentViews"
+            class="instrument-views"
+            role="group"
+            aria-label="鍵盤顯示方式"
+          >
+            <button
+              id="pianoView"
+              data-icon="piano"
+              aria-label="鋼琴視圖"
+              aria-pressed="true"
+            >
+              鋼琴
+            </button>
+            <button
+              id="computerView"
+              data-icon="keyboard"
+              aria-label="電腦鍵盤視圖"
+              aria-pressed="false"
+            >
+              電腦鍵盤
+            </button>
+          </div>
+          <div
             class="placement-controls"
             role="group"
             aria-label="直接設定琴鍵音域"
@@ -655,7 +702,7 @@
           <svg role="img" aria-label="按音位置五線譜"></svg>
         </section>
         <p id="placementHint" class="placement-hint" role="status"></p>
-        <div class="keyboard-scroll">
+        <div id="pianoKeyboardView" class="keyboard-scroll">
           <div class="keyboard-bed">
             <div id="roll">
               <div id="falling"></div>
@@ -667,6 +714,14 @@
               aria-label="88 鍵鋼琴，可用方向鍵移動、Enter 或空白鍵彈奏"
             ></div>
           </div>
+        </div>
+        <div id="computerKeyboardView" class="computer-keyboard-scroll" hidden>
+          <div
+            id="computerKeyboard"
+            class="computer-board"
+            role="group"
+            aria-label="電腦鍵盤，黑白依對應音高顯示；方向鍵移動、Enter 或空白鍵彈奏"
+          ></div>
         </div>
       </section>
     </main>
@@ -816,7 +871,7 @@
       <details id="scoreConnection">
         <summary id="scoreConnectionLabel">本機辨識連線</summary>
         <p id="scoreConnectionHelp">
-          網頁使用時：開啟同一台電腦的 Keylight App → 琴譜 →
+          網頁使用時：開啟同一台電腦的 Keyano App → 琴譜 →
           啟用網頁連線，再貼上配對碼。琴譜只傳給這台電腦。
         </p>
         <div class="audio-fields">
@@ -930,23 +985,24 @@
         </div>
       </div>
     </dialog>
-    <script src="src/icons.js?v=20261204.4"></script>
-    <script src="src/tooltips.js?v=20261204.4"></script>
-    <script src="src/midi.js?v=20261204.4"></script>
-    <script src="src/practice.js?v=20261204.4"></script>
-    <script src="src/audio/sample-bank.js?v=20261204.4"></script>
-    <script src="src/audio.js?v=20261204.4"></script>
-    <script src="src/notation.js?v=20261204.4"></script>
-    <script src="src/music.js?v=20261204.4"></script>
-    <script src="src/musicxml.js?v=20261204.4"></script>
-    <script src="src/score-io.js?v=20261204.4"></script>
-    <script src="src/score-import.js?v=20261204.4"></script>
-    <script src="src/engraving.js?v=20261204.4"></script>
-    <script src="src/transcribe.js?v=20261204.4"></script>
-    <script src="src/keyboard-mapping.js?v=20261204.4"></script>
-    <script src="src/notation-ui.js?v=20261204.4"></script>
-    <script src="src/transport.js?v=20261204.4"></script>
-    <script src="src/live-notation.js?v=20261204.4"></script>
-    <script src="src/app.js?v=20261204.4"></script>
+    <script src="src/icons.js?v=20261204.8"></script>
+    <script src="src/tooltips.js?v=20261204.8"></script>
+    <script src="src/midi.js?v=20261204.8"></script>
+    <script src="src/practice.js?v=20261204.8"></script>
+    <script src="src/audio/sample-bank.js?v=20261204.8"></script>
+    <script src="src/audio.js?v=20261204.8"></script>
+    <script src="src/notation.js?v=20261204.8"></script>
+    <script src="src/music.js?v=20261204.8"></script>
+    <script src="src/musicxml.js?v=20261204.8"></script>
+    <script src="src/score-io.js?v=20261204.8"></script>
+    <script src="src/score-import.js?v=20261204.8"></script>
+    <script src="src/engraving.js?v=20261204.8"></script>
+    <script src="src/transcribe.js?v=20261204.8"></script>
+    <script src="src/keyboard-mapping.js?v=20261204.8"></script>
+    <script src="src/notation-ui.js?v=20261204.8"></script>
+    <script src="src/transport.js?v=20261204.8"></script>
+    <script src="src/live-notation.js?v=20261204.8"></script>
+    <script src="src/computer-keyboard.js?v=20261204.8"></script>
+    <script src="src/app.js?v=20261204.8"></script>
   </body>
 </html>
