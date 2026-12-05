@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Standard MIDI file codec; times are quarter-note beats. */
 window.Midi = (() => {
   function parse(buffer) {

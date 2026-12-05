@@ -1,0 +1,98 @@
+[
+  {
+    "name": "abseil",
+    "url": "https://raw.githubusercontent.com/abseil/abseil-cpp/20250512.1/LICENSE",
+    "file": "licenses/omr/litert-native/abseil-LICENSE",
+    "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+  },
+  {
+    "name": "flatbuffers",
+    "url": "https://raw.githubusercontent.com/google/flatbuffers/v25.12.19/LICENSE",
+    "file": "licenses/omr/litert-native/flatbuffers-LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "name": "gemmlowp",
+    "url": "https://raw.githubusercontent.com/google/gemmlowp/master/LICENSE",
+    "file": "licenses/omr/litert-native/gemmlowp-LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "name": "ruy",
+    "url": "https://raw.githubusercontent.com/google/ruy/master/LICENSE",
+    "file": "licenses/omr/litert-native/ruy-LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "name": "farmhash",
+    "url": "https://raw.githubusercontent.com/google/farmhash/master/COPYING",
+    "file": "licenses/omr/litert-native/farmhash-LICENSE",
+    "sha256": "4162dd091caae234f72d3b57e138174f733e736b2430a4c51b098b17d866fcb6"
+  },
+  {
+    "name": "FP16",
+    "url": "https://raw.githubusercontent.com/Maratyszcza/FP16/master/LICENSE",
+    "file": "licenses/omr/litert-native/FP16-LICENSE",
+    "sha256": "17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf"
+  },
+  {
+    "name": "FXdiv",
+    "url": "https://raw.githubusercontent.com/Maratyszcza/FXdiv/master/LICENSE",
+    "file": "licenses/omr/litert-native/FXdiv-LICENSE",
+    "sha256": "7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3"
+  },
+  {
+    "name": "XNNPACK",
+    "url": "https://raw.githubusercontent.com/google/XNNPACK/master/LICENSE",
+    "file": "licenses/omr/litert-native/XNNPACK-LICENSE",
+    "sha256": "63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada"
+  },
+  {
+    "name": "cpuinfo",
+    "url": "https://raw.githubusercontent.com/pytorch/cpuinfo/main/LICENSE",
+    "file": "licenses/omr/litert-native/cpuinfo-LICENSE",
+    "sha256": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70"
+  },
+  {
+    "name": "pthreadpool",
+    "url": "https://raw.githubusercontent.com/Maratyszcza/pthreadpool/master/LICENSE",
+    "file": "licenses/omr/litert-native/pthreadpool-LICENSE",
+    "sha256": "57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a"
+  },
+  {
+    "name": "psimd",
+    "url": "https://raw.githubusercontent.com/Maratyszcza/psimd/master/LICENSE",
+    "file": "licenses/omr/litert-native/psimd-LICENSE",
+    "sha256": "984ce1e0b8ee89d234e28b960381f240e03a07a8031f35012f9c3256f56964e2"
+  },
+  {
+    "name": "pybind11",
+    "url": "https://raw.githubusercontent.com/pybind/pybind11/v3.0.1/LICENSE",
+    "file": "licenses/omr/litert-native/pybind11-LICENSE",
+    "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb"
+  },
+  {
+    "name": "kleidiai-Apache",
+    "url": "https://raw.githubusercontent.com/ARM-software/kleidiai/main/LICENSES/Apache-2.0.txt",
+    "file": "licenses/omr/litert-native/kleidiai-Apache-LICENSE",
+    "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+  },
+  {
+    "name": "kleidiai-BSD",
+    "url": "https://raw.githubusercontent.com/ARM-software/kleidiai/main/LICENSES/BSD-3-Clause.txt",
+    "file": "licenses/omr/litert-native/kleidiai-BSD-LICENSE",
+    "sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+  },
+  {
+    "name": "nlohmann-json",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/LICENSE.MIT",
+    "file": "licenses/omr/litert-native/nlohmann-json-LICENSE",
+    "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+  },
+  {
+    "name": "PaddleOCR",
+    "url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/LICENSE",
+    "file": "licenses/omr/litert-native/PaddleOCR-LICENSE",
+    "sha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e"
+  }
+]

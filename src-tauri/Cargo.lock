@@ -1718,6 +1718,7 @@ name = "keylight"
 version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
+ "libc",
  "serde",
  "serde_json",
  "tauri",

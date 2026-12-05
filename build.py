@@ -1,6 +1,7 @@
 """Build only public static assets; never reuse stale deployment files."""
 from pathlib import Path
 import shutil
+from scripts.source_archive import write_source
 
 root = Path(__file__).resolve().parent
 out = root / 'dist'
@@ -15,4 +16,10 @@ for name in ('index.html', 'credits.html', '_headers', 'LICENSE', 'NOTICE',
 for name in ('src', 'licenses'):
     shutil.copytree(root / name, out / name,
                     ignore=shutil.ignore_patterns('.DS_Store', '__pycache__', '*.pyc'))
-print('Built clean dist/ (website, offline assets and license notices).')
+write_source(root, out / 'source/keyano-source.tar.gz')
+local_source = root / 'source'
+if local_source.is_symlink():
+    raise SystemExit('Refusing to write through a symlinked source directory.')
+local_source.mkdir(exist_ok=True)
+shutil.copy2(out / 'source/keyano-source.tar.gz', local_source / 'keyano-source.tar.gz')
+print('Built clean dist/ (website, offline assets, source snapshot and license notices).')

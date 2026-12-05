@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id),
@@ -8,6 +10,7 @@
     ? "keylight.test"
     : "keylight";
   const settingsDefaults = {
+    language: I18n.locale,
     tuning: 440,
     leftBase: 48,
     rightBase: 60,
@@ -34,11 +37,13 @@
     scoreZoom: 1,
     map: {},
     keyboard: KeyboardMapping.defaults(),
+    rangeShortcuts: RangeShortcuts.defaults(),
   };
   function cleanSettings(raw = {}) {
     const out = { ...settingsDefaults, map: {} };
     for (const k of Object.keys(settingsDefaults))
       if (typeof raw[k] === typeof settingsDefaults[k]) out[k] = raw[k];
+    if (!I18n.supported.includes(out.language)) out.language = I18n.locale;
     const ranges = {
       tuning: [400, 480],
       volume: [0, 1],
@@ -88,6 +93,7 @@
       out.map[key] = { pitch: v.pitch, hz: v.hz ?? null };
     }
     out.keyboard = KeyboardMapping.clean(raw.keyboard);
+    out.rangeShortcuts = RangeShortcuts.clean(raw.rangeShortcuts);
     out.durationShortcuts = raw.durationShortcuts;
     return out;
   }
@@ -99,6 +105,23 @@
   } catch {
     settings = cleanSettings();
   }
+  if (I18n.hasPreference) settings.language = I18n.locale;
+  I18n.setLocale(settings.language, { persist: false });
+  function syncNativeLanguage() {
+    const invoke =
+      globalThis.__TAURI__?.core?.invoke ||
+      globalThis.__TAURI_INTERNALS__?.invoke;
+    if (invoke)
+      Promise.resolve(
+        invoke("set_ui_language", { language: I18n.locale }),
+      ).catch(() => {});
+  }
+  syncNativeLanguage();
+  document.addEventListener("keyano:language", ({ detail }) => {
+    settings.language = detail.locale;
+    saveSettings();
+    syncNativeLanguage();
+  });
   const defaultDurationShortcuts = {
     0: 1,
     1: 0.5,
@@ -223,7 +246,7 @@
     nextId = 1;
   const formatBeat = (n) => String(Math.round(n * 1000) / 1000);
   function status(s) {
-    $("status").textContent = s;
+    I18n.text($("status"), s);
   }
   function saveSettings() {
     try {
@@ -428,32 +451,38 @@
       b.style.width = (black ? 60 / whiteCount : 100 / whiteCount) + "%";
       b.tabIndex = p === settings.leftBase ? 0 : -1;
       const mapped = settings.map[p];
-      b.innerHTML =
+      I18n.html(
+        b,
         "<span class=key-binding>" +
-        bindingList
-          .filter((k) => k.pitch === p)
-          .map((k) => k.text)
-          .join(" / ") +
-        "</span>" +
-        (p % 12 === 0
-          ? "<span class=octave-label>" + label(p) + "</span>"
-          : "");
+          bindingList
+            .filter((k) => k.pitch === p)
+            .map((k) => k.text)
+            .join(" / ") +
+          "</span>" +
+          (p % 12 === 0
+            ? "<span class=octave-label>" + label(p) + "</span>"
+            : ""),
+      );
       const binding = bindingList.find((k) => k.pitch === p);
       if (binding) b.classList.add(binding.hand + "-hand");
       if (p === settings.leftBase || p === settings.rightBase) {
         const marker = document.createElement("small");
         marker.className = "start-marker";
-        marker.textContent = [
-          p === settings.leftBase ? "下" : "",
-          p === settings.rightBase ? "上" : "",
-        ]
-          .filter(Boolean)
-          .join("/");
+        I18n.text(
+          marker,
+          [
+            p === settings.leftBase ? "下" : "",
+            p === settings.rightBase ? "上" : "",
+          ]
+            .filter(Boolean)
+            .join("/"),
+        );
         b.append(marker);
         b.classList.add("range-start");
       }
       if (mapped) b.classList.add("custom-key");
-      b.setAttribute(
+      I18n.attribute(
+        b,
         "aria-label",
         label(p) +
           (mapped
@@ -556,7 +585,7 @@
         }
       };
       b.onblur = () => lift("focus" + p);
-      b.title = b.getAttribute("aria-label");
+      I18n.attribute(b, "title", I18n.source(b, "aria-label"));
       el.append(b);
     }
     if (firstRender) {
@@ -594,10 +623,12 @@
     document.querySelector(".settings").open = true;
     $("soundTab").click();
     const box = $("keyEditor");
-    box.innerHTML =
+    I18n.html(
+      box,
       "<b>" +
-      label(p) +
-      '</b><label>MIDI 音高 <input id="keyPitch" type="number" min="0" max="127"></label><label>獨立 Hz（空白使用音高）<input id="keyHz" type="number" min="20" max="20000"></label><button id="applyKey">套用</button>';
+        label(p) +
+        '</b><label>MIDI 音高 <input id="keyPitch" type="number" min="0" max="127"></label><label>獨立 Hz（空白使用音高）<input id="keyHz" type="number" min="20" max="20000"></label><button id="applyKey">套用</button>',
+    );
     $("keyPitch").value = settings.map[p]?.pitch ?? p;
     $("keyHz").value = settings.map[p]?.hz ?? "";
     UIIcons.set($("applyKey"), "save", "套用琴鍵設定");
@@ -624,22 +655,25 @@
     for (const [lane, info] of Object.entries(KeyboardMapping.lanes)) {
       const dt = document.createElement("dt"),
         dd = document.createElement("dd");
-      dt.textContent = info.name;
-      dd.textContent =
+      I18n.text(dt, info.name);
+      I18n.text(
+        dd,
         list
           .filter((k) => k.lane === lane)
           .map((k) => k.text)
-          .join(" ") || "—";
+          .join(" ") || "—",
+      );
       root.append(dt, dd);
     }
     const custom = list.filter((k) => k.direct);
     if (custom.length) {
       const dt = document.createElement("dt"),
         dd = document.createElement("dd");
-      dt.textContent = "逐鍵指定";
-      dd.textContent = custom
-        .map((k) => k.text + " → " + label(k.pitch))
-        .join("、");
+      I18n.text(dt, "逐鍵指定");
+      I18n.text(
+        dd,
+        custom.map((k) => k.text + " → " + label(k.pitch)).join("、"),
+      );
       root.append(dt, dd);
     }
   }
@@ -651,8 +685,10 @@
   ) {
     if (performing) return false;
     if (!validHands(left, right, config)) {
-      $("keyboardStatus").textContent =
-        "音域超出 88 鍵範圍，請先將起點往低音移動。";
+      I18n.text(
+        $("keyboardStatus"),
+        "音域超出 88 鍵範圍，請先將起點往低音移動。",
+      );
       return false;
     }
     allOff();
@@ -663,22 +699,27 @@
     keyboard();
     drawRoll();
     populateKeyboardSettings();
-    $("keyboardStatus").textContent = message;
+    I18n.text($("keyboardStatus"), message);
     return true;
   }
   function populateKeyboardSettings() {
-    $("keyboardRanges").textContent =
+    populateRangeShortcuts();
+    I18n.text(
+      $("keyboardRanges"),
       "下排 " +
-      label(settings.leftBase) +
-      " · 上排 " +
-      label(settings.rightBase);
+        label(settings.leftBase) +
+        " · 上排 " +
+        label(settings.rightBase),
+    );
     for (const [hand, id] of [
       ["left", "lowerDirection"],
       ["right", "upperDirection"],
     ]) {
-      $(id).textContent =
+      I18n.text(
+        $(id),
         rowName(hand) +
-        (settings.keyboard.reverse[hand] ? " 高 → 低" : " 低 → 高");
+          (settings.keyboard.reverse[hand] ? " 高 → 低" : " 低 → 高"),
+      );
       $(id).setAttribute(
         "aria-pressed",
         String(settings.keyboard.reverse[hand]),
@@ -695,15 +736,16 @@
       field.setAttribute("role", "group");
       field.setAttribute("aria-labelledby", "lane-" + lane);
       legend.id = "lane-" + lane;
-      legend.textContent = info.name;
+      I18n.text(legend, info.name);
       buttons.className = "keyboard-row-options";
       for (const [row, data] of Object.entries(KeyboardMapping.rows)) {
         const button = document.createElement("button");
-        button.textContent = data.name;
+        I18n.text(button, data.name);
         button.dataset.lane = lane;
         button.dataset.row = row;
         button.disabled = performing;
-        button.setAttribute(
+        I18n.attribute(
+          button,
           "aria-label",
           info.name + "使用 " + data.name + " 列",
         );
@@ -734,20 +776,23 @@
       const line = document.createElement("div");
       line.className = "physical-row";
       line.setAttribute("role", "group");
-      line.setAttribute("aria-label", data.name + " 列");
+      I18n.attribute(line, "aria-label", data.name + " 列");
       for (const code of data.codes) {
         const binding = list.find((k) => k.code === code),
           button = document.createElement("button"),
           name = document.createElement("span"),
           note = document.createElement("small");
-        name.textContent = KeyboardMapping.text(code);
-        note.textContent = binding
-          ? label(
-              binding.direct
-                ? binding.pitch
-                : (settings.map[binding.pitch]?.pitch ?? binding.pitch),
-            )
-          : "—";
+        I18n.text(name, KeyboardMapping.text(code));
+        I18n.text(
+          note,
+          binding
+            ? label(
+                binding.direct
+                  ? binding.pitch
+                  : (settings.map[binding.pitch]?.pitch ?? binding.pitch),
+              )
+            : "—",
+        );
         button.dataset.code = code;
         button.tabIndex = code === (physicalSelection || "KeyZ") ? 0 : -1;
         button.className = binding
@@ -762,7 +807,8 @@
         if (Object.hasOwn(settings.keyboard.keys, code))
           button.classList.add("physical-custom");
         button.setAttribute("aria-pressed", String(physicalSelection === code));
-        button.setAttribute(
+        I18n.attribute(
+          button,
           "aria-label",
           name.textContent +
             "，" +
@@ -771,7 +817,7 @@
               : "未使用") +
             (binding?.hz ? "，" + binding.hz + " Hz" : ""),
         );
-        button.title = button.getAttribute("aria-label");
+        I18n.attribute(button, "title", button.getAttribute("aria-label"));
         button.disabled = performing;
         button.append(name, note);
         button.onclick = () => selectPhysical(code);
@@ -839,9 +885,11 @@
       settings.rightBase,
     ).find((k) => k.code === code);
     const box = $("physicalEditor");
-    box.innerHTML =
-      '<div class="physical-editor-title"><strong id="physicalKeyName"></strong><span id="physicalPitchName"></span></div><div class="physical-note-fields"><label>MIDI 音高<input id="physicalPitch" type="number" min="0" max="127" step="1"></label><label>獨立 Hz<input id="physicalHz" type="number" min="20" max="20000" step=".1" placeholder="依音高"></label></div><div id="physicalGroup" class="segments" aria-label="按鍵所屬組別"><button data-hand="left">下排</button><button data-hand="right">上排</button></div><div class="keyboard-actions"><button id="applyPhysical">套用</button><button id="pickPhysical">點琴鍵</button><button id="disablePhysical">停用</button><button id="resetPhysical">還原</button></div>';
-    $("physicalKeyName").textContent = KeyboardMapping.text(code);
+    I18n.html(
+      box,
+      '<div class="physical-editor-title"><strong id="physicalKeyName"></strong><span id="physicalPitchName"></span></div><div class="physical-note-fields"><label>MIDI 音高<input id="physicalPitch" type="number" min="0" max="127" step="1"></label><label>獨立 Hz<input id="physicalHz" type="number" min="20" max="20000" step=".1" placeholder="依音高"></label></div><div id="physicalGroup" class="segments" aria-label="按鍵所屬組別"><button data-hand="left">下排</button><button data-hand="right">上排</button></div><div class="keyboard-actions"><button id="applyPhysical">套用</button><button id="pickPhysical">點琴鍵</button><button id="disablePhysical">停用</button><button id="resetPhysical">還原</button></div>',
+    );
+    I18n.text($("physicalKeyName"), KeyboardMapping.text(code));
     $("physicalPitch").value = binding
       ? binding.direct
         ? binding.pitch
@@ -852,13 +900,15 @@
       : "";
     const preview = () => {
       const p = +$("physicalPitch").value;
-      $("physicalPitchName").textContent =
+      I18n.text(
+        $("physicalPitchName"),
         $("physicalPitch").value !== "" &&
-        Number.isInteger(p) &&
-        p >= 0 &&
-        p <= 127
+          Number.isInteger(p) &&
+          p >= 0 &&
+          p <= 127
           ? label(p)
-          : "音高 0–127";
+          : "音高 0–127",
+      );
     };
     $("physicalPitch").oninput = preview;
     preview();
@@ -882,8 +932,10 @@
         pitch > 127 ||
         (hz !== null && (!Number.isFinite(hz) || hz < 20 || hz > 20000))
       ) {
-        $("keyboardStatus").textContent =
-          "音高須為 0–127；頻率須為 20–20,000 Hz。";
+        I18n.text(
+          $("keyboardStatus"),
+          "音高須為 0–127；頻率須為 20–20,000 Hz。",
+        );
         return;
       }
       const config = KeyboardMapping.clean(settings.keyboard);
@@ -970,7 +1022,7 @@
     const data = JSON.stringify({ ...projectData(), cursor: recordCursor });
     if (data === lastDraft) return;
     clearTimeout(draftTimer);
-    $("draftState").textContent = "儲存中…";
+    I18n.text($("draftState"), "儲存中…");
     draftTimer = setTimeout(() => {
       try {
         localStorage.setItem(
@@ -982,9 +1034,9 @@
           }),
         );
         lastDraft = data;
-        $("draftState").textContent = "已自動儲存";
+        I18n.text($("draftState"), "已自動儲存");
       } catch {
-        $("draftState").textContent = "自動儲存失敗，請匯出專案";
+        I18n.text($("draftState"), "自動儲存失敗，請匯出專案");
       }
     }, 350);
   }
@@ -999,7 +1051,7 @@
     repeats = ScoreNotation.repeats(state.repeats, (meter[0] * 4) / meter[1]);
     $("tempo").value = state.bpm;
     cursorExplicit = true;
-    $("meter").textContent = meter.join("/");
+    I18n.text($("meter"), meter.join("/"));
     recordUI();
     $("editor").replaceChildren();
     render();
@@ -1023,9 +1075,9 @@
     $("emptyScore").hidden = recording || notes.length > 0;
     $("undo").disabled = performing || !history.length;
     $("redo").disabled = performing || !future.length;
-    $("noteCount").textContent = notes.filter((n) => !n.rest).length + " 音";
+    I18n.text($("noteCount"), notes.filter((n) => !n.rest).length + " 音");
     scoreLeft = 144 + Math.abs(keySignature.fifths) * 11;
-    $("keySignatureLabel").textContent = ScoreNotation.keyName(keySignature);
+    I18n.text($("keySignatureLabel"), ScoreNotation.keyName(keySignature));
     const svg = $("staff"),
       bar = (meter[0] * 4) / meter[1],
       end = Math.max(
@@ -1059,7 +1111,7 @@
     const add = (tag, attrs, text) => {
       const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
       Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
-      if (text) e.textContent = text;
+      if (text) I18n.text(e, text);
       svg.append(e);
       return e;
     };
@@ -1407,7 +1459,8 @@
         );
         element.setAttribute("role", "button");
         element.setAttribute("data-id", n.id);
-        element.setAttribute(
+        I18n.attribute(
+          element,
           "aria-label",
           (n.rest ? "休止符" : label(n.pitch)) +
             " 第 " +
@@ -1416,7 +1469,7 @@
             formatBeat(n.duration) +
             " 拍",
         );
-        element.dataset.baseLabel = element.getAttribute("aria-label");
+        element.dataset.baseLabel = I18n.source(element, "aria-label");
         element.onclick = () => edit(n.id);
         element.onkeydown = (e) => {
           if (["Enter", " "].includes(e.key)) {
@@ -1502,8 +1555,10 @@
     cursorExplicit = true;
     recordUI();
     render();
-    $("editor").innerHTML =
-      '<div class="note-edit"><label>音高 <input id="np" type="number" min="0" max="127"></label><label>起始拍 <input id="ns" type="number" min="0" step=".25"></label><label>長度 <input id="nd" type="number" min=".015625" max="10000" step="any"></label><label>力度 <input id="nv" type="number" min="1" max="127"></label><label>獨立 Hz<input id="nh" type="number" min="20" max="20000" step="any" placeholder="依音高"></label><button id="update">更新</button><button id="delete">刪除</button></div>';
+    I18n.html(
+      $("editor"),
+      '<div class="note-edit"><label>音高 <input id="np" type="number" min="0" max="127"></label><label>起始拍 <input id="ns" type="number" min="0" step=".25"></label><label>長度 <input id="nd" type="number" min=".015625" max="10000" step="any"></label><label>力度 <input id="nv" type="number" min="1" max="127"></label><label>獨立 Hz<input id="nh" type="number" min="20" max="20000" step="any" placeholder="依音高"></label><button id="update">更新</button><button id="delete">刪除</button></div>',
+    );
     ["np", "ns", "nd", "nv"].forEach(
       (k, i) => ($(k).value = [n.pitch, n.start, n.duration, n.velocity][i]),
     );
@@ -1519,10 +1574,13 @@
       const box = document.createElement("div");
       box.className = "accidental-tools";
       box.setAttribute("role", "group");
-      box.setAttribute("aria-label", "音符升降記號");
+      I18n.attribute(box, "aria-label", "音符升降記號");
       const name = document.createElement("span");
-      name.textContent = ScoreNotation.writtenName(
-        ScoreNotation.spelling(n.pitch, keySignature, n.written),
+      I18n.text(
+        name,
+        ScoreNotation.writtenName(
+          ScoreNotation.spelling(n.pitch, keySignature, n.written),
+        ),
       );
       box.append(name);
       for (const [text, alter] of [
@@ -1532,11 +1590,14 @@
         ["♮", 0],
       ]) {
         const b = document.createElement("button");
-        b.textContent = text;
-        b.title =
+        I18n.text(b, text);
+        I18n.attribute(
+          b,
+          "title",
           alter === null
             ? "依調號自動記譜"
-            : { 1: "升半音記號", "-1": "降半音記號", 0: "還原記號" }[alter];
+            : { 1: "升半音記號", "-1": "降半音記號", 0: "還原記號" }[alter],
+        );
         b.onclick = () => {
           const w = ScoreNotation.spelling(n.pitch, keySignature, n.written),
             p =
@@ -1557,8 +1618,8 @@
         box.append(b);
       }
       const enh = document.createElement("button");
-      enh.textContent = "等音";
-      enh.title = "切換等音寫法，保持音高";
+      I18n.text(enh, "等音");
+      I18n.attribute(enh, "title", "切換等音寫法，保持音高");
       enh.onclick = () => {
         const w = ScoreNotation.spelling(n.pitch, keySignature, n.written);
         const next = ScoreNotation.spelling(n.pitch, w.alter > 0 ? -7 : 7);
@@ -1650,7 +1711,7 @@
     performing = false;
     lockPerformance(false);
     if (wasPerforming) {
-      $("practiceState").textContent = "已停止";
+      I18n.text($("practiceState"), "已停止");
       $("practiceState").dataset.phase = "stopped";
     }
     resetMetronome();
@@ -1664,7 +1725,7 @@
     allOff();
     beat = recordCursor;
     scheduled.clear();
-    $("position").textContent = formatBeat(recordCursor) + " 拍";
+    I18n.text($("position"), formatBeat(recordCursor) + " 拍");
     document.querySelector(".playhead")?.setAttribute("visibility", "hidden");
     document
       .querySelector(".cursor-line")
@@ -1718,7 +1779,7 @@
         }
       }
     }
-    $("position").textContent = Math.max(0, beat).toFixed(1) + " 拍";
+    I18n.text($("position"), Math.max(0, beat).toFixed(1) + " 拍");
     updatePlayhead(beat);
     drawRoll();
     paintKeys();
@@ -1864,10 +1925,10 @@
     settings.map = {};
     saveSettings();
     keyboard();
-    $("keyEditor").textContent = "琴鍵已重設。";
+    I18n.text($("keyEditor"), "琴鍵已重設。");
   };
   function placementMessage(message) {
-    $("placementHint").textContent = message;
+    I18n.text($("placementHint"), message);
   }
   function setPlacement(hand) {
     if (hand) setInstrumentView("piano");
@@ -1905,6 +1966,7 @@
     saveSettings();
     setPlacement(null);
     keyboard();
+    populateRangeShortcuts();
     placementMessage("");
   }
   $("editKeys").onclick = () => {
@@ -1965,10 +2027,223 @@
       "aria-pressed",
       String(capturingPhysical),
     );
-    $("keyboardStatus").textContent = capturingPhysical
-      ? "按要設定的實體按鍵；Esc 取消。"
-      : "已取消擷取";
+    I18n.text(
+      $("keyboardStatus"),
+      capturingPhysical ? "按要設定的實體按鍵；Esc 取消。" : "已取消擷取",
+    );
   };
+  function rangeConflict(code) {
+    return bindings().some((k) => k.code === code);
+  }
+  function applyRangePosition(position) {
+    if (!position || !validHands(position.left, position.right)) {
+      status("音域超出範圍");
+      return false;
+    }
+    // Keep held physical voices and their assessment IDs until their real keyup.
+    // New keydowns resolve the new mapping. Never stop transport to change range.
+    const focused = document.activeElement,
+      focusedPitch = focused?.matches(".key") ? focused.dataset.pitch : null,
+      focusedCode = focused?.closest("#computerKeyboard")
+        ? focused.dataset.code
+        : null;
+    recordChord = null;
+    setPlacement(null);
+    settings.leftBase = position.left;
+    settings.rightBase = position.right;
+    saveSettings();
+    keyboard();
+    drawRoll();
+    if (
+      document.querySelector(".settings").open &&
+      !$("keyboardSettings").hidden
+    )
+      populateKeyboardSettings();
+    else populateRangeShortcuts();
+    if (focusedPitch) {
+      $("keyboard")
+        .querySelectorAll(".key")
+        .forEach((key) => {
+          key.tabIndex = key.dataset.pitch === focusedPitch ? 0 : -1;
+        });
+      $("keyboard").querySelector(`[data-pitch="${focusedPitch}"]`)?.focus();
+    } else if (focusedCode)
+      $("computerKeyboard")
+        .querySelector(`[data-code="${focusedCode}"]`)
+        ?.focus();
+    status("下排 " + label(position.left) + " · 上排 " + label(position.right));
+    return true;
+  }
+  function shiftRange(direction) {
+    return applyRangePosition(
+      RangeShortcuts.shift(
+        settings.leftBase,
+        settings.rightBase,
+        settings.keyboard,
+        settings.rangeShortcuts,
+        direction,
+      ),
+    );
+  }
+  function saveRangePreset(code) {
+    if (rangeConflict(code)) return status("此快捷鍵已用於音鍵");
+    settings.rangeShortcuts.presets[code] = {
+      left: settings.leftBase,
+      right: settings.rightBase,
+    };
+    saveSettings();
+    populateRangeShortcuts();
+    status("已儲存音域 " + code);
+  }
+  function recallRangePreset(code) {
+    if (rangeConflict(code)) return status("此快捷鍵已用於音鍵");
+    const position = settings.rangeShortcuts.presets[code];
+    if (position) applyRangePosition(position);
+  }
+  function populateRangeShortcuts() {
+    I18n.text(
+      $("keyboardRanges"),
+      "下排 " +
+        label(settings.leftBase) +
+        " · 上排 " +
+        label(settings.rightBase),
+    );
+    const focused = document.activeElement,
+      focusAction = ["savePreset", "clearPreset", "preset"].find(
+        (key) => focused?.dataset[key],
+      ),
+      focusCode = focusAction ? focused.dataset[focusAction] : null,
+      focusQuick = !!focused?.closest("#rangePresetQuick");
+    const cfg = settings.rangeShortcuts;
+    $("rangeShortcutsEnabled").setAttribute(
+      "aria-pressed",
+      String(cfg.enabled),
+    );
+    I18n.text($("rangeShortcutsEnabled"), cfg.enabled ? "開啟" : "關閉");
+    for (const button of $("rangeTargets").querySelectorAll("button"))
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.target === cfg.target),
+      );
+    for (const button of $("rangeSteps").querySelectorAll("button"))
+      button.setAttribute(
+        "aria-pressed",
+        String(+button.dataset.step === cfg.step),
+      );
+    const name = { left: "下排", right: "上排", both: "上下排" }[cfg.target];
+    I18n.text($("rangeTarget"), name);
+    I18n.attribute($("rangeTarget"), "title", name);
+    for (const id of ["rangeBack", "rangeForward"])
+      I18n.attribute(
+        $(id),
+        "aria-label",
+        name +
+          " · " +
+          (cfg.step === 12 ? "八度" : "白鍵") +
+          " · " +
+          (id === "rangeBack" ? "往低音" : "往高音"),
+      );
+    const root = $("rangePresets"),
+      quick = $("rangePresetQuick");
+    root.replaceChildren();
+    quick.replaceChildren();
+    for (const code of RangeShortcuts.keys) {
+      const preset = cfg.presets[code],
+        conflict = rangeConflict(code),
+        valid = preset && validHands(preset.left, preset.right);
+      const row = document.createElement("div");
+      row.className = "range-preset-row";
+      const recall = document.createElement("button");
+      recall.dataset.preset = code;
+      I18n.text(
+        recall,
+        code +
+          (preset
+            ? " · " + label(preset.left) + " / " + label(preset.right)
+            : " · —"),
+      );
+      I18n.attribute(recall, "aria-label", "召回音域 " + code);
+      I18n.attribute(
+        recall,
+        "title",
+        conflict
+          ? "此快捷鍵已用於音鍵"
+          : preset && !valid
+            ? "音域超出範圍"
+            : "召回上下排起點",
+      );
+      recall.disabled = !valid || conflict || performing;
+      recall.onclick = () => recallRangePreset(code);
+      const save = document.createElement("button");
+      save.dataset.savePreset = code;
+      UIIcons.set(save, "save", "儲存音域 " + code);
+      save.disabled = conflict || performing;
+      save.onclick = () => saveRangePreset(code);
+      const remove = document.createElement("button");
+      remove.dataset.clearPreset = code;
+      UIIcons.set(remove, "trash", "清除音域 " + code);
+      remove.disabled = !preset || performing;
+      remove.onclick = () => {
+        delete cfg.presets[code];
+        saveSettings();
+        populateRangeShortcuts();
+      };
+      row.append(recall, save, remove);
+      root.append(row);
+      if (preset) {
+        const button = document.createElement("button");
+        button.textContent = code;
+        button.dataset.preset = code;
+        I18n.attribute(button, "aria-label", "召回音域 " + code);
+        I18n.attribute(
+          button,
+          "title",
+          I18n.source(recall, "title") +
+            " · " +
+            label(preset.left) +
+            " / " +
+            label(preset.right),
+        );
+        button.disabled = !valid || conflict;
+        button.onclick = () => recallRangePreset(code);
+        quick.append(button);
+      }
+    }
+    if (focusAction)
+      (focusQuick ? quick : root)
+        .querySelector(
+          `[data-${focusAction.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}="${focusCode}"]`,
+        )
+        ?.focus();
+  }
+  $("rangeBack").onclick = () => shiftRange(-1);
+  $("rangeForward").onclick = () => shiftRange(1);
+  $("rangeTarget").onclick = () => {
+    const targets = ["left", "right", "both"];
+    settings.rangeShortcuts.target =
+      targets[
+        (targets.indexOf(settings.rangeShortcuts.target) + 1) % targets.length
+      ];
+    saveSettings();
+    populateRangeShortcuts();
+  };
+  $("rangeShortcutsEnabled").onclick = () => {
+    settings.rangeShortcuts.enabled = !settings.rangeShortcuts.enabled;
+    saveSettings();
+    populateRangeShortcuts();
+  };
+  for (const button of $("rangeTargets").querySelectorAll("button"))
+    button.onclick = () => {
+      settings.rangeShortcuts.target = button.dataset.target;
+      saveSettings();
+      populateRangeShortcuts();
+    };
+  for (const button of $("rangeSteps").querySelectorAll("button"))
+    button.onclick = () => {
+      settings.rangeShortcuts.step = +button.dataset.step;
+      saveSettings();
+      populateRangeShortcuts();
+    };
   document.addEventListener(
     "keydown",
     (e) => {
@@ -1983,13 +2258,15 @@
         e.stopImmediatePropagation();
         capturingPhysical = false;
         $("capturePhysical").setAttribute("aria-pressed", "false");
-        $("keyboardStatus").textContent = "已取消擷取";
+        I18n.text($("keyboardStatus"), "已取消擷取");
       } else if (KeyboardMapping.allCodes.includes(e.code)) {
         e.preventDefault();
         e.stopImmediatePropagation();
         selectPhysical(e.code);
-        $("keyboardStatus").textContent =
-          "已選取 " + KeyboardMapping.text(e.code);
+        I18n.text(
+          $("keyboardStatus"),
+          "已選取 " + KeyboardMapping.text(e.code),
+        );
       }
     },
     true,
@@ -1997,6 +2274,39 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setPlacement(null);
   });
+  // Capture before the piano's roving-focus handler; plain arrows remain navigation.
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (
+        !settings.rangeShortcuts.enabled ||
+        e.defaultPrevented ||
+        e.isComposing ||
+        e.metaKey ||
+        e.ctrlKey ||
+        capturingPhysical ||
+        e.target.closest?.(
+          "input,select,textarea,[contenteditable],.settings,.shortcut-panel,dialog",
+        )
+      )
+        return;
+      const arrow =
+        e.altKey && !e.shiftKey && ["ArrowLeft", "ArrowRight"].includes(e.code);
+      const preset =
+        !e.altKey &&
+        RangeShortcuts.keys.includes(e.code) &&
+        !rangeConflict(e.code) &&
+        (e.shiftKey || settings.rangeShortcuts.presets[e.code]);
+      if (!arrow && !preset) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.repeat) return;
+      if (arrow) shiftRange(e.code === "ArrowLeft" ? -1 : 1);
+      else if (e.shiftKey) saveRangePreset(e.code);
+      else recallRangePreset(e.code);
+    },
+    true,
+  );
   function noteDuration(e) {
     const mask =
       (e.ctrlKey ? 1 : 0) | (e.shiftKey ? 2 : 0) | (e.altKey ? 4 : 0);
@@ -2021,7 +2331,7 @@
       );
     $("cursor").value = formatBeat(recordCursor);
     if (!playing && !performing)
-      $("position").textContent = formatBeat(recordCursor) + " 拍";
+      I18n.text($("position"), formatBeat(recordCursor) + " 拍");
     $("record").setAttribute("aria-pressed", String(recording));
     UIIcons.set(
       $("record"),
@@ -2029,12 +2339,14 @@
       recording ? "結束錄音" : "開始錄音",
     );
     $("recordState").hidden = !recording;
-    $("recordState").textContent =
+    I18n.text(
+      $("recordState"),
       formatBeat(recordCursor) +
-      " 拍 · " +
-      formatBeat(duration) +
-      " 拍/音" +
-      (triplet ? " · 3:2" : "");
+        " 拍 · " +
+        formatBeat(duration) +
+        " 拍/音" +
+        (triplet ? " · 3:2" : ""),
+    );
   }
   function overwrite(start, duration, keep = []) {
     const end = start + duration,
@@ -2114,7 +2426,7 @@
     const paint = () => {
       recordRenderFrame = null;
       recordUI(duration);
-      $("position").textContent = formatBeat(recordCursor) + " 拍";
+      I18n.text($("position"), formatBeat(recordCursor) + " 拍");
       $("editor").replaceChildren();
       render();
       const area = $("staff").parentElement;
@@ -2143,7 +2455,7 @@
     selected = null;
     $("editor").replaceChildren();
     recordUI();
-    $("position").textContent = formatBeat(recordCursor) + " 拍";
+    I18n.text($("position"), formatBeat(recordCursor) + " 拍");
     render();
   }
   function setCursor(value) {
@@ -2279,7 +2591,7 @@
     meter = data.meter;
     keySignature = data.keySignature;
     repeats = data.repeats;
-    $("meter").textContent = meter.join("/");
+    I18n.text($("meter"), meter.join("/"));
     $("tempo").value = data.bpm;
     $("editor").replaceChildren();
     render();
@@ -2359,6 +2671,7 @@
         const saved = await invoke("save_export", {
           name,
           data: Array.from(bytes),
+          language: I18n.locale,
         });
         if (saved) status("已儲存 " + name);
         return;
@@ -2493,27 +2806,33 @@
       glyphs = [0xe1d9, 0xe1d7, 0xe1d7, 0xe1d5, 0xe1d5, 0xe1d3, 0xe1d3, 0xe1d2],
       glyph = String.fromCodePoint(glyphs[index]),
       shortcut = shortcutForDuration(value);
-    b.innerHTML =
+    I18n.html(
+      b,
       "<span class=duration-symbol><span class=music>" +
-      glyph +
-      "</span>" +
-      ([0.75, 1.5, 3].includes(value)
-        ? "<span class=music>&#xE1E7;</span>"
-        : "") +
-      "</span><span>" +
-      text +
-      " 拍</span><kbd>" +
-      shortcut +
-      "</kbd>";
+        glyph +
+        "</span>" +
+        ([0.75, 1.5, 3].includes(value)
+          ? "<span class=music>&#xE1E7;</span>"
+          : "") +
+        "</span><span>" +
+        text +
+        " 拍</span><kbd>" +
+        shortcut +
+        "</kbd>",
+    );
     b.dataset.duration = value;
-    b.setAttribute(
+    I18n.attribute(
+      b,
       "aria-label",
       text + " 拍，" + shortcut + (shortcut === "直接按音鍵" ? "" : " + 音鍵"),
     );
-    b.title =
+    I18n.attribute(
+      b,
+      "title",
       shortcut === "直接按音鍵"
         ? "選取後直接按音鍵或 Tab"
-        : "錄音中按住 " + shortcut + "，再按音鍵或 Tab";
+        : "錄音中按住 " + shortcut + "，再按音鍵或 Tab",
+    );
     b.setAttribute("aria-pressed", String(value === inputDuration));
     b.onclick = () => {
       recordChord = null;
@@ -2584,7 +2903,7 @@
       ],
       i = meters.findIndex((m) => m[0] === meter[0] && m[1] === meter[1]);
     meter = meters[(i + 1) % meters.length];
-    $("meter").textContent = meter.join("/");
+    I18n.text($("meter"), meter.join("/"));
     if (metroOn) resetMetronome();
     render();
   };
@@ -2747,6 +3066,7 @@
   }
   function clearAssessment() {
     if (!practiceRun) return;
+    practiceRun.dispose();
     practiceRun = null;
     practiceVersion = -1;
     $("performanceStatus").hidden = true;
@@ -2771,10 +3091,11 @@
       el.classList.toggle("practice-wrong", r?.status === "wrong");
       el.classList.toggle("practice-holding", r?.status === "holding");
       if (!r && el.dataset.baseLabel)
-        el.setAttribute("aria-label", el.dataset.baseLabel);
+        I18n.attribute(el, "aria-label", el.dataset.baseLabel);
       if (r) {
         el.dataset.assessment = r.status;
-        el.setAttribute(
+        I18n.attribute(
+          el,
           "aria-label",
           (el.dataset.baseLabel || el.getAttribute("aria-label")) +
             "，" +
@@ -2793,7 +3114,7 @@
           "http://www.w3.org/2000/svg",
           "title",
         );
-        t.textContent = r.issues.join("、");
+        I18n.text(t, r.issues.join("、"));
         el.append(t);
       }
     }
@@ -2817,7 +3138,7 @@
         text.setAttribute("x", scoreX(n.sourceStart ?? n.start));
         text.setAttribute("y", !trebleFor(n) && !n.rest ? 195 : 15);
         text.setAttribute("class", "assessment-mark");
-        text.textContent = "×";
+        I18n.text(text, "×");
         marks.append(text);
       }
       for (const m of practiceRun?.mistakes ?? []) {
@@ -2839,14 +3160,16 @@
     }
     if (practiceRun) {
       const summary = practiceRun.summary();
-      $("practiceSummary").textContent =
+      I18n.text(
+        $("practiceSummary"),
         "正確 " +
-        summary.correct +
-        " / " +
-        summary.total +
-        " · 錯誤 " +
-        summary.wrong +
-        (summary.extra ? " · 多按 " + summary.extra : "");
+          summary.correct +
+          " / " +
+          summary.total +
+          " · 錯誤 " +
+          summary.wrong +
+          (summary.extra ? " · 多按 " + summary.extra : ""),
+      );
     }
   }
   function performanceFrame() {
@@ -2870,16 +3193,16 @@
             ),
         ),
       );
-      state.textContent = "預備 " + count;
+      I18n.text(state, "預備 " + count);
       state.dataset.phase = "countin";
       state.dataset.count = count;
-      $("position").textContent = "預備 " + count;
+      I18n.text($("position"), "預備 " + count);
     } else {
-      state.textContent = "演奏中";
+      I18n.text(state, "演奏中");
       state.dataset.phase = "playing";
       delete state.dataset.count;
       practiceRun.advance(raw - (settings.latency / 1000) * practiceRate);
-      $("position").textContent = raw.toFixed(1) + " 拍";
+      I18n.text($("position"), raw.toFixed(1) + " 拍");
     }
     updatePlayhead(raw < practiceStart ? practicePlan.scoreStart : beat);
     drawRoll();
@@ -2894,7 +3217,7 @@
     ) {
       performing = false;
       lockPerformance(false);
-      state.textContent = "演奏完成";
+      I18n.text(state, "演奏完成");
       state.dataset.phase = "finished";
       allOff();
       resetMetronome();
@@ -2948,6 +3271,7 @@
           : n,
       );
     if (!practiceNotes.length) return status("此區間／聲部沒有音符");
+    practiceRun?.dispose();
     practiceRun = new PerformanceEvaluator(practiceNotes, practiceRate, {
       tolerance: settings.tolerance / 1000,
       gradeRelease: settings.gradeRelease,
@@ -2977,20 +3301,23 @@
       const value = +el.dataset.duration,
         text = durationChoices.find((v) => v[0] === value)[1],
         shortcut = shortcutForDuration(value);
-      el.querySelector("kbd").textContent = shortcut;
-      el.setAttribute("aria-label", text + " 拍，" + shortcut);
-      el.title =
+      I18n.text(el.querySelector("kbd"), shortcut);
+      I18n.attribute(el, "aria-label", text + " 拍，" + shortcut);
+      I18n.attribute(
+        el,
+        "title",
         shortcut === "直接按音鍵"
           ? "選取後直接按音鍵或 Tab"
-          : "錄音中按住 " + shortcut + "，再按音鍵或 Tab";
+          : "錄音中按住 " + shortcut + "，再按音鍵或 Tab",
+      );
     }
     const help = $("durationHelp");
     help.replaceChildren();
     for (const [value, text] of durationChoices) {
       const dt = document.createElement("dt"),
         dd = document.createElement("dd");
-      dt.textContent = shortcutForDuration(value);
-      dd.textContent = text + " 拍";
+      I18n.text(dt, shortcutForDuration(value));
+      I18n.text(dd, text + " 拍");
       help.append(dt, dd);
     }
   }
@@ -3002,15 +3329,15 @@
       row.className = "shortcut-row";
       row.dataset.value = value;
       const name = document.createElement("strong");
-      name.textContent = text + " 拍";
+      I18n.text(name, text + " 拍");
       row.append(name);
       const mask = +Object.keys(map).find((k) => map[k] === value);
       for (const [i, name] of ["Ctrl", "Shift", "Alt"].entries()) {
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.bit = 1 << i;
-        button.textContent = name;
-        button.setAttribute("aria-label", text + " 拍 " + name);
+        I18n.text(button, name);
+        I18n.attribute(button, "aria-label", text + " 拍 " + name);
         button.setAttribute("aria-pressed", String(!!(mask & (1 << i))));
         button.onclick = () =>
           button.setAttribute(
@@ -3029,8 +3356,7 @@
         ...row.querySelectorAll('button[aria-pressed="true"]'),
       ].reduce((sum, el) => sum | +el.dataset.bit, 0);
       if (Object.hasOwn(map, mask)) {
-        $("shortcutStatus").textContent =
-          "組合重複，請為每個拍數指定不同組合。";
+        I18n.text($("shortcutStatus"), "組合重複，請為每個拍數指定不同組合。");
         return;
       }
       map[mask] = +row.dataset.value;
@@ -3041,7 +3367,7 @@
     saveSettings();
     refreshShortcutLabels();
     recordUI();
-    $("shortcutStatus").textContent = "已儲存";
+    I18n.text($("shortcutStatus"), "已儲存");
   };
   $("resetShortcuts").onclick = () => {
     settings.durationShortcuts = { ...defaultDurationShortcuts };
@@ -3050,7 +3376,7 @@
     populateShortcutSettings();
     refreshShortcutLabels();
     recordUI();
-    $("shortcutStatus").textContent = "已恢復預設";
+    I18n.text($("shortcutStatus"), "已恢復預設");
   };
   const settingsPanels = ["sound", "keyboard", "practice", "view", "shortcut"];
   for (const name of settingsPanels)
@@ -3130,7 +3456,7 @@
       ["gradeRelease", "gradeRelease", "開啟", "關閉"],
     ]) {
       $(id).setAttribute("aria-pressed", String(settings[key]));
-      $(id).textContent = settings[key] ? on : off;
+      I18n.text($(id), settings[key] ? on : off);
     }
   }
   for (const key of ["showLabels", "showRoll", "showTargets", "gradeRelease"])
@@ -3151,7 +3477,7 @@
     root.replaceChildren();
     for (const [id, p] of Object.entries(PianoAudio.presets)) {
       const button = document.createElement("button");
-      button.textContent = p.name;
+      I18n.userText(button, p.name);
       button.setAttribute("aria-pressed", String(settings.wave === id));
       button.onclick = () => {
         settings.wave = id;
@@ -3189,11 +3515,11 @@
     setInstrumentView("computer");
   };
   presets();
-  PianoAudio.ready.then(
-    (count) =>
-      ($("audioState").textContent = count
-        ? "鋼琴採樣已就緒"
-        : "採樣無法解碼，使用合成音色"),
+  PianoAudio.ready.then((count) =>
+    I18n.text(
+      $("audioState"),
+      count ? "鋼琴採樣已就緒" : "採樣無法解碼，使用合成音色",
+    ),
   );
   $("audition").onclick = () => {
     if (recording || performing || playing)
@@ -3277,6 +3603,7 @@
         throw Error("上下排音域無效");
       stop();
       settings = clean;
+      I18n.setLocale(settings.language);
       inputDuration = settings.durationShortcuts[0];
       for (const el of document.querySelectorAll("#practiceHands button"))
         el.setAttribute(
@@ -3338,14 +3665,14 @@
       $(e.shiftKey ? "redo" : "undo").click();
     }
   });
-  for (const detail of document.querySelectorAll("header details"))
+  for (const detail of document.querySelectorAll("header > details"))
     detail.addEventListener("toggle", () => {
       if (detail.open)
-        for (const other of document.querySelectorAll("header details"))
+        for (const other of document.querySelectorAll("header > details"))
           if (other !== detail) other.open = false;
     });
   document.addEventListener("pointerdown", (e) => {
-    for (const detail of document.querySelectorAll("header details[open]"))
+    for (const detail of document.querySelectorAll("header > details[open]"))
       if (!detail.contains(e.target)) detail.open = false;
   });
   NotationUI.mount({
@@ -3374,13 +3701,13 @@
       meter = data.meter;
       keySignature = data.keySignature;
       repeats = data.repeats;
-      $("meter").textContent = meter.join("/");
+      I18n.text($("meter"), meter.join("/"));
       $("tempo").value = data.bpm;
       recordCursor = Math.min(10000, Math.max(0, +saved.cursor || 0));
       recordUI();
       lastDraft = JSON.stringify({ ...projectData(), cursor: recordCursor });
       restoring = false;
-      $("draftState").textContent = "已還原自動儲存";
+      I18n.text($("draftState"), "已還原自動儲存");
     }
   } catch {
     try {
@@ -3391,8 +3718,7 @@
     } catch {
       draftBlocked = true;
     }
-    $("draftState").textContent =
-      "草稿無法還原，原始資料已保留；請開啟備份專案";
+    I18n.text($("draftState"), "草稿無法還原，原始資料已保留；請開啟備份專案");
     restoring = false;
   }
   window.addEventListener("pagehide", () => {

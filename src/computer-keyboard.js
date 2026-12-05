@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Playable physical-key layout. Key colors follow the resulting MIDI pitch. */
 (() => {
   "use strict";
@@ -16,7 +18,7 @@
       const line = document.createElement("div");
       line.className = "computer-row " + row;
       line.setAttribute("role", "group");
-      line.setAttribute("aria-label", data.name + " 列");
+      I18n.attribute(line, "aria-label", data.name + " 列");
       line.style.width = (data.codes.length / 13.5) * 100 + "%";
       line.style.marginLeft =
         ({ function: 0, number: 0, top: 0.5, home: 0.75, bottom: 1.25 }[row] /
@@ -32,8 +34,8 @@
           button = document.createElement("button"),
           name = document.createElement("span"),
           note = document.createElement("small");
-        name.textContent = KeyboardMapping.text(code);
-        note.textContent = binding ? label(pitch) : "—";
+        I18n.text(name, KeyboardMapping.text(code));
+        I18n.text(note, binding ? label(pitch) : "—");
         button.className =
           "computer-key " +
           (binding
@@ -46,7 +48,8 @@
         button.tabIndex = code === (focused || "KeyZ") ? 0 : -1;
         button.setAttribute("aria-disabled", String(!binding));
         button.setAttribute("aria-pressed", "false");
-        button.setAttribute(
+        I18n.attribute(
+          button,
           "aria-label",
           name.textContent +
             "，" +
@@ -56,7 +59,7 @@
                 (hz ? "，" + hz + " Hz" : "")
               : "未使用"),
         );
-        button.title = button.getAttribute("aria-label");
+        I18n.attribute(button, "title", I18n.source(button, "aria-label"));
         button.append(name, note);
         button.onpointerdown = (event) => {
           event.preventDefault();

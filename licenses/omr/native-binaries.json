@@ -1,0 +1,1813 @@
+[
+  {
+    "file": "jre/bin/java",
+    "sha256": "8261edc44ac1643e7aba9f0df5155b6d81f7977cc8a0374bb7630d838d2a3910",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjli.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/bin/jfr",
+    "sha256": "d55fd445d1e6715526dbf3cecb9b40b2cb9f01feeee3454e8d0141aa4fa2839d",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjli.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/bin/jrunscript",
+    "sha256": "63f5bf6a4feaba6b8584d0b47dcf7c12cb43f217388f0bf8e33a3ded3e5c29cc",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjli.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/bin/jwebserver",
+    "sha256": "f9038d51f1388bf372fddc4727ea2b31a627389f48c7c236c6308f253f149aa5",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjli.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/bin/keytool",
+    "sha256": "c96beecaa89aff3f087f5d329fea2385e0d9d3f4153650d9e5e677a6126b59ce",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjli.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/bin/rmiregistry",
+    "sha256": "7fdaa565dad7b1f8bdca04d4011fb255791af569de1459cc4610bb5118025894",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjli.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/jspawnhelper",
+    "sha256": "e046f87c00dc9cfd8e213717138ee84eb4ed63fb64879a1be77ed45a6e50aed3",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libawt.dylib",
+    "sha256": "6ddd3b710b3d3afb77507a2efbf09e16bbdd4392d6e91e0042899f34be210776",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libawt.dylib",
+      "@rpath/libjvm.dylib",
+      "@rpath/libjava.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "@rpath/libmlib_image.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/JavaRuntimeSupport.framework/Versions/A/JavaRuntimeSupport",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox"
+    ]
+  },
+  {
+    "file": "jre/lib/libawt_lwawt.dylib",
+    "sha256": "6549fe715b8fa42c6a0da8b5fa8dda41b6ff7fbdeda086895c1ba52bda3179d7",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libawt_lwawt.dylib",
+      "@rpath/libawt.dylib",
+      "@rpath/libmlib_image.dylib",
+      "@rpath/libosxapp.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+      "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ExceptionHandling.framework/Versions/A/ExceptionHandling",
+      "/System/Library/Frameworks/JavaRuntimeSupport.framework/Versions/A/JavaRuntimeSupport",
+      "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+      "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+      "@rpath/libjava.dylib",
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libdt_socket.dylib",
+    "sha256": "c7280a277f84900507a7f1a082755a87d843ec53187a0315a21a13808fa7001f",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libdt_socket.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libextnet.dylib",
+    "sha256": "be04028466c05c761b26fda1395b705766acb06cda0148f0b70219b393467f46",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libextnet.dylib",
+      "@rpath/libjava.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libfontmanager.dylib",
+    "sha256": "b8bb621e73af2806a1510028981563b30baf21f0836656d10ddff37dc5e6e44a",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libfontmanager.dylib",
+      "@rpath/libfreetype.dylib",
+      "@rpath/libawt.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "@rpath/libawt_lwawt.dylib",
+      "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/usr/lib/libc++.1.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libfreetype.dylib",
+    "sha256": "292f7533cd393a31cc56a92cdb42576be1dc41e8a4f93cd1fa7087aac594902c",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libfreetype.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libinstrument.dylib",
+    "sha256": "ffec0c03aa8dc9f4371881d6a475c7bac5d08663c63d2c63a6853c757dced954",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libinstrument.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "@rpath/libjli.dylib",
+      "/usr/lib/libiconv.2.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libj2gss.dylib",
+    "sha256": "994574d5b8f344bc3de2f216253c37c6e87698cd4b46a07d2ae92eb561032bbb",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libj2gss.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libj2pcsc.dylib",
+    "sha256": "36ee14c80ec46ecaaa2721a60a9a03a5137472fcd6df23b4083bca37987e1ccb",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libj2pcsc.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libj2pkcs11.dylib",
+    "sha256": "a7fe78c8420c84fbeada9a8fb879972bd8e99f6918482163d8cd474c10b28408",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libj2pkcs11.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjaas.dylib",
+    "sha256": "f134bfa371783be076975765509d4ec87b59700f9a114448b5e7a8f1256e8e44",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjaas.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjava.dylib",
+    "sha256": "3d9afa7a50559ae872b03ef4a574d8c417e5343a9f8a182a7b460dcaa6964f69",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjavajpeg.dylib",
+    "sha256": "3dc8adb13a121181e8783196f9e1c3fa2c44cccff0d787a564c27855a0e3e04e",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjavajpeg.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjawt.dylib",
+    "sha256": "c07e79ef5cd431799e356158fb6da78f985c82a57b4d0fb4c4dd4371c6e42b09",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjawt.dylib",
+      "@rpath/libawt_lwawt.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjdwp.dylib",
+    "sha256": "c8ba74c8ae47b2e7a5066837161ce87518071e16533dfac917e4a63a8c97dc5e",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjdwp.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libiconv.2.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjimage.dylib",
+    "sha256": "40f8ac13448c693542033f6933c85a475d055a192deaa4880e7466f1b34decd0",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjimage.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libc++.1.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjli.dylib",
+    "sha256": "6aad3c9d11050ca06661d2d4aa028edff01983f867ba1e41a4a86e9ee7048eb0",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjli.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjsig.dylib",
+    "sha256": "85e1ef61e7b51b3c21e4c395f3853d166846fcf9d298245e7f32823e2a6c391d",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjsig.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libjsound.dylib",
+    "sha256": "29e06baf97836d93ba5d35411aa77580f866c195bef5c22583c2b220a9b454ff",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjsound.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit",
+      "/System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI",
+      "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/liblcms.dylib",
+    "sha256": "794e80c93c77c211934e37edaf30ee300f3078695259022877aae693929f6bb7",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/liblcms.dylib",
+      "@rpath/libawt.dylib",
+      "@rpath/libjvm.dylib",
+      "@rpath/libjava.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libmanagement.dylib",
+    "sha256": "93a77a43bc6061e18d63684e9e82ee566bd9856eea8331dc73eab6c2ff91fd6b",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libmanagement.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libmanagement_agent.dylib",
+    "sha256": "e696e379d2bec629e2ed2a1c4b0c1b9aeecd5d26d3b2935ac6e2ccdfeaf573ca",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libmanagement_agent.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libmanagement_ext.dylib",
+    "sha256": "4126a9b463e13979c5774beb218ad931576ea219a90ca842669d34a13d4d4c0f",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libmanagement_ext.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libmlib_image.dylib",
+    "sha256": "2e5f009ad8ea5897de8e3050a521d64fcf6db885cdc4d92b00a00d3bfcfec1ae",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libmlib_image.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libnet.dylib",
+    "sha256": "32ce51d246020f7e4b824153a3edf0ff6470bb971d98106e1b4f58abed4cfe2b",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libnet.dylib",
+      "@rpath/libjvm.dylib",
+      "@rpath/libjava.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork"
+    ]
+  },
+  {
+    "file": "jre/lib/libnio.dylib",
+    "sha256": "8abae0b718b55dd9666ea559fd00daf76e4535e87ed8f6f09121147f29078ee2",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libnio.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libnet.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libosx.dylib",
+    "sha256": "ca7563b89fc92092a06158bf4bfe5e3940d8f11b466a47b3dd0069f7b7d8968d",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libosx.dylib",
+      "@rpath/libosxapp.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/System/Library/Frameworks/JavaRuntimeSupport.framework/Versions/A/JavaRuntimeSupport",
+      "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libosxapp.dylib",
+    "sha256": "a3c2762c6bd19d2e40892f2804b07f8bafbd36df46eb0ac594dde70eb0961e05",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libosxapp.dylib",
+      "@rpath/libjava.dylib",
+      "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+      "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/ExceptionHandling.framework/Versions/A/ExceptionHandling",
+      "/System/Library/Frameworks/JavaRuntimeSupport.framework/Versions/A/JavaRuntimeSupport",
+      "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+      "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libosxkrb5.dylib",
+    "sha256": "44bada8902c4465a208383229fb60f1f4bd29b3d0793a947318568d4f285cdc3",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libosxkrb5.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+      "/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libosxsecurity.dylib",
+    "sha256": "721fcf7b22d13aff711452755fc389f918c5ebd63578ecaaca43e6b45641ee64",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libosxsecurity.dylib",
+      "/usr/lib/libobjc.A.dylib",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+    ]
+  },
+  {
+    "file": "jre/lib/libosxui.dylib",
+    "sha256": "b798e9eba77bc9352d5ee8bc6838739b335ba471dec1113f71b8f42106d17d4b",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libosxui.dylib",
+      "@rpath/libawt.dylib",
+      "@rpath/libosxapp.dylib",
+      "@rpath/libawt_lwawt.dylib",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/System/Library/Frameworks/JavaRuntimeSupport.framework/Versions/A/JavaRuntimeSupport",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libprefs.dylib",
+    "sha256": "b3c75158bb2175ceebb7752dbad640d50c112d653edec2991b05fb7270c4069e",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libprefs.dylib",
+      "@rpath/libjvm.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/librmi.dylib",
+    "sha256": "e1ab3d015373e4c1183e1910c49cf8ea50fa0bf4d9f78ec56c0700dc752a7612",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/librmi.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libsplashscreen.dylib",
+    "sha256": "8e5c05af4a3bc4423bdaf798a0887e1c5e48a4c8eaec25d347e2ffd467fb5a25",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libsplashscreen.dylib",
+      "@rpath/libjava.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libiconv.2.dylib",
+      "@rpath/libosxapp.dylib",
+      "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+      "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libsyslookup.dylib",
+    "sha256": "0e087d00f8e29831592434d46a9a8f5d94ce56b0c8520c155cedc4ef39846481",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libsyslookup.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libverify.dylib",
+    "sha256": "90bb0b396ca889aafc6677ce5e3711326bbd74896db5cd6c0b284380ab4d4041",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libverify.dylib",
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/libzip.dylib",
+    "sha256": "1fa2f4d9ec5258f0b90256638e8feeebd311f8a29892980de464d163fa33144f",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libzip.dylib",
+      "@rpath/libjvm.dylib",
+      "@rpath/libjava.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/server/libjsig.dylib",
+    "sha256": "85e1ef61e7b51b3c21e4c395f3853d166846fcf9d298245e7f32823e2a6c391d",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjsig.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "jre/lib/server/libjvm.dylib",
+    "sha256": "c1898da5844fc520a55b882800526dca5e302ed70a291e98cd721ef3c7d67d5c",
+    "license_scope": "Temurin Java 21.0.13.1+2; licenses/omr/java module notices",
+    "dynamic_dependencies": [
+      "@rpath/libjvm.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libc++.1.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libXau.6.dylib",
+    "sha256": "05fc2b5c80a5f0f55cfc17c3828fc31dc1d478ab5e8d75efae629b2ca206bd55",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libXau.6.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libavif.16.4.1.dylib",
+    "sha256": "b62a1b36aa59c9730ef92f35ae4d3a0a05e5ec7f51ab2f029fb2f20fbb28da1d",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libavif.16.4.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libbrotlicommon.1.2.0.dylib",
+    "sha256": "d369dd0a0e78ad5eff11027dd9c147c9f4a92f4ad25e8a6881dbc134f6104dc0",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libbrotlicommon.1.2.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libbrotlidec.1.2.0.dylib",
+    "sha256": "6d3766459b493f8eaa7a11391cfe39ea10b59ee87739c0da12e878c77ee1d0fe",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libbrotlidec.1.2.0.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "@rpath/libbrotlicommon.1.2.0.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libfreetype.6.dylib",
+    "sha256": "d9a7504274dbe55847b24782416375ccdb94371ce8fdcc1c0bb1a8b88982b08e",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libfreetype.6.dylib",
+      "/usr/lib/libbz2.1.0.dylib",
+      "@rpath/libpng16.16.dylib",
+      "@rpath/libz.1.3.1.zlib-ng.dylib",
+      "@rpath/libbrotlidec.1.2.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libharfbuzz.0.dylib",
+    "sha256": "0b779f4933e485a3faef91b3606101d27f43ae659933a27df8ee432beb45b58e",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libharfbuzz.0.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "@rpath/libfreetype.6.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libjpeg.62.4.0.dylib",
+    "sha256": "bd7bd145de5ce73241d7954c6106dbbb24765fb76c281d4fec9217c3d70adde5",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libjpeg.62.4.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/liblcms2.2.dylib",
+    "sha256": "1ab7a5ff7ba2966a696e830e6a228b80bc4d819d0a1491d90c4bc4f318a874af",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/liblcms2.2.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/liblzma.5.dylib",
+    "sha256": "efe60b8225a508fa2042426f5cf180a7a06e66f97f42f25e3b9edf9dac98b002",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/liblzma.5.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libopenjp2.2.5.4.dylib",
+    "sha256": "b96d82ef1d7276b9f7224552fa78c9d0a297cefdc47f81b1b5a170efa3a2c942",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libopenjp2.2.5.4.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libpng16.16.dylib",
+    "sha256": "7e6da2fd8d1e7bcfb13963295ef43dd0253b9db90f544548955435e79d15432e",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libpng16.16.dylib",
+      "@rpath/libz.1.3.1.zlib-ng.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libsharpyuv.0.dylib",
+    "sha256": "e49cd1d0edeaf830cc01d980a29b29cf8b8356f4b66ad209145bc4bb8d79434a",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libsharpyuv.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libtiff.6.dylib",
+    "sha256": "ba1eb1ea77c1399a99f8efbf8b370939ff82b46a58447e84881628c464d97d2b",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libtiff.6.dylib",
+      "@rpath/liblzma.5.dylib",
+      "@rpath/libjpeg.62.4.0.dylib",
+      "@rpath/libz.1.3.1.zlib-ng.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libwebp.7.dylib",
+    "sha256": "f57a08ba274806e68a30d59f649c6d2fbad4cc57b8b80194c8372af32bf836a5",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libwebp.7.dylib",
+      "@rpath/libsharpyuv.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libwebpdemux.2.dylib",
+    "sha256": "7c2edf8951caf8ab0803d0ea1b1678dcaca9d751fe0b2893fdf88baeee311d78",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libwebpdemux.2.dylib",
+      "@rpath/libwebp.7.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libwebpmux.3.dylib",
+    "sha256": "c4ebd4ee304a2354495731e86ef0a385e87d6858b647a541edbe27ce84d21e04",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libwebpmux.3.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "@rpath/libwebp.7.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libxcb.1.1.0.dylib",
+    "sha256": "b2018e2e8bbd1a92d48b519ba135e4298140b5aa9e8f96fad3f3fe237cd37e9f",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libxcb.1.1.0.dylib",
+      "@rpath/libXau.6.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/.dylibs/libz.1.3.1.zlib-ng.dylib",
+    "sha256": "2af2413b0f335baf91338e9d483307ee8f8ea436fdbbb0b67955f7939f758c82",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libz.1.3.1.zlib-ng.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/_avif.cpython-312-darwin.so",
+    "sha256": "77a768ec1448a26f5be21ee7327411e8b3b4facde390a2dd0a266ef8d0185169",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libavif.16.4.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/_imaging.cpython-312-darwin.so",
+    "sha256": "bbc8be88f2dd4f9e63346403c02af4dfa818884bd8bb3d7205db1c4b645498a6",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libtiff.6.dylib",
+      "@rpath/libjpeg.62.4.0.dylib",
+      "@rpath/libopenjp2.2.5.4.dylib",
+      "@rpath/libz.1.3.1.zlib-ng.dylib",
+      "@rpath/libxcb.1.1.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/_imagingcms.cpython-312-darwin.so",
+    "sha256": "b4c67d53ee107a1f213e09f94200902bd3233de807b94397c0e597d06ed84b82",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/liblcms2.2.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/_imagingft.cpython-312-darwin.so",
+    "sha256": "a5951b839203404ceeae55a62005cf137ecd23d8b01ad1e9c0b4eca658fa4347",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libfreetype.6.dylib",
+      "@rpath/libharfbuzz.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/_imagingmath.cpython-312-darwin.so",
+    "sha256": "ccf78b7dacf60796aaada9baf881f87d5e6e60a60a6bd5dc017e3c119459e328",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/_imagingtk.cpython-312-darwin.so",
+    "sha256": "6cf5161970eaeabd6c0c1fd214af015d10fe52bce0c49a123bf89dc6f70c389f",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/PIL/_webp.cpython-312-darwin.so",
+    "sha256": "c1d28cc008d7ed8db26206ece42e85e276de958bafb838965f5268927737b46c",
+    "license_scope": "Pillow MIT-CMU and LICENSE third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libwebp.7.dylib",
+      "@rpath/libwebpmux.3.dylib",
+      "@rpath/libwebpdemux.2.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/Python.framework/Versions/3.12/Python",
+    "sha256": "41c7dbe14268643c422209f49af7f18854fa67fe57f2ffdf10199cd59a876eed",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "@rpath/Python",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_analyzer_wrapper.so",
+    "sha256": "3d8dfcdf4d652a8d91483a392d0caffe5ca0979905a806e83263030e6ba8cd99",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_6_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_litert_compiled_model_wrapper.so",
+    "sha256": "e65cd008ab18ccda5006c301101704f416c8313e37aa5f32db716c366de1a800",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_1_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_litert_converter.so",
+    "sha256": "d495aab92e693aa9a7b81e8afad130e735b0808de349b34b85573be43887c0c7",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_0_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_litert_environment_wrapper.so",
+    "sha256": "db91e4f3c8974061b168a2d52b45d5eea5e15d70a33cc53de67d376b41e1b4f4",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_2_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_litert_interpreter_wrapper.so",
+    "sha256": "778093def0ee2e30f16f35373f4295cd7dbeb1f6df69c5ff905208a2282e7aca",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_7_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_litert_tensor_buffer_wrapper.so",
+    "sha256": "a20b4eefd42710c41afe336431f14a53ea36bb2ad563b56312ef4686f6dbb87e",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_3_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_modify_model_interface.so",
+    "sha256": "58ae507f6984e792a07c702b66df115611e512cafdfda3870eb02045355bcb6e",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_11_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_string_util.so",
+    "sha256": "178624cd3ccb3c4025bc31424dac60da87b6df6da7b053b521507d6d4abb1807",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_10_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_tensorflow_lite_calibration_wrapper.so",
+    "sha256": "86be621ef7d22d2ded412b64066178404317097218e0a0c7587bcc2044d5a74b",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_9_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_tensorflow_lite_metrics_wrapper.so",
+    "sha256": "73ef6a5e370c221e9908ac2abaa738984fd405b6101b137cd8da3d8369cb270a",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_8_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/_pywrap_tfl_calibration.so",
+    "sha256": "fc3616e0e4a44127ccc21a27d1323289d87dfa526b741d979fbee22d8e6e4c34",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_4_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/format_converter_wrapper_pybind11.so",
+    "sha256": "1633cdaea54d3cab3e4b44a38725b4d5211c3f1d2a75c4b2f8c146a4ca1aeb28",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_12_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/libLiteRt.dylib",
+    "sha256": "38f7ebde54ec67d76c3363156a618e8393eef8b5c090526589b1d316e44bf34f",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/libLiteRt.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/usr/lib/libc++.1.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/libLiteRtMetalAccelerator.dylib",
+    "sha256": "f501b57c427827a934fe88b8346db64bd200a97a9331d6e01a16bb24c6f38737",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/libLiteRtMetalAccelerator.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/libpywrap_litert_common.dylib",
+    "sha256": "0dae2735e5b15cb4df1b41ce5e373843b86bfc2d276250c6444fcd8b067126fb",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/libpywrap_litert_common.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ai_edge_litert/pywrap_genai_ops.so",
+    "sha256": "f2f494077e8fcd3c159a2ff850da81553b4d644b9a5f2006c2c2f1d1720d3461",
+    "license_scope": "LiteRT Apache-2.0 and compiled dependency notices; Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "@rpath/lib_pywrap_litert_5_shared_object.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "@rpath/libpywrap_litert_common.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/charset_normalizer/cd.cpython-312-darwin.so",
+    "sha256": "19e01edb1eb6419742576a7c252fc83aabe1420476d5d36de5a9184bb5920a12",
+    "license_scope": "charset-normalizer MIT",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/charset_normalizer/md.cpython-312-darwin.so",
+    "sha256": "ed90b9183dabb8b1edffd09a843d3fde28c081740abf9af161fab40f5c49cba5",
+    "license_scope": "charset-normalizer MIT",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/cv2.cpython-312-darwin.so",
+    "sha256": "8a2eb43271d0621e0b61bb86c1f22ac614bb04f0556a3cfb932d05b91480ecb3",
+    "license_scope": "Minimal OpenCV Apache-2.0 and zlib/carotene notices",
+    "dynamic_dependencies": [
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/google/_upb/_message.abi3.so",
+    "sha256": "9a20086a80be3ab3079a1c79305e071453a53266f0cc43648531841390e01889",
+    "license_scope": "Protocol Buffers BSD-3-Clause",
+    "dynamic_dependencies": [
+      "@rpath/lib_message_binary.so",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/libcrypto.3.dylib",
+    "sha256": "ded612c40983ed318bbc8b49d8a53b01df2eee833f424f06b353a0a14e8380c4",
+    "license_scope": "OpenSSL 3.6.4 Apache-2.0",
+    "dynamic_dependencies": [
+      "@rpath/libcrypto.3.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/libmpdec.4.dylib",
+    "sha256": "6767d6c8f1a20e74c0dd42b2ed5abeb2343c3eedd1b3d41ec14b2ef30c2e942d",
+    "license_scope": "mpdecimal 4.0.1 BSD-2-Clause",
+    "dynamic_dependencies": [
+      "@rpath/libmpdec.4.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/libssl.3.dylib",
+    "sha256": "903c4c68ac4d42cdcb79b1902bcc5e0dfd06d97ea89e9a7144878a95b91543d6",
+    "license_scope": "OpenSSL 3.6.4 Apache-2.0",
+    "dynamic_dependencies": [
+      "@rpath/libssl.3.dylib",
+      "@rpath/libcrypto.3.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/ml_dtypes/_ml_dtypes_ext.cpython-312-darwin.so",
+    "sha256": "3927d009f83e52352e0cd48c6f0a2f998a0045f5624d87d5fd3a6cd872523b2d",
+    "license_scope": "ml_dtypes Apache-2.0 and Eigen MPL-2.0",
+    "dynamic_dependencies": [
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/_core/_multiarray_tests.cpython-312-darwin.so",
+    "sha256": "cca9938cf8e27b9d46817e0fbefb867f44ad930cbbe29c41c5d4e3dcfd398e4b",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/_core/_multiarray_umath.cpython-312-darwin.so",
+    "sha256": "3b08e319b67818d6c02e4bd2445ef1055f895ae3e10575a0aa97abc52428ea67",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/fft/_pocketfft_umath.cpython-312-darwin.so",
+    "sha256": "2eff6ca0d8d91882c55dc6d1810fb5956109d2aeb3bfb4fcee9b920feb380eb1",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/linalg/_umath_linalg.cpython-312-darwin.so",
+    "sha256": "a50e5297c217714d1a85ed37229320e0fc163c6a752f8e4a700a6b3710be5499",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/_bounded_integers.cpython-312-darwin.so",
+    "sha256": "3d8887217e9fdb23a5c372a4bb2956611c5917db940ac94315c74f5f6ffa03fc",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/_common.cpython-312-darwin.so",
+    "sha256": "afa4a5c8891b9d7157856a67b88ee4d7d2c1df4135c064a2606b4278f0e5d1f6",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/_generator.cpython-312-darwin.so",
+    "sha256": "0b5bf716ef10e88597ef365e04d002a85c9b1f89c7570b1e4bfe3102877af874",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/_mt19937.cpython-312-darwin.so",
+    "sha256": "8ea3779c1917cc52c1e811b69fe72dd798a5eb38d259523a3436f822b8b93b9b",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/_pcg64.cpython-312-darwin.so",
+    "sha256": "b0c34a178e1da892e109d8d45b65932c2ee9c7c0cc92bc2c09ccdda9e46d13ce",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/_philox.cpython-312-darwin.so",
+    "sha256": "0d9af90acb4ea4d434ab62788f8967db21036fe5836cb5628df13bf1a345b3ee",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/_sfc64.cpython-312-darwin.so",
+    "sha256": "b6929085b320f65ef2f44c8170cd849f0c48d95984e4917e8fa27e27905e642b",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/bit_generator.cpython-312-darwin.so",
+    "sha256": "aeac49a7ba328f8dd49d78dd215f75434af86debfe5ac458f4eb070a9738d7e0",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/numpy/random/mtrand.cpython-312-darwin.so",
+    "sha256": "c485852ecf55efada2cb764b2c135bf81ea3a37d324eec496432b9efd9ee125f",
+    "license_scope": "NumPy BSD-3-Clause and retained third-party notices; system Accelerate",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/onnxruntime/capi/libonnxruntime.1.23.2.dylib",
+    "sha256": "8fb296c05314c26e7f29390d6ca8929508efb89ac6a71ff0591a16c1d1efd250",
+    "license_scope": "ONNX Runtime MIT and ThirdPartyNotices.txt",
+    "dynamic_dependencies": [
+      "@rpath/libonnxruntime.1.23.2.dylib",
+      "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/usr/lib/libiconv.2.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/onnxruntime/capi/onnxruntime_pybind11_state.so",
+    "sha256": "463919143e62f004944357da9f7fd845475d1208f5e9670d74b41c29233f58ca",
+    "license_scope": "ONNX Runtime MIT and ThirdPartyNotices.txt",
+    "dynamic_dependencies": [
+      "@rpath/onnxruntime_pybind11_state.so",
+      "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/usr/lib/libiconv.2.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/pyclipper/_pyclipper.cpython-312-darwin.so",
+    "sha256": "cf230abf0e274db5667be45a98911e42f97c60e889eda614d3e7d3e95603f343",
+    "license_scope": "pyclipper MIT / Clipper BSL-1.0",
+    "dynamic_dependencies": [
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/pypdfium2_raw/libpdfium.dylib",
+    "sha256": "508d6f36d5c6a441b06dcc675f6eba598840e0cdc1045f7e7e8034f11c7e6a3d",
+    "license_scope": "PDFium BSD and third-party notices",
+    "dynamic_dependencies": [
+      "@rpath/libpdfium.dylib",
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_asyncio.cpython-312-darwin.so",
+    "sha256": "2e81938a9369f4c24e0e3d8049e34dc06a1ec4a71e5e43e96ba1891d8e0cbb8b",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_bisect.cpython-312-darwin.so",
+    "sha256": "ef5732f4514749a4adabeb74df71891a862794579d8ca6d0d2a8847eb3c2e2ac",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_blake2.cpython-312-darwin.so",
+    "sha256": "107357cd6cd0550a897dafbff1f28ea56d88c63ad9c095a64a016dc06b4c9fd1",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_bz2.cpython-312-darwin.so",
+    "sha256": "74d7a175f00e75fb166a0d7f96ed8273296f19b06584964af1e752f91e2543fd",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libbz2.1.0.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_codecs_cn.cpython-312-darwin.so",
+    "sha256": "f8b8c9e3652e91c7e00981808a8b2620e8b93c266aff9a2731ba530018c7f586",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_codecs_hk.cpython-312-darwin.so",
+    "sha256": "23bc812feeaaf826a31d15fec67d407542957353760c2ca6ad45bc75791ea9d2",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_codecs_iso2022.cpython-312-darwin.so",
+    "sha256": "00f12aca8f4f40fd715abf2fe8fb88a082203be044f7b33f8c46758f06858f05",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_codecs_jp.cpython-312-darwin.so",
+    "sha256": "ff3c150b0d5c61fb2a47b03e2d8132b6c489358e9994870f6fbd7a6935cec938",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_codecs_kr.cpython-312-darwin.so",
+    "sha256": "f5415b09dee43259e785e665652678dc5af1d8f87fcc8054a56e8f41f378a1d8",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_codecs_tw.cpython-312-darwin.so",
+    "sha256": "65ad46c81617e2514548e994d6e2af7af5bf5fee26269fb634438f7cc5745374",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_contextvars.cpython-312-darwin.so",
+    "sha256": "8abd90776264dafc24065738dd2e6911090e004955549e8faed577895a24d7ed",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_csv.cpython-312-darwin.so",
+    "sha256": "a9da8461fcf1d1d83f618be9a5002935c9d0a5ac94600b3b7cfe6a241adc4c99",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_ctypes.cpython-312-darwin.so",
+    "sha256": "6bb4361d0a70e38599da0fdb7673163d52f496458d39320f411032a1ae0006f8",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libffi.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_datetime.cpython-312-darwin.so",
+    "sha256": "e12e10b345c55487fb075b50f85742a0524304b97ff51728eabe8b962a530219",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_decimal.cpython-312-darwin.so",
+    "sha256": "7dc5202f135dfea274d67d4269ef7bf2be60d1f9dc0571308de3115b89c941e6",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "@rpath/libmpdec.4.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_elementtree.cpython-312-darwin.so",
+    "sha256": "a543c73178660cdb670788b06157ad84efe91fedee983b0834ffe1fd105ac23f",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_hashlib.cpython-312-darwin.so",
+    "sha256": "9e1ce40b631449351353be4a31b76e89fda73d68eb3a6763097a6e80255de314",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "@rpath/libcrypto.3.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_heapq.cpython-312-darwin.so",
+    "sha256": "09577f31eb3cca8b21ce0e695e1bf657a61a533adfe44fc61775aaf1d2b5f8ec",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_json.cpython-312-darwin.so",
+    "sha256": "56c28c62d4895a35c7b8035bff3c251175ccd96106b1c5ef27a0007d75895048",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_lsprof.cpython-312-darwin.so",
+    "sha256": "a1f1bf87997e6cb07c16da92786b6254e572662cb76ef20100d130051575118b",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_lzma.cpython-312-darwin.so",
+    "sha256": "9f1ebff441c948f344d9cca2df16b6d203d892092a6df98d513cd25da0a0a613",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "@rpath/liblzma.5.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_md5.cpython-312-darwin.so",
+    "sha256": "64bcfca57afec7128afe134639b9374713529427d47462473b636d2f62ae2794",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_multibytecodec.cpython-312-darwin.so",
+    "sha256": "3ffa68df3ea2024786811f760762ed23d37262266849ae21241909b317caf17e",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_multiprocessing.cpython-312-darwin.so",
+    "sha256": "458c9418ecdbc4d4f552d446b08a05aba8c60f9a83ed54bbf52bdcfb149a45a4",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_opcode.cpython-312-darwin.so",
+    "sha256": "bff65100eab760d80664272e869ea1e924f2d91134ea8ed15394bac03dccbe2c",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_pickle.cpython-312-darwin.so",
+    "sha256": "7bb613440139b65376711826e8b14fae86ccbdc811ee184278329dbdf8e1c533",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_posixshmem.cpython-312-darwin.so",
+    "sha256": "ec221570663056943a973ce5d39edd16170039a7df26c048829b8b79fc07220d",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_posixsubprocess.cpython-312-darwin.so",
+    "sha256": "f3a935c6c3446da7cf9fafb15205d4f0bf6b1e178862a4216084cf95b07fb269",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_queue.cpython-312-darwin.so",
+    "sha256": "584d4467dd425c54e2eb233ba486befb50ba2cdcd0e7df96c87e79636a4b93eb",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_random.cpython-312-darwin.so",
+    "sha256": "50fd97a084f8dbc3bee7bd65a2c7863546821070006fe239068ccac1bde2443d",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_scproxy.cpython-312-darwin.so",
+    "sha256": "ae4f44ea132119c77052f684b3330bceaf426b019b6bcb67d43bb27391507c14",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_sha1.cpython-312-darwin.so",
+    "sha256": "88902d62c2defcb0ecf7a5d57c7281190bb9269437bd0ce6f945b64bd99b3fb0",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_sha2.cpython-312-darwin.so",
+    "sha256": "92f645dd71cb86565de2b6d478c16ef7f078ccbc43fc4bae8c64cf957b5d54d0",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_sha3.cpython-312-darwin.so",
+    "sha256": "bc85ef8ce9f85ba4f43d31c6969756fe8921d6fe145280c116ef9765458988c7",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_socket.cpython-312-darwin.so",
+    "sha256": "98b622483107c2d8bd10d0d20610934ecac09edb9c6a5526ced57934a972798b",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_ssl.cpython-312-darwin.so",
+    "sha256": "c8ae5b3a135ddff92df6c680879473070b7e68a4bb40efc02f46194f2ee8500d",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "@rpath/libssl.3.dylib",
+      "@rpath/libcrypto.3.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_statistics.cpython-312-darwin.so",
+    "sha256": "2b79293bc6d60d6420bba8fca4f8243203830eeb0bef4cd7ee4a7a0766681f38",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_struct.cpython-312-darwin.so",
+    "sha256": "3d3e20cebf0eb4aba5b7184031638b9df1806991034dd6dc5703ea7aaa9f3a5f",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/_uuid.cpython-312-darwin.so",
+    "sha256": "d60e6c82b855cf4c618a46f091aba87dc6363648e109283ecd323fb0b5f54261",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/array.cpython-312-darwin.so",
+    "sha256": "63a1f76be53513e6aa8f955fa7e8293198bacdff40991ed227220accfe1a8b8d",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/binascii.cpython-312-darwin.so",
+    "sha256": "8f571a44139ccffb55c5bb2b06774ec6300630c1d43ac6168e409c517b727ed2",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libz.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/cmath.cpython-312-darwin.so",
+    "sha256": "438bfc2059b03279ece220a1e8836911caac8ef50a2ba4daffc4dc14fdba1fbe",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/fcntl.cpython-312-darwin.so",
+    "sha256": "1a3a2abec2f256c8c55298de91fe11e52f809534ca43954b7add0fb1364d5438",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/grp.cpython-312-darwin.so",
+    "sha256": "ee3cec091c40adc21a1a85828cd2fb65dffae38de73aee72965951a80800a3a0",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/math.cpython-312-darwin.so",
+    "sha256": "c2eef49713987caf15e67a828b4ab91f06aff6d955d84a44c5cb56b9d26e4e5a",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/mmap.cpython-312-darwin.so",
+    "sha256": "08c5e7c7b0be0b77ddf9ade0cd8b921bfc127033219344a3404c9142ed595349",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/pyexpat.cpython-312-darwin.so",
+    "sha256": "89737d0ff6a23c1dcd299c951a7b4eeb228638f53de63b8cedb65c2129a25b41",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libexpat.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/resource.cpython-312-darwin.so",
+    "sha256": "630345e4dd6cf957bf198f5c7cd238cc3c19896277286e32aa16063f0bbd1c85",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/select.cpython-312-darwin.so",
+    "sha256": "2dda04d6960625fb2eacacce721721f62c64a3f18367461583221d0da03a5a26",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/syslog.cpython-312-darwin.so",
+    "sha256": "884c61f885486fad014534fe2f8b28f853642e6ae6e0b0e10488e87685471e3e",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/termios.cpython-312-darwin.so",
+    "sha256": "a7413a5acea798ff975e874f5f5c0320235b8da0e7f601d3248fe95390da8915",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/unicodedata.cpython-312-darwin.so",
+    "sha256": "eb1096c1ead8d4fb5debed1e7ab5736049b01b747c2a474fc8119c582572c86b",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/python3.12/lib-dynload/zlib.cpython-312-darwin.so",
+    "sha256": "3ec77ffbcb112c2732e477756f3fba31114aadb1a27fc0805b970e0d1b21b1a7",
+    "license_scope": "Python PSF and retained standard-library notices",
+    "dynamic_dependencies": [
+      "/usr/lib/libz.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/shapely/.dylibs/libgeos.3.14.1.dylib",
+    "sha256": "377acb58447944ed4cc14a142e35e6cf3cf205322fc7a004afd60ff3dd072e82",
+    "license_scope": "Shapely BSD-3-Clause / GEOS LGPL-2.1-or-later",
+    "dynamic_dependencies": [
+      "@rpath/libgeos.3.14.1.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/shapely/.dylibs/libgeos_c.1.20.5.dylib",
+    "sha256": "2041c16de7692f8db55a2c52d62b38e0b35443fb05c1930189e530e7cce5a2fc",
+    "license_scope": "Shapely BSD-3-Clause / GEOS LGPL-2.1-or-later",
+    "dynamic_dependencies": [
+      "@rpath/libgeos_c.1.20.5.dylib",
+      "@rpath/libgeos.3.14.1.dylib",
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/shapely/_geometry_helpers.cpython-312-darwin.so",
+    "sha256": "0c2f5eead9f638af29183c6f0397e3318405356834bc51780b1fd03c36afb9df",
+    "license_scope": "Shapely BSD-3-Clause / GEOS LGPL-2.1-or-later",
+    "dynamic_dependencies": [
+      "@rpath/libgeos_c.1.20.5.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/shapely/_geos.cpython-312-darwin.so",
+    "sha256": "f70b063a2bdbc13aea4c0c90d3dbb9879ea59605b957e502a6bb467923fc4120",
+    "license_scope": "Shapely BSD-3-Clause / GEOS LGPL-2.1-or-later",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/shapely/lib.cpython-312-darwin.so",
+    "sha256": "5f520bf06d7b23af1432a519c3ee71092f0ff131917b98e7932be6799933e537",
+    "license_scope": "Shapely BSD-3-Clause / GEOS LGPL-2.1-or-later",
+    "dynamic_dependencies": [
+      "@rpath/libgeos_c.1.20.5.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/_internal/yaml/_yaml.cpython-312-darwin.so",
+    "sha256": "5ce90ddd46ddc60ebafc5fe51502676d702fc252ab4a81ceb14b374445918e23",
+    "license_scope": "PyYAML/libyaml MIT",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  {
+    "file": "keyano-omr/keyano-omr",
+    "sha256": "2271cf83cd4bb60e18cd1a6b19cedcfbbe4f04431897c4e7e1a31378834a916a",
+    "license_scope": "Keyano AGPL-3.0-or-later; PyInstaller bootloader exception",
+    "dynamic_dependencies": [
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libz.1.dylib"
+    ]
+  }
+]

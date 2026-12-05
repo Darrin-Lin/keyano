@@ -1,0 +1,146 @@
+[
+  {
+    "name": "@spotify/basic-pitch",
+    "version": "1.0.1",
+    "license": "Apache-2.0",
+    "revision": "16d4c6a68e2c070726ba7c26a64c13eab4a434c4",
+    "source": "https://github.com/spotify/basic-pitch-ts/archive/16d4c6a68e2c070726ba7c26a64c13eab4a434c4.tar.gz",
+    "package": "https://registry.npmjs.org/@spotify/basic-pitch/-/basic-pitch-1.0.1.tgz",
+    "integrity": "sha512-SAxiFi9ZnyhGdhWEOS9YVhdunZiKzI3I5zOccZzDzQRr4s00Ii9lphqlPMMfby3iYa7TSupB2g8yuu1kJ6gL+Q=="
+  },
+  {
+    "name": "@tensorflow/tfjs",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs/-/tfjs-3.21.0.tgz",
+    "integrity": "sha512-khcARd3/872llL/oF4ouR40qlT71mylU66PGT8kHP/GJ5YKj44sv8lDRjU7lOVlJK7jsJFWEsNVHI3eMc/GWNQ=="
+  },
+  {
+    "name": "@tensorflow/tfjs-backend-cpu",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs-backend-cpu/-/tfjs-backend-cpu-3.21.0.tgz",
+    "integrity": "sha512-88S21UAdzyK0CsLUrH17GPTD+26E85OP9CqmLZslaWjWUmBkeTQ5Zqyp6iK+gELnLxPx6q7JsNEeFuPv4254lQ=="
+  },
+  {
+    "name": "@tensorflow/tfjs-backend-wasm",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs-backend-wasm/-/tfjs-backend-wasm-3.21.0.tgz",
+    "integrity": "sha512-TVkJWrqukdxvIaQn9jZvtXR+7fmT7sti6NQH5OKVcBmFYIW7I3RiRRE66inVrHjEEvIVTUuW9yo9Ialn31EFIw=="
+  },
+  {
+    "name": "@tensorflow/tfjs-backend-webgl",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs-backend-webgl/-/tfjs-backend-webgl-3.21.0.tgz",
+    "integrity": "sha512-N4zitIAT9IX8B8oe489qM3f3VcESxGZIZvHmVP8varOQakTvTX859aaPo1s8hK1qCy4BjSGbweooZe4U8D4kTQ=="
+  },
+  {
+    "name": "@tensorflow/tfjs-converter",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs-converter/-/tfjs-converter-3.21.0.tgz",
+    "integrity": "sha512-12Y4zVDq3yW+wSjSDpSv4HnpL2sDZrNiGSg8XNiDE4HQBdjdA+a+Q3sZF/8NV9y2yoBhL5L7V4mMLDdbZBd9/Q=="
+  },
+  {
+    "name": "@tensorflow/tfjs-core",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs-core/-/tfjs-core-3.21.0.tgz",
+    "integrity": "sha512-YSfsswOqWfd+M4bXIhT3hwtAb+IV8+ODwIxwdFR/7jTAPZP1wMVnSlpKnXHAN64HFOiP+Tm3HmKusEZ0+09A0w=="
+  },
+  {
+    "name": "@tensorflow/tfjs-data",
+    "version": "3.21.0",
+    "license": "Apache-2.0",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs-data/-/tfjs-data-3.21.0.tgz",
+    "integrity": "sha512-eFLfw2wIcFNxnP2Iv/SnVlihehzKMumk1b5Prcx1ixk/SbkCo5u0Lt7OVOWaEOKVqvB2sT+dJcTjAh6lrCC/QA=="
+  },
+  {
+    "name": "@tensorflow/tfjs-layers",
+    "version": "3.21.0",
+    "license": "Apache-2.0 AND MIT",
+    "revision": "80cf3c1519708b6e80fb8c96a0780bdec6002c8c",
+    "source": "https://github.com/tensorflow/tfjs/archive/80cf3c1519708b6e80fb8c96a0780bdec6002c8c.tar.gz",
+    "package": "https://registry.npmjs.org/@tensorflow/tfjs-layers/-/tfjs-layers-3.21.0.tgz",
+    "integrity": "sha512-CMVXsraakXgnXEnqD9QbtResA7nvV7Jz20pGmjFIodcQkClgmFFhdCG5N+zlVRHEz7VKG2OyfhltZ0dBq/OAhA=="
+  },
+  {
+    "name": "@tonejs/midi",
+    "version": "2.0.28",
+    "license": "MIT",
+    "revision": "6f9f7057d0aa76e471a944a999a5c72004a40dd5",
+    "source": "https://github.com/Tonejs/Midi/archive/6f9f7057d0aa76e471a944a999a5c72004a40dd5.tar.gz",
+    "package": "https://registry.npmjs.org/@tonejs/midi/-/midi-2.0.28.tgz",
+    "integrity": "sha512-RII6YpInPsOZ5t3Si/20QKpNqB1lZ2OCFJSOzJxz38YdY/3zqDr3uaml4JuCWkdixuPqP1/TBnXzhQ39csyoVg=="
+  },
+  {
+    "name": "array-flatten",
+    "version": "3.0.0",
+    "license": "MIT",
+    "revision": "66299a02d2ce6a9b6998be333581a87affbb8631",
+    "source": "https://github.com/blakeembrey/array-flatten/archive/66299a02d2ce6a9b6998be333581a87affbb8631.tar.gz",
+    "package": "https://registry.npmjs.org/array-flatten/-/array-flatten-3.0.0.tgz",
+    "integrity": "sha512-zPMVc3ZYlGLNk4mpK1NzP2wg0ml9t7fUgDsayR5Y5rSzxQilzR9FGu/EH2jQOcKSAeAfWeylyW8juy3OkWRvNA=="
+  },
+  {
+    "name": "fflate",
+    "version": "0.8.3",
+    "license": "MIT",
+    "revision": "dcb3714a6c25db3a2748641019c5277413d09714",
+    "source": "https://github.com/101arrowz/fflate/archive/dcb3714a6c25db3a2748641019c5277413d09714.tar.gz",
+    "package": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz",
+    "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA=="
+  },
+  {
+    "name": "long",
+    "version": "4.0.0",
+    "license": "Apache-2.0",
+    "revision": "941c5c62471168b5d18153755c2a7b38d2560e58",
+    "source": "https://github.com/dcodeIO/long.js/archive/941c5c62471168b5d18153755c2a7b38d2560e58.tar.gz",
+    "package": "https://registry.npmjs.org/long/-/long-4.0.0.tgz",
+    "integrity": "sha512-XsP+KhQif4bjX1kbuSiySJFNAehNxgLb6hPRGJ9QsUr8ajHkuXGdrHmFUTUUXhDwVX2R5bY4JNZEwbUiMhV+MA=="
+  },
+  {
+    "name": "midi-file",
+    "version": "1.2.4",
+    "license": "MIT",
+    "revision": "f97a02956bdf09b2b72b9f900a82393973681f02",
+    "source": "https://github.com/carter-thaxton/midi-file/archive/f97a02956bdf09b2b72b9f900a82393973681f02.tar.gz",
+    "package": "https://registry.npmjs.org/midi-file/-/midi-file-1.2.4.tgz",
+    "integrity": "sha512-B5SnBC6i2bwJIXTY9MElIydJwAmnKx+r5eJ1jknTLetzLflEl0GWveuBB6ACrQpecSRkOB6fhTx1PwXk2BVxnA=="
+  },
+  {
+    "name": "seedrandom",
+    "version": "3.0.5",
+    "license": "MIT",
+    "revision": "4460ad325a0a15273a211e509f03ae0beb99511a",
+    "source": "https://github.com/davidbau/seedrandom/archive/4460ad325a0a15273a211e509f03ae0beb99511a.tar.gz",
+    "package": "https://registry.npmjs.org/seedrandom/-/seedrandom-3.0.5.tgz",
+    "integrity": "sha512-8OwmbklUNzwezjGInmZ+2clQmExQPvomqjL7LFqOYqtmuxRgQYqOD3mHaU+MvZn5FLUeVxVfQjwLZW/n/JFuqg=="
+  },
+  {
+    "name": "pdfjs-dist",
+    "version": "4.10.38",
+    "license": "Apache-2.0",
+    "revision": "f9bea397f817100a186d0ced2aa3d4b85813b637",
+    "source": "https://github.com/mozilla/pdf.js/archive/f9bea397f817100a186d0ced2aa3d4b85813b637.tar.gz",
+    "package": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-4.10.38.tgz",
+    "integrity": "sha512-/Y3fcFrXEAsMjJXeL9J8+ZG9U01LbuWaYypvDW2ycW1jL269L3js3DVBjDJ0Up9Np1uqDXsDrRihHANhZOlwdQ=="
+  }
+]

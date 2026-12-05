@@ -1,7 +1,19 @@
 Keyano
 Copyright (c) 2026 Darrin Lin and contributors.
-Original project code is provided under the MIT License (LICENSE).
+Original project code is licensed under GNU AGPL version 3 or, at your option,
+any later version (AGPL-3.0-or-later). See LICENSE.
+Keyano is distributed WITHOUT ANY WARRANTY; without even the implied warranty
+of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 Third-party material remains under its respective license.
+
+MPL-2.0 dependencies are combined into an AGPL larger work under MPL 2.0
+section 3.3. The covered source files are provided under MPL-2.0 and additionally
+under AGPL-3.0-or-later for this combination, with original notices retained.
+Previous Keyano revisions released under MIT retain their original grants;
+this license change applies to the current revision and subsequent changes.
+
+The Rust/WASM assessment core includes Rust standard-library/toolchain code.
+See licenses/core/NOTICE.txt and the retained upstream copyright/license texts.
 
 Salamander Grand Piano v3: Alexander Holm, CC BY 3.0 Unported.
 15 MP3 samples from Tonejs/audio; files are unmodified. Playback may
@@ -19,11 +31,14 @@ TFJS Layers also includes MIT-licensed Keras-derived portions.
 See src/transcription/NOTICE.txt and licenses/web/ for retained notices,
 including bundled dependencies and WASM support libraries.
 
-PDF.js 4.10.38: Mozilla Foundation and contributors, Apache 2.0.
-PDF font files include Foxit (BSD-3-Clause) and Liberation (OFL-1.1).
 fflate 0.8.3: Copyright (c) 2020 Arjun Barrett, MIT.
 
 Full component inventory, license texts and source links are listed in
-THIRD_PARTY_NOTICES.md. Audiveris and its bundled Java runtime are not
-included in the static website; optional local OMR has separate terms.
+THIRD_PARTY_NOTICES.md. Native App recognition uses score-reader 0.1.9
+(Apache-2.0 code and weights), bundled Temurin Java, Python and their
+separately licensed dependencies. See licenses/omr/NOTICE.md and retained
+module notices. These components are not relicensed as AGPL.
+Audiveris and its JAI/JJ2000 dependencies are not included or invoked.
+Use the Corresponding source link in the app/site for the exact build source.
+The native archive also includes the locked Rust dependencies and build scripts.
 No endorsement by these authors or organizations is implied.

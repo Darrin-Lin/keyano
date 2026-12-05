@@ -1,4 +1,4 @@
-//! Audiveris runs as a separate, unmodified offline program. Only validated
+//! AGPL-3.0-or-later: bounded, offline Score Reader worker and paired loopback bridge. Only validated
 //! document bytes enter an isolated temporary directory; no client-supplied
 //! paths, commands or Java options are accepted.
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -20,19 +20,49 @@ use uuid::Uuid;
 const MAX_FILE: usize = 32_000_000;
 fn engine_error(log: &str) -> String {
     if log.contains("too low interline") || log.contains("resolution is too low") {
-        "琴譜解析度太低，五線譜線距不足；請開啟圖片自動改善，或改用較高解析度原圖（建議 300 DPI）。".into()
+        "琴譜解析度太低，五線譜線距不足；請開啟圖片自動改善，或改用較高解析度原圖（建議 300 DPI）。"
+            .into()
     } else if log.contains("OutOfMemoryError") || log.contains("Java heap space") {
         "辨識記憶體不足，請減少頁數或分批辨識。".into()
-    } else if log.contains("No staff") || log.contains("No staves") {
+    } else if log.contains("No staff")
+        || log.contains("No staves")
+        || log.contains("No recognized notes")
+    {
         "未找到可辨識的五線譜，請使用清晰、端正的印刷琴譜。".into()
     } else {
         "辨識引擎未能完成，請展開失敗原因，或嘗試較清晰的原圖及較少頁數。".into()
     }
 }
 struct Running(std::process::Child);
-impl std::ops::Deref for Running {type Target=std::process::Child;fn deref(&self)->&Self::Target{&self.0}}
-impl std::ops::DerefMut for Running {fn deref_mut(&mut self)->&mut Self::Target{&mut self.0}}
-impl Drop for Running {fn drop(&mut self){let _=self.0.kill();let _=self.0.wait();}}
+impl std::ops::Deref for Running {
+    type Target = std::process::Child;
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+impl std::ops::DerefMut for Running {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.0
+    }
+}
+impl Running {
+    fn stop(&mut self) {
+        if matches!(self.0.try_wait(), Ok(None)) {
+            #[cfg(unix)]
+            unsafe {
+                libc::kill(-(self.0.id() as i32), libc::SIGKILL);
+            }
+            let _ = self.0.kill();
+        }
+        let _ = self.0.wait();
+    }
+}
+impl Drop for Running {
+    fn drop(&mut self) {
+        self.stop();
+    }
+}
+
 #[derive(Clone, Serialize)]
 pub struct ScoreFile {
     pub name: String,
@@ -95,7 +125,7 @@ impl OmrManager {
     ) -> Result<String, String> {
         let ext = validate(name, &data, &pages)?;
         if !self.available() {
-            return Err("找不到隨附的 Audiveris 引擎，請重新建置或使用完整 Keyano App".into());
+            return Err("找不到隨附辨識引擎，請重新建置完整 Keyano App".into());
         }
         pages.sort_unstable();
         pages.dedup();
@@ -134,57 +164,39 @@ impl OmrManager {
                 fs::write(&input, data).map_err(|e| e.to_string())?;
                 let log = folder.join("engine.log");
                 let out = fs::File::create(&log).map_err(|e| e.to_string())?;
-                let tessdata = engine.ancestors().nth(4).unwrap().to_path_buf();
                 let mut cmd = Command::new(engine);
-                cmd.env("TESSDATA_PREFIX", tessdata);
-                cmd.env("JAVA_TOOL_OPTIONS", "-Xmx1500m -Djava.awt.headless=true")
-                    .arg("-batch")
-                    .arg("-transcribe")
-                    .arg("-export")
-                    .arg("-output")
-                    .arg(&folder)
-                    .arg("-sheets");
-                for page in &pages {
-                    cmd.arg(page.to_string());
-                }
-                let mut process = Running(cmd
-                    .arg("--")
+                cmd.current_dir(&folder)
+                    .arg("--input")
                     .arg(&input)
-                    .stdin(Stdio::null())
-                    .stdout(Stdio::from(out.try_clone().map_err(|e| e.to_string())?))
-                    .stderr(Stdio::from(out))
-                    .spawn()
-                    .map_err(|e| format!("無法啟動辨識引擎：{e}"))?);
+                    .arg("--output")
+                    .arg(folder.join("score.musicxml"))
+                    .arg("--pages")
+                    .arg(
+                        pages
+                            .iter()
+                            .map(u32::to_string)
+                            .collect::<Vec<_>>()
+                            .join(","),
+                    );
+                #[cfg(unix)]
+                {
+                    use std::os::unix::process::CommandExt;
+                    cmd.process_group(0);
+                }
+                let mut process = Running(
+                    cmd.stdin(Stdio::null())
+                        .stdout(Stdio::from(out.try_clone().map_err(|e| e.to_string())?))
+                        .stderr(Stdio::from(out))
+                        .spawn()
+                        .map_err(|e| format!("無法啟動辨識引擎：{e}"))?,
+                );
                 let began = Instant::now();
                 let mut latest = 0.;
-                let steps = [
-                    "LOAD",
-                    "BINARY",
-                    "SCALE",
-                    "GRID",
-                    "HEADERS",
-                    "STEM_SEEDS",
-                    "BEAMS",
-                    "LEDGERS",
-                    "HEADS",
-                    "STEMS",
-                    "REDUCTION",
-                    "CUE_BEAMS",
-                    "TEXTS",
-                    "MEASURES",
-                    "CHORDS",
-                    "CURVES",
-                    "SYMBOLS",
-                    "LINKS",
-                    "RHYTHMS",
-                    "PAGE",
-                ];
                 loop {
                     if job.cancel.load(Ordering::Relaxed)
                         || began.elapsed() > Duration::from_secs(600)
                     {
-                        let _ = process.kill();
-                        let _ = process.wait();
+                        process.stop();
                         return Err(if job.cancel.load(Ordering::Relaxed) {
                             "已取消辨識"
                         } else {
@@ -201,25 +213,17 @@ impl OmrManager {
                     }
                     if let Ok(bytes) = fs::read(&log) {
                         if bytes.len() > 12_000_000 {
-                            let _ = process.kill();
-                            let _ = process.wait();
+                            process.stop();
                             return Err("辨識訊息過多，請換一份清楚的琴譜".into());
                         }
                         let log_text = String::from_utf8_lossy(&bytes);
-                        let completed = log_text
+                        latest = log_text
                             .lines()
-                            .filter(|line| {
-                                line.contains("StepMonitoring")
-                                    && line
-                                        .rsplit('|')
-                                        .next()
-                                        .is_some_and(|s| steps.contains(&s.trim()))
-                            })
-                            .count();
-                        latest = f64::max(
-                            latest,
-                            (completed as f64 / (pages.len() * steps.len()) as f64).min(0.96),
-                        );
+                            .filter_map(|line| line.strip_prefix("KEYANO_PROGRESS "))
+                            .filter_map(|s| s.parse::<f64>().ok())
+                            .filter(|v| v.is_finite())
+                            .fold(latest, f64::max)
+                            .clamp(0.0, 0.99);
                     }
                     {
                         let mut s = job.status.lock().unwrap();
@@ -265,10 +269,21 @@ impl OmrManager {
                 Ok(scores)
             })();
             let log = fs::read_to_string(folder.join("engine.log")).unwrap_or_default();
-            let diagnostic = log.lines()
-                .filter(|l| l.contains("WARN") || l.contains("ERROR") || l.contains("Exception") || l.contains("Caused by:"))
-                .rev().take(12).collect::<Vec<_>>().into_iter().rev()
-                .collect::<Vec<_>>().join("\n")
+            let diagnostic = log
+                .lines()
+                .filter(|l| {
+                    l.contains("WARN")
+                        || l.contains("ERROR")
+                        || l.contains("Exception")
+                        || l.contains("Caused by:")
+                })
+                .rev()
+                .take(12)
+                .collect::<Vec<_>>()
+                .into_iter()
+                .rev()
+                .collect::<Vec<_>>()
+                .join("\n")
                 .replace(&folder.to_string_lossy().to_string(), "[暫存目錄]");
             let _ = fs::remove_dir_all(folder);
             let mut s = job.status.lock().unwrap();
@@ -361,7 +376,7 @@ impl OmrManager {
                     }
                     match (method.as_str(), path.as_str()) {
                         ("GET", "/health") => Ok(
-                            serde_json::json!({"available":service.available(),"engine":"Audiveris 5.11.0"}),
+                            serde_json::json!({"available":service.available(),"engine":"score-reader 0.1.9"}),
                         ),
                         ("POST", "/jobs") => {
                             if request.body_length().unwrap_or(MAX_FILE + 1) > MAX_FILE {

@@ -1,13 +1,11 @@
 # Dependencies and build output
 /node_modules/
 /dist/
+/source/
 /build/
 /src-tauri/target/
 /src-tauri/gen/
-
-# Downloaded native OMR engine and OCR data (scripts/setup-omr.py)
-/vendor/omr/Audiveris.app/
-/vendor/omr/*.traineddata
+/crates/*/target/
 
 # Python caches and local environments
 __pycache__/

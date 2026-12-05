@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Review-first OMR: static web connects only to a paired loopback companion;
  * desktop invokes the same Rust engine directly. Nothing applies automatically. */
 (() => {
@@ -51,7 +53,7 @@
         return invoke
           ? {
               available: await invoke("omr_health"),
-              engine: "Audiveris 5.11.0",
+              engine: "score-reader 0.1.9",
             }
           : request("/health");
       },
@@ -94,7 +96,7 @@
       xmlText = "",
       part = "all",
       draft;
-    const message = (t) => ($("scoreMessage").textContent = t);
+    const message = (t) => I18n.text($("scoreMessage"), t);
     const locked = (value) => {
       busy = value;
       for (const id of [
@@ -112,14 +114,15 @@
     async function health() {
       try {
         const h = await api.health();
-        $("scoreConnectionLabel").textContent = h.available
-          ? "本機辨識已連線・" + h.engine
-          : "本機引擎尚未就緒";
+        I18n.text(
+          $("scoreConnectionLabel"),
+          h.available ? "本機辨識已連線・" + h.engine : "本機引擎尚未就緒",
+        );
         if (h.available) $("scoreConnection").open = false;
         else $("scoreConnection").open = true;
         return h.available;
       } catch (e) {
-        $("scoreConnectionLabel").textContent = "設定本機辨識連線";
+        I18n.text($("scoreConnectionLabel"), "設定本機辨識連線");
         $("scoreConnection").open = true;
         message(e.message);
         return false;
@@ -130,8 +133,10 @@
       $("scoreEnableBridge").hidden = false;
       $("scoreConnect").hidden = true;
       $("scoreToken").hidden = true;
-      $("scoreConnectionHelp").textContent =
-        "App 可直接辨識。網頁版需要連線時，啟用後將配對碼貼到同一台電腦的網頁。關閉 App 後連線即失效。";
+      I18n.text(
+        $("scoreConnectionHelp"),
+        "App 可直接辨識。網頁版需要連線時，啟用後將配對碼貼到同一台電腦的網頁。關閉 App 後連線即失效。",
+      );
     }
     $("scoreConnect").onclick = () => {
       api.token = $("scoreToken").value;
@@ -167,6 +172,8 @@
         locked(false);
         message("已取消，原樂譜未變更。");
       }
+      sequence++;
+      $("scoreFile").value = "";
       $("scoreDialog").close();
     };
     $("scoreImport").onclick = () => {
@@ -175,8 +182,7 @@
         .querySelectorAll("header details[open]")
         .forEach((e) => (e.open = false));
       if (!dialog.open) dialog.showModal();
-      if (api.native || api.token) health();
-      else $("scoreConnection").open = true;
+      if (api.token) health();
     };
     $("scoreClose").onclick = close;
     dialog.addEventListener("cancel", (e) => {
@@ -238,8 +244,8 @@
     $("scoreEnhance").onclick = () => {
       const active = $("scoreEnhance").getAttribute("aria-pressed") !== "true";
       $("scoreEnhance").setAttribute("aria-pressed", String(active));
-      $("scoreEnhance").textContent = active ? "自動" : "原圖";
-      $("scorePreparation").textContent = "";
+      I18n.text($("scoreEnhance"), active ? "自動" : "原圖");
+      I18n.text($("scorePreparation"), "");
       draft = null;
       $("scoreApply").disabled = true;
       $("scoreResult").hidden = true;
@@ -257,7 +263,8 @@
         for (const p of [{ id: "all", name: "全部聲部" }, ...parsed.parts]) {
           if (parsed.parts.length === 1 && p.id !== "all") continue;
           const b = document.createElement("button");
-          b.textContent = p.name;
+          if (p.id === "all") I18n.text(b, p.name);
+          else I18n.userText(b, p.name);
           b.setAttribute("aria-pressed", p.id === part);
           b.onclick = () => {
             part = p.id;
@@ -269,15 +276,17 @@
           outside = ns.filter(
             (n) => !KeyboardMapping.isPianoPitch(n.pitch),
           ).length;
-        $("scoreSummary").textContent =
-          `${ns.length} 音・${draft.notes.length - ns.length} 休止・${draft.meter.join("/")}${outside ? "・" + outside + " 音超出琴鍵" : ""}`;
+        I18n.text(
+          $("scoreSummary"),
+          `${ns.length} 音・${draft.notes.length - ns.length} 休止・${draft.meter.join("/")}${outside ? "・" + outside + " 音超出琴鍵" : ""}`,
+        );
         $("scoreWarnings").replaceChildren();
         for (const text of [
           "請對照原譜核對音高、節奏與和弦。",
           ...parsed.warnings,
         ]) {
           const li = document.createElement("li");
-          li.textContent = text;
+          I18n.text(li, text);
           $("scoreWarnings").append(li);
         }
         $("scoreResult").hidden = false;
@@ -314,12 +323,12 @@
       rawScores = [];
       $("scoreResult").hidden = true;
       $("scoreErrorDetails").hidden = true;
-      $("scorePreparation").textContent = "";
+      I18n.text($("scorePreparation"), "");
       $("scoreOriginal").hidden = true;
       $("scoreRange").hidden = true;
       $("scoreMovements").replaceChildren();
       $("scoreMovements").hidden = true;
-      $("scoreName").textContent = file.name;
+      I18n.userText($("scoreName"), file.name);
       locked(true);
       message("讀取琴譜…");
       try {
@@ -343,7 +352,7 @@
           $("scorePage").value = 1;
           $("scoreFrom").value = 1;
           $("scoreTo").value = Math.min(20, source.pages);
-          $("scorePageCount").textContent = "/ " + source.pages;
+          I18n.text($("scorePageCount"), "/ " + source.pages);
           if (await paint())
             message(
               source.pages > 20
@@ -373,7 +382,9 @@
         to - from >= 20
       )
         return message("請選取有效範圍，每次最多 20 頁。");
-      if (!(await health())) return;
+      const beforeConnection = sequence;
+      if (!(await health()) || beforeConnection !== sequence || !dialog.open)
+        return;
       const seq = ++sequence;
       locked(true);
       draft = null;
@@ -382,7 +393,7 @@
       message("準備辨識…");
       try {
         $("scoreErrorDetails").hidden = true;
-        $("scorePreparation").textContent = "";
+        I18n.text($("scorePreparation"), "");
         let input = file;
         if (
           source.kind === "image" &&
@@ -391,10 +402,12 @@
           const prepared = await source.prepare();
           if (seq !== sequence) return;
           input = prepared.file;
-          $("scorePreparation").textContent =
+          I18n.text(
+            $("scorePreparation"),
             prepared.scale > 1
               ? `原圖解析度偏低，已放大 ${prepared.scale.toFixed(1)} 倍供辨識；放大不會補回遺失細節，結果仍需校正。`
-              : "使用原圖辨識；若線譜仍不清楚，請改用高解析度來源。";
+              : "使用原圖辨識；若線譜仍不清楚，請改用高解析度來源。",
+          );
         }
         const result = await api.start(
           input,
@@ -416,8 +429,10 @@
             $("scoreMovements").hidden = rawScores.length < 2;
             rawScores.forEach((s, i) => {
               const b = document.createElement("button");
-              b.textContent =
-                rawScores.length > 1 ? "樂章 " + (i + 1) : "辨識結果";
+              I18n.text(
+                b,
+                rawScores.length > 1 ? "樂章 " + (i + 1) : "辨識結果",
+              );
               b.onclick = () => choose(i);
               $("scoreMovements").append(b);
             });
@@ -425,8 +440,10 @@
             break;
           }
           if (status.state !== "running") {
-            $("scoreDiagnostic").textContent =
-              status.diagnostic || status.message;
+            I18n.userText(
+              $("scoreDiagnostic"),
+              status.diagnostic || status.message,
+            );
             $("scoreErrorDetails").hidden = false;
             $("scoreErrorDetails").open = true;
             throw Error(status.message);
@@ -449,7 +466,9 @@
         $("scoreApply").disabled = true;
         message("頁數已變更，請重新辨識。");
       };
-    $("scoreBpm").oninput = () => preview(false);
+    $("scoreBpm").oninput = () => {
+      if (preview(false)) message("已讀取 MusicXML，請確認聲部。");
+    };
     $("scoreApply").onclick = () => {
       if (!draft || busy) return;
       try {

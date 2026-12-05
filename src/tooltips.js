@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Shared hover/focus help, including dynamically created controls and dialogs.
  * Interaction follows https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/ . */
 (() => {
@@ -37,10 +39,14 @@
     save: "儲存可再次編輯的專案，保留獨立頻率等設定。",
     export: "匯出演奏資料，供其他音樂軟體開啟。",
     exportScore: "匯出 MusicXML，可交由記譜軟體排版與列印。",
-    scoreImport: "匯入 PDF、JPG、PNG 或 MusicXML；圖片辨識需本機引擎。",
+    scoreImport: "匯入 MusicXML／MXL；PDF／圖片由本機 App 辨識後校正。",
     audioImport: "將 MP3 等音訊轉為可編輯音符；辨識結果需校正。",
     placeLeft: "再點白鍵，設定下排按鍵的起點；音域可與上排重疊。",
     placeRight: "再點白鍵，設定上排按鍵的起點；音域可與下排重疊。",
+    rangeBack: "使用 Alt＋←／→ 移動選定排別；步幅及排別可在鍵盤設定調整。",
+    rangeForward: "使用 Alt＋←／→ 移動選定排別；步幅及排別可在鍵盤設定調整。",
+    rangeTarget: "依序選擇下排、上排或上下排；已按住的音保留至放鍵。",
+    rangeShortcutsEnabled: "儲存與召回兩排起點；逐鍵自訂音高與頻率保持原值。",
     openKeyboardSettings:
       "選擇黑白鍵使用哪一列、反向排列，或自訂每個按鍵的音。",
     editKeys: "再點琴鍵，調整該琴鍵的 MIDI 音高或獨立 Hz。",
@@ -83,10 +89,7 @@
     audioApply: "以辨識草稿取代樂譜，再逐音校正；可復原。",
     audioEstimate: "估算建議 BPM；可能為半速或倍速，請聆聽核對。",
     notationSettings: "設定全譜調號、反覆小節與分段結尾；套用可復原。",
-    scorePreviewZoom: "切換原始琴譜的放大預覽。",
-    scoreEnhance: "自動放大線距過小的圖片供辨識；無法補回原圖遺失的細節。",
-    scoreRecognize: "使用本機 Audiveris 辨識所選頁面，可取消。",
-    scoreApply: "以辨識結果取代樂譜，保留後續編輯與復原。",
+    scoreApply: "以匯入結果取代樂譜，保留後續編輯與復原。",
   };
   const titles = new WeakMap();
   const tip = document.createElement("div");
@@ -200,7 +203,7 @@
   const observer = new MutationObserver(() => {
     if (!owner) return;
     takeTitle(owner);
-    tip.textContent = content(owner);
+    I18n.text(tip, content(owner));
     position();
   });
   function hide() {
@@ -211,7 +214,7 @@
     if (owner) {
       removeDescription(owner);
       if (titles.has(owner) && !owner.hasAttribute("title"))
-        owner.setAttribute("title", titles.get(owner));
+        I18n.attribute(owner, "title", titles.get(owner));
     }
     tip.hidden = true;
     owner = null;
@@ -233,7 +236,7 @@
         return hide();
       // An active modal is in the top layer; keep its tooltip inside that layer.
       (el.closest("dialog[open]") || document.body).append(tip);
-      tip.textContent = content(el);
+      I18n.text(tip, content(el));
       if (!tip.textContent) return hide();
       const ids = (el.getAttribute("aria-describedby") || "")
         .split(/\s+/)
@@ -312,4 +315,5 @@
   document.addEventListener("close", hide, true);
   window.addEventListener("resize", hide);
   window.addEventListener("blur", hide);
+  document.addEventListener("keyano:language", hide);
 })();

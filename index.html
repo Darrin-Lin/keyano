@@ -24,8 +24,8 @@
       sizes="180x180"
       href="src/brand/apple-touch-icon.png?v=20261204.9"
     />
-    <link rel="stylesheet" href="src/fonts/font.css?v=20261204.8" />
-    <link rel="stylesheet" href="src/style.css?v=20261204.8" />
+    <link rel="stylesheet" href="src/fonts/font.css?v=20261205.4" />
+    <link rel="stylesheet" href="src/style.css?v=20261205.4" />
   </head>
   <body>
     <header>
@@ -248,6 +248,41 @@
                 上排 低 → 高
               </button>
             </div>
+            <details class="range-shortcut-settings">
+              <summary>音域快捷切換</summary>
+              <div class="setting-row">
+                <span>鍵盤快捷鍵</span
+                ><button id="rangeShortcutsEnabled" aria-pressed="true">
+                  開啟
+                </button>
+              </div>
+              <div
+                class="segments"
+                id="rangeTargets"
+                role="group"
+                aria-label="音域移動排別"
+              >
+                <button data-target="left">下排</button
+                ><button data-target="right">上排</button
+                ><button data-target="both">上下排</button>
+              </div>
+              <div
+                class="segments"
+                id="rangeSteps"
+                role="group"
+                aria-label="音域移動步幅"
+              >
+                <button data-step="1">白鍵</button
+                ><button data-step="12">八度</button>
+              </div>
+              <p class="setting-note">
+                Alt＋←／→ 移動；Shift＋F2／F8／F9 儲存，單按召回。
+              </p>
+              <div id="rangePresets"></div>
+              <p class="setting-note">
+                音鍵優先；已用來彈音的快捷鍵會停用。F11 不提供綁定。
+              </p>
+            </details>
             <div id="keyboardLanes"></div>
             <p class="setting-note">
               選用中的列會互換。逐鍵指定的音高不隨起點或方向變動。
@@ -359,6 +394,34 @@
             aria-labelledby="viewTab"
             hidden
           >
+            <div class="setting-row language-setting">
+              <span>語言</span>
+              <div
+                id="languageChoices"
+                class="segments"
+                role="group"
+                aria-label="選擇介面語言"
+              >
+                <button
+                  type="button"
+                  data-locale="zh-Hant"
+                  aria-pressed="true"
+                  lang="zh-Hant"
+                  data-i18n-ignore
+                >
+                  繁體中文
+                </button>
+                <button
+                  type="button"
+                  data-locale="en"
+                  aria-pressed="false"
+                  lang="en"
+                  data-i18n-ignore
+                >
+                  English
+                </button>
+              </div>
+            </div>
             <div class="setting-row">
               <span>按鈕文字</span
               ><button id="showLabels" aria-pressed="false">隱藏</button>
@@ -434,7 +497,7 @@
           id="scoreImport"
           data-icon="score-file"
           data-caption="琴譜"
-          aria-label="PDF／圖片／MusicXML 琴譜匯入"
+          aria-label="MusicXML／MXL 琴譜匯入"
         >
           琴譜匯入
         </button>
@@ -651,6 +714,25 @@
             </button>
           </div>
           <div
+            id="rangeQuick"
+            class="range-quick"
+            role="group"
+            aria-label="音域快捷切換"
+          >
+            <button id="rangeBack" aria-label="音域往低音移動" title="Alt＋←">
+              ←
+            </button>
+            <button id="rangeTarget" aria-label="切換音域移動排別">⇅</button>
+            <button
+              id="rangeForward"
+              aria-label="音域往高音移動"
+              title="Alt＋→"
+            >
+              →
+            </button>
+            <span id="rangePresetQuick"></span>
+          </div>
+          <div
             class="placement-controls"
             role="group"
             aria-label="直接設定琴鍵音域"
@@ -740,6 +822,11 @@
     </main>
     <footer class="site-footer">
       <span>Keyano</span
+      ><a
+        data-source-download
+        href="source/keyano-source.tar.gz"
+        download="keyano-source.tar.gz"
+        >對應原始碼</a
       ><a href="credits.html" target="_blank" rel="noopener noreferrer"
         >授權與署名</a
       ><a
@@ -880,8 +967,7 @@
         </button>
       </div>
       <p class="muted">
-        PDF／JPG／PNG 以本機 Audiveris 辨識；MusicXML／MXL
-        可直接匯入。印刷五線譜較適合，結果需校正。
+        PDF／圖片由 App 內建引擎辨識；MusicXML／MXL 可直接匯入。結果需校正。
       </p>
       <div class="audio-source">
         <button id="scoreChoose">選擇琴譜</button
@@ -1009,24 +1095,29 @@
         </div>
       </div>
     </dialog>
-    <script src="src/icons.js?v=20261204.8"></script>
-    <script src="src/tooltips.js?v=20261204.8"></script>
-    <script src="src/midi.js?v=20261204.8"></script>
-    <script src="src/practice.js?v=20261204.8"></script>
-    <script src="src/audio/sample-bank.js?v=20261204.8"></script>
-    <script src="src/audio.js?v=20261204.8"></script>
-    <script src="src/notation.js?v=20261204.8"></script>
-    <script src="src/music.js?v=20261204.8"></script>
-    <script src="src/musicxml.js?v=20261204.8"></script>
-    <script src="src/score-io.js?v=20261204.8"></script>
-    <script src="src/score-import.js?v=20261204.8"></script>
-    <script src="src/engraving.js?v=20261204.8"></script>
-    <script src="src/transcribe.js?v=20261204.8"></script>
-    <script src="src/keyboard-mapping.js?v=20261204.8"></script>
-    <script src="src/notation-ui.js?v=20261204.8"></script>
-    <script src="src/transport.js?v=20261204.8"></script>
-    <script src="src/live-notation.js?v=20261204.8"></script>
-    <script src="src/computer-keyboard.js?v=20261204.8"></script>
-    <script src="src/app.js?v=20261204.8"></script>
+    <script src="src/locales/en.js?v=20261205.4"></script>
+    <script src="src/i18n.js?v=20261205.4"></script>
+    <script src="src/icons.js?v=20261205.4"></script>
+    <script src="src/tooltips.js?v=20261205.4"></script>
+    <script src="src/midi.js?v=20261205.4"></script>
+    <script src="src/core/runtime.js?v=20261205.4"></script>
+    <script src="src/practice.js?v=20261205.4"></script>
+    <script src="src/audio/sample-bank.js?v=20261205.4"></script>
+    <script src="src/audio.js?v=20261205.4"></script>
+    <script src="src/notation.js?v=20261205.4"></script>
+    <script src="src/music.js?v=20261205.4"></script>
+    <script src="src/musicxml.js?v=20261205.4"></script>
+    <script src="src/score-io.js?v=20261205.4"></script>
+    <script src="src/score-import.js?v=20261205.4"></script>
+    <script src="src/engraving.js?v=20261205.4"></script>
+    <script src="src/transcribe.js?v=20261205.4"></script>
+    <script src="src/keyboard-mapping.js?v=20261205.4"></script>
+    <script src="src/range-shortcuts.js?v=20261205.4"></script>
+    <script src="src/source-download.js?v=20261205.4"></script>
+    <script src="src/notation-ui.js?v=20261205.4"></script>
+    <script src="src/transport.js?v=20261205.4"></script>
+    <script src="src/live-notation.js?v=20261205.4"></script>
+    <script src="src/computer-keyboard.js?v=20261205.4"></script>
+    <script src="src/app.js?v=20261205.4"></script>
   </body>
 </html>

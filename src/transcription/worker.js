@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Keylight inference adapter. Model and note decoder: Copyright 2022 Spotify AB,
  * Apache-2.0. Window geometry follows Basic Pitch's official inference.ts.
  * Each window is disposed immediately; cancelling terminates this worker. */

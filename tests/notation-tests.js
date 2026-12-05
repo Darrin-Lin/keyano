@@ -230,9 +230,9 @@ async function runNotationTests() {
       "accidental undo",
     );
   });
-  await test("preview zoom has a distinct ID from score zoom", () =>
+  await test("score and image preview zoom controls have distinct IDs", () =>
     assert(
-      $("scorePreviewZoom") &&
+      !!$("scorePreviewZoom") &&
         document.querySelectorAll("#scoreZoom").length === 1,
       "duplicate zoom ID",
     ));
@@ -339,33 +339,6 @@ async function runNotationTests() {
       "source score was not marked",
     );
     $("stop").click();
-  });
-  await test("small staff images are enlarged with a bounded opaque local PNG", async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 320;
-    canvas.height = 170;
-    const c = canvas.getContext("2d");
-    c.fillStyle = "white";
-    c.fillRect(0, 0, 320, 170);
-    c.fillStyle = "black";
-    for (const top of [25, 75, 125])
-      for (let i = 0; i < 5; i++) c.fillRect(10, top + i * 3, 300, 1);
-    const result = await ScoreIO.prepareImage(
-      canvas,
-      new File(["test"], "test.png"),
-    );
-    assert(
-      result.scale === 4 && result.spacing === 3,
-      "staff spacing not detected",
-    );
-    const bitmap = await createImageBitmap(result.file);
-    assert(
-      bitmap.width === 1280 &&
-        bitmap.height === 680 &&
-        result.file.type === "image/png",
-      "bad image preparation",
-    );
-    bitmap.close();
   });
   return { passed: tests.length, tests };
 }

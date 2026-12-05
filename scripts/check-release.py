@@ -11,6 +11,7 @@ import json
 import re
 import subprocess
 import sys
+from source_archive import verify_source
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -60,7 +61,7 @@ for name in tracked:
 if not DIST.is_dir() or DIST.is_symlink():
     fail('Run python3 build.py to create a regular dist directory first.')
 else:
-    roots = {'index.html', 'credits.html', '_headers', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'src', 'licenses'}
+    roots = {'index.html', 'credits.html', '_headers', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'src', 'licenses', 'source'}
     for p in DIST.rglob('*'):
         rel = p.relative_to(DIST)
         if p.is_symlink():
@@ -70,14 +71,16 @@ else:
         if p.is_file():
             if p.stat().st_size > LIMIT:
                 fail(f'Deployment file exceeds 25 MiB: {rel}')
+            if rel.parts[0] == 'source':
+                if rel.as_posix() != 'source/keyano-source.tar.gz': fail(f'Unexpected generated source file: {rel}')
+                continue
             source = ROOT / rel
             if rel.as_posix() not in tracked:
                 fail(f'Deployment contains an untracked source file: {rel}')
             if not source.is_file() or source.read_bytes() != p.read_bytes():
                 fail(f'Deployment differs from source; rebuild: {rel}')
     for name in ('LICENSE', 'NOTICE', 'credits.html', 'src/transcription/runtime.js',
-                 'src/fonts/Bravura-LICENSE.txt', 'src/score/LICENSE_FOXIT.txt',
-                 'src/score/LICENSE_LIBERATION.txt', 'src/audio/LICENSE.txt'):
+                 'src/fonts/Bravura-LICENSE.txt', 'src/score/PDF-LICENSE.txt', 'src/score/ZIP-LICENSE.txt', 'src/audio/LICENSE.txt'):
         if not (DIST / name).is_file():
             fail(f'Missing required release asset: {name}')
     if len([p for p in DIST.rglob('*') if p.is_file()]) > 20000:
@@ -116,8 +119,21 @@ for row in json.loads((ROOT / 'licenses/web-packages.json').read_text()):
             fail(f'Missing bundled package license: {name}')
         elif hashlib.sha256((DIST / name).read_bytes()).hexdigest() != row['licenseSha256'][name]:
             fail(f'Bundled package license digest differs: {name}')
-if 'MIT License' not in (ROOT / 'LICENSE').read_text():
-    fail('Missing root MIT license.')
+for row in json.loads((ROOT / 'licenses/core/sources.json').read_text())['files']:
+    p = DIST / 'licenses/core' / row['file']
+    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256']:
+        fail(f'Rust toolchain license digest differs: {row["file"]}')
+if not (DIST / 'src/core/runtime.js').is_file():
+    fail('Missing Rust/WASM assessment core.')
+try:
+    manifest = verify_source(ROOT, DIST / 'source/keyano-source.tar.gz')
+    for name in manifest['files']:
+        if name not in tracked: fail(f'Source snapshot contains untracked input: {name}')
+except (OSError, ValueError, KeyError) as error:
+    fail(f'Invalid corresponding source: {error}')
+if 'GNU AFFERO GENERAL PUBLIC LICENSE' not in (ROOT / 'LICENSE').read_text():
+    fail('Missing root AGPL license.')
+subprocess.run([sys.executable, str(ROOT / 'scripts/check-licenses.py')], check=True)
 if 'https://github.com/Darrin-Lin/keyano' not in (ROOT / 'index.html').read_text():
     fail('Website is missing its source repository link.')
 

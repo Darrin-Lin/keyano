@@ -1,0 +1,20 @@
+{
+  "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "commit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+  "target": "wasm32-unknown-unknown",
+  "source": "https://github.com/rust-lang/rust/tree/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+  "files": [
+    {
+      "file": "Rust-COPYRIGHT-library.html",
+      "sha256": "626556344c12679d7cab2c1aa2ce80de01937b62c2c88c62f0650a469be18799"
+    },
+    {
+      "file": "Rust-LICENSE-APACHE.txt",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "file": "Rust-LICENSE-MIT.txt",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  ]
+}

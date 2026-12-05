@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Resolve a notated score position to its first occurrence in a repeat route.
  * Runtime clipping keeps the saved score intact, including sustained notes. */
 (() => {

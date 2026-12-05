@@ -1666,6 +1666,34 @@ button[aria-pressed="true"]:focus-visible {
 .direction-controls {
   margin: 8px 0 12px;
 }
+.range-quick,
+#rangePresetQuick {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.range-quick button {
+  min-height: 28px;
+  padding: 3px 6px;
+  font-size: 11px;
+}
+.range-shortcut-settings {
+  margin: 8px 0;
+  font-size: 12px;
+}
+.range-shortcut-settings .segments {
+  margin: 6px 0;
+}
+.range-preset-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px 28px;
+  gap: 4px;
+  margin: 4px 0;
+}
+.range-preset-row > button:first-child {
+  text-align: left;
+}
 .direction-controls button {
   flex: 1;
 }
@@ -2063,4 +2091,34 @@ a.icon-button:hover {
 }
 .credits-page li {
   overflow-wrap: anywhere;
+}
+.language-setting .segments {
+  display: flex;
+  gap: 3px;
+}
+.language-setting button {
+  white-space: nowrap;
+  padding: 5px 8px;
+}
+.credits-language {
+  display: flex;
+  gap: 4px;
+  float: right;
+}
+label.button input[type="file"] {
+  display: none;
+}
+html[lang="en"] .shortcut-panel dd {
+  max-width: 290px;
+}
+html[lang="en"] .settings-tabs .icon-caption {
+  font-size: 10px;
+}
+html[lang="en"] .settings-tabs .icon-button {
+  padding: 5px 4px !important;
+  gap: 3px;
+}
+html[lang="en"] .settings-tabs .ui-icon {
+  width: 13px;
+  height: 13px;
 }

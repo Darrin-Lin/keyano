@@ -10,11 +10,35 @@
   <body class="credits-page">
     <main>
       <a href="index.html">← 回到 Keyano</a>
+      <div
+        class="credits-language segments"
+        role="group"
+        aria-label="選擇介面語言"
+      >
+        <button
+          type="button"
+          data-locale="zh-Hant"
+          lang="zh-Hant"
+          data-i18n-ignore
+          aria-pressed="true"
+        >
+          繁體中文</button
+        ><button
+          type="button"
+          data-locale="en"
+          lang="en"
+          data-i18n-ignore
+          aria-pressed="false"
+        >
+          English
+        </button>
+      </div>
       <h1>授權與署名</h1>
       <p>
         Keyano 自有程式碼 © 2026 Darrin Lin and contributors，採
-        MIT。第三方素材保留各自授權。
+        AGPL-3.0-or-later。第三方素材保留各自授權。
       </p>
+      <p>Keyano 不提供任何擔保；可依 AGPL 再散布及修改，詳見授權條文。</p>
       <dl>
         <dt>鋼琴採樣</dt>
         <dd>
@@ -32,7 +56,7 @@
         <dt>樂譜字型</dt>
         <dd>
           Bravura — Steinberg Media Technologies GmbH，OFL 1.1，Reserved Font
-          Name “Bravura”。PDF 標準字型含 Foxit（BSD）與 Liberation（OFL）。
+          Name “Bravura”。
         </dd>
         <dt>音訊轉譜</dt>
         <dd>
@@ -40,23 +64,25 @@
           3.21.0（Google LLC 與貢獻者），Apache
           2.0；其他隨附依賴授權見下列原文。
         </dd>
-        <dt>PDF 與壓縮檔</dt>
-        <dd>
-          PDF.js 4.10.38（Mozilla Foundation 與貢獻者），Apache 2.0；fflate
-          0.8.3（Arjun Barrett），MIT。
-        </dd>
-        <dt>本機琴譜辨識</dt>
-        <dd>
-          可選的 Audiveris 5.11.0 為 AGPL-3.0-or-later；引擎及其 Java
-          未包含在此網站。<a
-            href="https://github.com/Audiveris/audiveris/tree/5.11.0"
-            >官方原始碼及授權</a
-          >。
-        </dd>
+        <dt>壓縮檔讀取</dt>
+        <dd>fflate 0.8.3（Arjun Barrett），MIT。</dd>
       </dl>
       <h2>授權原文</h2>
       <ul>
-        <li><a href="LICENSE">Keyano — MIT License</a></li>
+        <li><a href="LICENSE">Keyano — AGPL-3.0-or-later</a></li>
+        <li>
+          <a href="licenses/web-source-archives.json"
+            >第三方對應原始碼與固定版本</a
+          >
+        </li>
+        <li>
+          <a
+            data-source-download
+            href="source/keyano-source.tar.gz"
+            download="keyano-source.tar.gz"
+            >對應原始碼</a
+          >
+        </li>
         <li>
           <a href="NOTICE">總署名 NOTICE</a> ·
           <a href="THIRD_PARTY_NOTICES.md">完整第三方清單</a>
@@ -87,9 +113,6 @@
         <li><a href="licenses/web/long-LICENSE">long-LICENSE</a></li>
         <li>
           <a href="licenses/web/midi-file-LICENSE.md">midi-file-LICENSE.md</a>
-        </li>
-        <li>
-          <a href="licenses/web/pdfjs-dist-LICENSE">pdfjs-dist-LICENSE</a>
         </li>
         <li><a href="licenses/web/psimd-LICENSE.txt">psimd-LICENSE.txt</a></li>
         <li>
@@ -127,14 +150,6 @@
             >src/fonts/Bravura-LICENSE.txt</a
           >
         </li>
-        <li>
-          <a href="src/score/LICENSE_FOXIT.txt">src/score/LICENSE_FOXIT.txt</a>
-        </li>
-        <li>
-          <a href="src/score/LICENSE_LIBERATION.txt"
-            >src/score/LICENSE_LIBERATION.txt</a
-          >
-        </li>
         <li><a href="src/audio/LICENSE.txt">src/audio/LICENSE.txt</a></li>
         <li>
           <a href="src/transcription/NOTICE.txt"
@@ -159,11 +174,15 @@
           <a href="licenses/web/libunwind-LICENSE.txt">libunwind-LICENSE.txt</a>
         </li>
       </ul>
+      <p><a href="licenses/omr/NOTICE.md">App score-reader: engine, models and runtime notices</a> · Apache-2.0 / LGPL / GPL with Classpath Exception / PSF</p>
       <p>
         上述作者與組織不代表為 Keyano
         背書。使用者匯入的琴譜與音樂仍屬其各自權利人。
       </p>
       <p><a href="https://github.com/Darrin-Lin/keyano">GitHub 原始碼</a></p>
     </main>
+    <script src="src/locales/en.js?v=20261205.4"></script>
+    <script src="src/i18n.js?v=20261205.4"></script>
+    <script src="src/source-download.js?v=20261205.4"></script>
   </body>
 </html>

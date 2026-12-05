@@ -1,0 +1,57 @@
+[
+  {
+    "file": "geos-3.14.1.tar.bz2",
+    "url": "https://download.osgeo.org/geos/geos-3.14.1.tar.bz2",
+    "sha256": "3c20919cda9a505db07b5216baa980bacdaa0702da715b43f176fb07eff7e716"
+  },
+  {
+    "file": "eigen-33d0937c6bdf5ec999939fb17f2a553183d14a74.tar.gz",
+    "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/33d0937c6bdf5ec999939fb17f2a553183d14a74/eigen-33d0937c6bdf5ec999939fb17f2a553183d14a74.tar.gz",
+    "sha256": "1f4babf536ce8fc2129dbf92ff3be54cd18ffb2171e9eb40edd00f0a045a54fa"
+  },
+  {
+    "file": "LiteRT-4352e261d3f1b3cda00345db5dbd75859d3bf0d3.tar.gz",
+    "url": "https://codeload.github.com/google-ai-edge/LiteRT/tar.gz/4352e261d3f1b3cda00345db5dbd75859d3bf0d3",
+    "sha256": "6e14131b5c8edeec6e8dbacf1b5cb46e2e94bd18d3e78cf995f18c3e103ef3f4"
+  },
+  {
+    "file": "tensorflow-2adc36c677a558b93a454705059baac2b0cdf5a3.tar.gz",
+    "url": "https://codeload.github.com/tensorflow/tensorflow/tar.gz/2adc36c677a558b93a454705059baac2b0cdf5a3",
+    "sha256": "5c2cca217dab243c4850fe0dd753760ef3e890df19e800e4acc611a1dc3539f8"
+  },
+  {
+    "file": "certifi-2026.11.20.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+    "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
+  },
+  {
+    "file": "pyinstaller-6.17.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/01/80/9e0dad9c69a7cfd4b5aaede8c6225d762bab7247a2a6b7651e1995522001/pyinstaller-6.17.0.tar.gz",
+    "sha256": "be372bd911392b88277e510940ac32a5c2a6ce4b8d00a311c78fa443f4f27313"
+  },
+  {
+    "file": "tqdm-4.70.1.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz",
+    "sha256": "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+  },
+  {
+    "file": "opencv-4.11.0.tar.gz",
+    "url": "https://codeload.github.com/opencv/opencv/tar.gz/refs/tags/4.11.0",
+    "sha256": "9a7c11f924eff5f8d8070e297b322ee68b9227e003fd600d4b8122198091665f"
+  },
+  {
+    "file": "ml_dtypes-0.5.4.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/0e/4a/c27b42ed9b1c7d13d9ba8b6905dece787d6259152f2309338aed29b2447b/ml_dtypes-0.5.4.tar.gz",
+    "sha256": "8ab06a50fb9bf9666dd0fe5dfb4676fa2b0ac0f31ecff72a6c3af8e22c063453"
+  },
+  {
+    "file": "shapely-2.2.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/f3/ab/924b6e202f796d270a3041a230151f7908db5ea48c74effe6f8023e9bd05/shapely-2.2.0.tar.gz",
+    "sha256": "e8865e553d874a1ec4a032057ea81fca9def37b188cd8fb550af3b3480b3f88c"
+  },
+  {
+    "file": "pyclipper-1.4.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/f6/21/3c06205bb407e1f79b73b7b4dfb3950bd9537c4f625a68ab5cc41177f5bc/pyclipper-1.4.0.tar.gz",
+    "sha256": "9882bd889f27da78add4dd6f881d25697efc740bf840274e749988d25496c8e1"
+  }
+]

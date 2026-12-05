@@ -6,6 +6,7 @@ if command -v rustup >/dev/null 2>&1; then
   PATH="$task_rust_bin:$PATH"
   export PATH
 fi
+python3 scripts/build-omr.py
 python3 build.py
 case "${1:-}" in
   --debug)

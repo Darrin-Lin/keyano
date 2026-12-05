@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* MusicXML score-partwise -> Keyano's editable quarter-note timeline.
  * Read written order; explicitly warn about features the practice model cannot
  * preserve. XML is parsed as data, never inserted into the document as markup. */

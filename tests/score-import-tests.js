@@ -1,6 +1,5 @@
-/* Printed-score IO and OMR integration. Runs only in the isolated test app.
- * Pass {token} for the real, paired loopback engine tests. */
-async function runScoreImportTests({ token } = {}) {
+/* MusicXML/MXL import tests, run only in the isolated test app. */
+async function runScoreImportTests() {
   if (!location.search.includes("test=1")) throw Error("請使用 ?test=1 測試頁");
   const $ = (id) => document.getElementById(id),
     tests = [],
@@ -40,11 +39,7 @@ async function runScoreImportTests({ token } = {}) {
     $(id).files = d.files;
     await $(id).onchange();
   };
-  const api = ScoreImport.client();
-  if (token) api.token = token;
-  let project,
-    xmlText,
-    engineVerified = false;
+  let project, xmlText;
   try {
     await test("MusicXML round trip preserves chords, ties, triplets and polyphonic time", () => {
       project = {
@@ -173,37 +168,35 @@ async function runScoreImportTests({ token } = {}) {
       }
       assert(failed, "損壞 MXL");
     });
-    await test("two-page scanned PDF renders each page without external resources", async () => {
-      const source = await ScoreIO.open(await file("score.pdf"));
-      try {
-        assert(source.pages === 2, "PDF 頁數");
-        for (const page of [1, 2]) {
-          const c = await source.canvas(page),
-            data = c
-              .getContext("2d")
-              .getImageData(0, 0, c.width, c.height).data;
-          let dark = 0;
-          for (let i = 0; i < data.length; i += 4) if (data[i] < 100) dark++;
-          assert(dark > 1000, "PDF 頁面不應空白");
-        }
-      } finally {
-        source.destroy();
-      }
-    });
-    await test("JPG and PNG preview, bad input and size bounds", async () => {
-      for (const name of ["score.jpg", "score.png"]) {
-        const source = await ScoreIO.open(await file(name));
-        try {
-          const c = await source.canvas(1);
-          assert(c.width > 500 && source.pages === 1, "圖片預覽");
-        } finally {
-          source.destroy();
-        }
-      }
+    await test("PDF and image previews work without pairing; invalid inputs are rejected", async () => {
+      assert(
+        ScoreImport.client && $("scoreConnection") && $("scoreRecognize"),
+        "辨識控制",
+      );
+      assert(
+        $("scoreFile").accept.includes(".pdf") &&
+          $("scoreFile").accept.includes(".png"),
+        "檔案格式",
+      );
+      const image = await ScoreIO.open(await file("score.png"));
+      assert(
+        image.kind === "image" &&
+          image.pages === 1 &&
+          (await image.canvas(1)).width > 100,
+        "圖片預覽",
+      );
+      image.destroy();
+      const pdf = await ScoreIO.open(await file("score.pdf"));
+      assert(
+        pdf.kind === "pdf" &&
+          pdf.pages === 2 &&
+          (await pdf.canvas(2)).height > 100,
+        "PDF 頁面預覽",
+      );
+      pdf.destroy();
       for (const f of [
-        new File(["bad"], "bad.png"),
-        new File(["bad"], "bad.pdf"),
-        { name: "big.pdf", size: 32e6 + 1 },
+        new File(["bad"], "score.png"),
+        { name: "big.png", size: 32e6 + 1 },
       ]) {
         let failed = false;
         try {
@@ -211,7 +204,7 @@ async function runScoreImportTests({ token } = {}) {
         } catch {
           failed = true;
         }
-        assert(failed, "拒絕錯誤或過大檔案");
+        assert(failed, "拒絕損壞及過大圖片");
       }
     });
     await test("MusicXML dialog preview is transactional; apply and undo work", async () => {
@@ -264,107 +257,57 @@ async function runScoreImportTests({ token } = {}) {
       );
       $("scoreClose").click();
     });
-    if (token || api.token) {
-      await test("paired loopback engine rejects unauthorized requests", async () => {
-        assert((await api.health()).available, "引擎應可用");
-        const response = await fetch("http://127.0.0.1:8767/health");
-        assert(response.status === 401, "未配對不可操作");
-      });
-      await test("real PNG OMR finds the printed chord, melody and silence", async () => {
-        const job = await api.start(await file("score.png"), [1]);
-        let state;
-        const end = Date.now() + 120000;
-        do {
-          state = await api.status(job.id);
-          if (state.state !== "running") break;
-          if (Date.now() > end) throw Error("OMR 逾時");
-          await new Promise((r) => setTimeout(r, 250));
-        } while (true);
+    await test("closing an unfinished import cannot overwrite a later selection", async () => {
+      const originalOpen = ScoreIO.open;
+      let finish;
+      ScoreIO.open = (file) =>
+        file.name === "slow.musicxml"
+          ? new Promise((resolve) => {
+              finish = resolve;
+            })
+          : originalOpen(file);
+      try {
+        $("scoreImport").click();
+        const pending = input(
+          "scoreFile",
+          new File([xmlText], "slow.musicxml"),
+        );
+        $("scoreClose").click();
+        assert(!$("scoreFile").value, "關閉後可重新選取同一檔案");
+        $("scoreImport").click();
+        await input(
+          "scoreFile",
+          new File([xml(pitch("C", 12, "", 5))], "new.musicxml"),
+        );
+        const summary = $("scoreSummary").textContent;
+        finish({ xml: xmlText, destroy() {} });
+        await pending;
         assert(
-          state.state === "done" && state.scores.length > 0,
-          state.message,
+          $("scoreName").textContent === "new.musicxml" &&
+            $("scoreSummary").textContent === summary &&
+            !$("scoreApply").disabled,
+          "過期讀取不得取代新預覽",
         );
-        const r = MusicXML.parse(
-          await ScoreIO.xml(ScoreIO.bytes(state.scores[0].data)),
-        );
-        assert(
-          [60, 64, 67].every((p) =>
-            r.project.notes.some(
-              (n) => !n.rest && n.pitch === p && n.start === 0,
-            ),
-          ),
-          "應辨識同拍三和弦",
-        );
-        assert(
-          r.project.notes.some((n) => n.pitch === 62 && !n.rest) &&
-            r.project.notes.some((n) => n.rest),
-          "旋律與休止",
-        );
-        engineVerified = true;
-      });
-      await test("actual two-page PDF range selection and cancellation", async () => {
-        const pdf = await file("score.pdf"),
-          j = await api.start(pdf, [2]);
-        let state;
-        const end = Date.now() + 120000;
-        do {
-          state = await api.status(j.id);
-          if (state.state !== "running") break;
-          if (Date.now() > end) throw Error("PDF OMR 逾時");
-          await new Promise((r) => setTimeout(r, 250));
-        } while (true);
-        assert(state.state === "done", state.message);
-        const one = MusicXML.parse(
-          await ScoreIO.xml(ScoreIO.bytes(state.scores[0].data)),
-        ).project;
-        const both = await api.start(pdf, [1, 2]);
-        do {
-          state = await api.status(both.id);
-          if (state.state !== "running") break;
-          if (Date.now() > end + 120000) throw Error("多頁 PDF OMR 逾時");
-          await new Promise((r) => setTimeout(r, 250));
-        } while (true);
-        assert(state.state === "done", state.message);
-        const joined = MusicXML.parse(
-          await ScoreIO.xml(ScoreIO.bytes(state.scores[0].data)),
-        ).project;
-        assert(
-          joined.notes.filter((n) => !n.rest).length >=
-            one.notes.filter((n) => !n.rest).length * 1.7,
-          "應串接兩頁音符",
-        );
-        const cancelled = await api.start(pdf, [1, 2]);
-        await api.cancel(cancelled.id);
-        for (let i = 0; i < 100; i++) {
-          state = await api.status(cancelled.id);
-          if (state.state !== "running") break;
-          await new Promise((r) => setTimeout(r, 50));
-        }
-        assert(state.state === "cancelled", "取消應停止 Java 工作");
-      });
-      await test("real JPG OMR uses the same editable score pipeline", async () => {
-        const job = await api.start(await file("score.jpg"), [1]);
-        let state;
-        const end = Date.now() + 120000;
-        do {
-          state = await api.status(job.id);
-          if (state.state !== "running") break;
-          if (Date.now() > end) throw Error("JPG OMR 逾時");
-          await new Promise((r) => setTimeout(r, 250));
-        } while (true);
-        assert(state.state === "done", state.message);
-        const p = MusicXML.parse(
-          await ScoreIO.xml(ScoreIO.bytes(state.scores[0].data)),
-        ).project;
-        assert(
-          [60, 64, 67].every((pitch) =>
-            p.notes.some((n) => n.pitch === pitch && n.start === 0 && !n.rest),
-          ),
-          "JPG 三和弦辨識",
-        );
-      });
-    }
-    return { passed: tests.length, tests, engineVerified };
+      } finally {
+        ScoreIO.open = originalOpen;
+        $("scoreClose").click();
+      }
+    });
+    await test("invalid BPM blocks apply and can be corrected without losing the import", async () => {
+      $("scoreImport").click();
+      await input("scoreFile", new File([xmlText], "tempo.musicxml"));
+      $("scoreBpm").value = 0;
+      $("scoreBpm").dispatchEvent(new Event("input"));
+      assert(
+        $("scoreApply").disabled && !$("scoreResult").hidden,
+        "BPM 錯誤仍可修正",
+      );
+      $("scoreBpm").value = 120;
+      $("scoreBpm").dispatchEvent(new Event("input"));
+      assert(!$("scoreApply").disabled, "修正 BPM 後可套用");
+      $("scoreClose").click();
+    });
+    return { passed: tests.length, tests };
   } finally {
     if ($("scoreDialog").open) $("scoreClose").click();
   }

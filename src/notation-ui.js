@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Compact score notation editor. All changes apply as one undoable transaction. */
 (() => {
   "use strict";
@@ -5,7 +7,10 @@
     const dialog = document.createElement("dialog");
     dialog.id = "notationDialog";
     dialog.setAttribute("aria-labelledby", "notationTitle");
-    dialog.innerHTML = `<div class="dialog-head"><h2 id="notationTitle">調號與反覆</h2><button id="notationClose" aria-label="關閉">×</button></div><div class="notation-config"><div class="setting-row"><strong>調號</strong><div id="keyMode" class="segmented"><button data-mode="major">大調</button><button data-mode="minor">小調</button></div></div><div id="keyChoices" class="key-choices"></div><p class="setting-note">變更記譜調號，保留原本音高。</p><div class="setting-row"><strong>反覆小節</strong><button id="repeatAdd">＋ 區段</button></div><div id="repeatRows"></div><p id="notationError" role="alert"></p><button id="notationApply" class="primary">套用</button></div>`;
+    I18n.html(
+      dialog,
+      `<div class="dialog-head"><h2 id="notationTitle">調號與反覆</h2><button id="notationClose" aria-label="關閉">×</button></div><div class="notation-config"><div class="setting-row"><strong>調號</strong><div id="keyMode" class="segmented"><button data-mode="major">大調</button><button data-mode="minor">小調</button></div></div><div id="keyChoices" class="key-choices"></div><p class="setting-note">變更記譜調號，保留原本音高。</p><div class="setting-row"><strong>反覆小節</strong><button id="repeatAdd">＋ 區段</button></div><div id="repeatRows"></div><p id="notationError" role="alert"></p><button id="notationApply" class="primary">套用</button></div>`,
+    );
     document.body.append(dialog);
     const $ = (id) => dialog.querySelector("#" + id);
     let draft, bar;
@@ -16,8 +21,8 @@
       el.max = max;
       el.step = 1;
       el.value = value;
-      el.setAttribute("aria-label", title);
-      el.title = title;
+      I18n.attribute(el, "aria-label", title);
+      I18n.attribute(el, "title", title);
       return el;
     };
     function keys() {
@@ -25,13 +30,16 @@
       for (let fifths = -7; fifths <= 7; fifths++) {
         const b = document.createElement("button"),
           k = { fifths, mode: draft.keySignature.mode };
-        b.textContent = ScoreNotation.keyName(k).replace(/ [大小]調/, "");
-        b.title =
+        I18n.text(b, ScoreNotation.keyName(k).replace(/ [大小]調/, ""));
+        I18n.attribute(
+          b,
+          "title",
           ScoreNotation.keyName(k) +
-          " · " +
-          (fifths === 0
-            ? "無升降號"
-            : Math.abs(fifths) + (fifths > 0 ? " 個升號" : " 個降號"));
+            " · " +
+            (fifths === 0
+              ? "無升降號"
+              : Math.abs(fifths) + (fifths > 0 ? " 個升號" : " 個降號")),
+        );
         b.setAttribute(
           "aria-pressed",
           String(fifths === draft.keySignature.fifths),
@@ -68,10 +76,18 @@
           ),
           times = input(r.times, 2, 8, "總演奏次數"),
           del = document.createElement("button");
-        del.textContent = "×";
-        del.title = "刪除反覆區段";
-        del.setAttribute("aria-label", "刪除反覆區段 " + (i + 1));
-        row.append("第 ", start, " 至 ", end, " 小節 × ", times, del);
+        I18n.text(del, "×");
+        I18n.attribute(del, "title", "刪除反覆區段");
+        I18n.attribute(del, "aria-label", "刪除反覆區段 " + (i + 1));
+        row.append(
+          I18n.t("第 "),
+          start,
+          I18n.t(" 至 "),
+          end,
+          I18n.t(" 小節 × "),
+          times,
+          del,
+        );
         start.onchange = () => (r.start = (+start.value - 1) * bar);
         end.onchange = () => (r.end = +end.value * bar);
         times.onchange = () => (r.times = +times.value);
@@ -81,12 +97,12 @@
         };
         const details = document.createElement("details"),
           summary = document.createElement("summary");
-        summary.textContent = "分段結尾";
+        I18n.text(summary, "分段結尾");
         details.append(summary);
         const endingBox = document.createElement("div"),
           add = document.createElement("button");
-        add.textContent = "＋ 結尾";
-        add.title = "指定第幾次演奏使用此結尾";
+        I18n.text(add, "＋ 結尾");
+        I18n.attribute(add, "title", "指定第幾次演奏使用此結尾");
         const endings = () => {
           endingBox.replaceChildren();
           (r.endings || []).forEach((e, j) => {
@@ -107,18 +123,18 @@
               passes = document.createElement("input"),
               remove = document.createElement("button");
             passes.value = e.passes.join(",");
-            passes.setAttribute("aria-label", "適用演奏次數，以逗號分隔");
-            passes.title = "第幾次演奏，例如 1 或 1,2";
-            remove.textContent = "×";
-            remove.title = "刪除此結尾";
+            I18n.attribute(passes, "aria-label", "適用演奏次數，以逗號分隔");
+            I18n.attribute(passes, "title", "第幾次演奏，例如 1 或 1,2");
+            I18n.text(remove, "×");
+            I18n.attribute(remove, "title", "刪除此結尾");
             box.append(
-              "第 ",
+              I18n.t("第 "),
               a,
-              " 至 ",
+              I18n.t(" 至 "),
               b,
-              " 小節，第 ",
+              I18n.t(" 小節，第 "),
               passes,
-              " 次",
+              I18n.t(" 次"),
               remove,
             );
             a.onchange = () => (e.start = (+a.value - 1) * bar);
@@ -181,13 +197,13 @@
         onApply(p);
         dialog.close();
       } catch (e) {
-        $("notationError").textContent = e.message;
+        I18n.text($("notationError"), e.message);
       }
     };
     document.getElementById("notationSettings").onclick = () => {
       draft = structuredClone(getProject());
       bar = (draft.meter[0] * 4) / draft.meter[1];
-      $("notationError").textContent = "";
+      I18n.text($("notationError"), "");
       keys();
       rows();
       dialog.showModal();

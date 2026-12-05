@@ -1,3 +1,45 @@
+document.querySelector("#rangeTests").onclick = async () => {
+  const result = document.querySelector("#result"),
+    frame = document.querySelector("#app");
+  try {
+    if (!frame.contentWindow.runRangeTests)
+      await new Promise((resolve, reject) => {
+        const script = frame.contentDocument.createElement("script");
+        script.src = "../tests/range-tests.js";
+        script.onload = resolve;
+        script.onerror = reject;
+        frame.contentDocument.head.append(script);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runRangeTests(),
+      null,
+      2,
+    );
+  } catch (error) {
+    result.textContent = error.stack;
+  }
+};
+document.querySelector("#i18nTests").onclick = async () => {
+  const result = document.querySelector("#result"),
+    frame = document.querySelector("#app");
+  try {
+    if (!frame.contentWindow.runI18nTests)
+      await new Promise((resolve, reject) => {
+        const script = frame.contentDocument.createElement("script");
+        script.src = "../tests/i18n-tests.js";
+        script.onload = resolve;
+        script.onerror = reject;
+        frame.contentDocument.head.append(script);
+      });
+    result.textContent = JSON.stringify(
+      await frame.contentWindow.runI18nTests(),
+      null,
+      2,
+    );
+  } catch (error) {
+    result.textContent = error.stack;
+  }
+};
 document.querySelector("#keyboardTests").onclick = async () => {
   const result = document.querySelector("#result"),
     frame = document.querySelector("#app");
@@ -84,7 +126,7 @@ document.querySelector("#scoreTests").onclick = async () => {
   const result = document.querySelector("#result"),
     frame = document.querySelector("#app");
   try {
-    result.textContent = "琴譜測試中…（已配對時含實際辨識）";
+    result.textContent = "MusicXML／MXL 測試中…";
     if (!frame.contentWindow.runScoreImportTests)
       await new Promise((resolve, reject) => {
         const s = frame.contentDocument.createElement("script");

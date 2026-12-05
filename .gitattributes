@@ -13,9 +13,19 @@
 src/audio/sample-bank.js linguist-generated=true
 src/fonts/font.css linguist-generated=true
 src/transcription/runtime.js linguist-generated=true
-src/score/pdf.js linguist-generated=true
+src/core/runtime.js linguist-generated=true
 src/score/zip.js linguist-generated=true
 
 # Preserve the upstream license verbatim, including its original spacing.
-src/score/LICENSE_LIBERATION.txt -whitespace
 licenses/web/* -text -whitespace
+LICENSE -whitespace
+licenses/rust/** -text -whitespace
+licenses/legacy/* -text -whitespace
+
+src/score/pdf.js linguist-generated=true
+licenses/omr/** -text -whitespace
+src/score/standard_fonts/** -whitespace
+
+# Preserve generated Rust copyright and upstream notice separator lines.
+licenses/core/** -text -whitespace
+licenses/omr/** conflict-marker-size=256

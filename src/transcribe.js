@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Local audio transcription UI and musical-time conversion. The model runtime
  * is loaded only when analyzing, and runs in a disposable background worker. */
 (() => {
@@ -249,7 +251,7 @@
       duration = 0;
     let filterDirty = false;
     const message = (text) => {
-      $("audioMessage").textContent = text;
+      I18n.text($("audioMessage"), text);
     };
     const setBusy = (value) => {
       busy = value;
@@ -307,7 +309,7 @@
       player.hidden = true;
       if (url) URL.revokeObjectURL(url);
       url = null;
-      $("audioName").textContent = file.name;
+      I18n.userText($("audioName"), file.name);
       message("解碼音訊…");
       setBusy(true);
       $("audioProgress").removeAttribute("value");
@@ -324,7 +326,7 @@
           Math.floor(Math.min(300, buffer.duration) * 1000) / 1000;
         $("audioBpm").value = getBpm();
         $("audioRangeSection").open = true;
-        $("audioRangeSummary").textContent = "分析範圍";
+        I18n.text($("audioRangeSummary"), "分析範圍");
         message(`音訊 ${buffer.duration.toFixed(1)} 秒。選取範圍後開始辨識。`);
       } catch (e) {
         if (job === token) message(e.message);
@@ -339,7 +341,7 @@
       draft = null;
       if (filterDirty) {
         $("audioApply").disabled = true;
-        $("audioSummary").textContent = "辨識調整已變更，請重新篩選。";
+        I18n.text($("audioSummary"), "辨識調整已變更，請重新篩選。");
         return;
       }
       try {
@@ -355,8 +357,10 @@
         const outside = musical.filter(
           (n) => !KeyboardMapping.isPianoPitch(n.pitch),
         ).length;
-        $("audioSummary").textContent =
-          `${musical.length} 音・${rests} 休止${outside ? `・${outside} 音超出 88 鍵音域` : ""}・待校正`;
+        I18n.text(
+          $("audioSummary"),
+          `${musical.length} 音・${rests} 休止${outside ? `・${outside} 音超出 88 鍵音域` : ""}・待校正`,
+        );
         const end = Math.max(
           1,
           ...draft.notes.map((n) => n.start + n.duration),
@@ -376,12 +380,13 @@
           r.setAttribute("height", Math.max(1.5, 70 / (high - low + 1)));
           svg.append(r);
         }
-        svg.setAttribute(
+        I18n.attribute(
+          svg,
           "aria-label",
           `轉譜時間預覽，${musical.length} 個音，${end.toFixed(1)} 拍`,
         );
       } catch (e) {
-        $("audioSummary").textContent = e.message;
+        I18n.text($("audioSummary"), e.message);
         $("audioPreview").replaceChildren();
       }
       $("audioApply").disabled = !draft || busy;
@@ -423,8 +428,10 @@
         filterDirty = false;
         $("audioAdjust").hidden = false;
         $("audioRangeSection").open = false;
-        $("audioRangeSummary").textContent =
-          `分析範圍・${(+$("audioStart").value).toFixed(1)}～${(+$("audioStart").value + duration).toFixed(1)} 秒`;
+        I18n.text(
+          $("audioRangeSummary"),
+          `分析範圍・${(+$("audioStart").value).toFixed(1)}～${(+$("audioStart").value + duration).toFixed(1)} 秒`,
+        );
         message(
           raw.length
             ? "辨識完成，請核對 BPM 與音符。"
@@ -466,8 +473,10 @@
       } else message("拍點不夠明確，請手動輸入 BPM。");
     };
     $("audioThreshold").oninput = () => {
-      $("audioThresholdValue").textContent = (+$("audioThreshold")
-        .value).toFixed(2);
+      I18n.text(
+        $("audioThresholdValue"),
+        (+$("audioThreshold").value).toFixed(2),
+      );
       filterDirty = true;
       preview();
     };

@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* An optional, separate grand staff for held manual input. It never writes notes. */
 (() => {
   "use strict";
@@ -16,7 +18,7 @@
     const add = (tag, attrs, text) => {
       const el = document.createElementNS(ns, tag);
       for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-      if (text !== undefined) el.textContent = text;
+      if (text !== undefined) I18n.text(el, text);
       svg.append(el);
       return el;
     };
@@ -128,8 +130,9 @@
         ScoreNotation.writtenName(n.w) +
         (n.hz ? " · " + Math.round(n.hz * 100) / 100 + " Hz" : ""),
     );
-    output.textContent = names.join("、") || "按下音鍵預覽";
-    svg.setAttribute(
+    I18n.text(output, names.join("、") || "按下音鍵預覽");
+    I18n.attribute(
+      svg,
       "aria-label",
       names.length
         ? "目前按音：" + names.join("、")

@@ -1,0 +1,126 @@
+{
+  "upstream": "https://github.com/Luckolite/Sheet-Music-Recognition",
+  "revision": "9e7c93b181e66e9eef24d78a5fb823340e00d03e",
+  "scope": "Bundled macOS ARM64 recognition worker; App resources only, not web assets",
+  "code_license": "Apache-2.0",
+  "weights": {
+    "music_sheets_v4_float16.tflite": {
+      "sha256": "92ab7c34c27cb704d95f0cde247b3611d1563fdf1c114b9f9817abb18a7b6a93",
+      "bytes": 3907460,
+      "license": "Apache-2.0"
+    },
+    "paper_field_v1.onnx": {
+      "sha256": "dc27aec9f1d29cc423510277992523991fbbb568770a3acf73875107476ab460",
+      "bytes": 103810,
+      "license": "Apache-2.0"
+    }
+  },
+  "platform": "Apple Silicon macOS",
+  "local_modification": "runtime.py: enable pinned LiteRT CPU backend on macOS ARM64 instead of TensorFlow; modified-file notice retained",
+  "redistribution_obligations": [
+    "Retain Apache LICENSE, NOTICE and modified-file notice",
+    "Retain OFL notices for recognition glyphs and fonts",
+    "Audit exact frozen native/Python binaries, not only Python package metadata",
+    "For LGPL native libraries, provide matching source/build information and replacement/relinking ability",
+    "Retain matching Java runtime and Python runtime licenses and source access"
+  ],
+  "local_tests": {
+    "demo": {
+      "pitches_after_merging_ties": [
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        77,
+        79
+      ],
+      "expected_pitches": [
+        67,
+        69,
+        71,
+        72,
+        74,
+        76,
+        77,
+        79
+      ],
+      "pitch_multiset_matches": true,
+      "chord_members": 0,
+      "rest_events": 0
+    },
+    "piano": {
+      "pitches_after_merging_ties": [
+        60,
+        64,
+        67,
+        62,
+        72,
+        48
+      ],
+      "expected_pitches": [
+        48,
+        60,
+        62,
+        64,
+        67,
+        72
+      ],
+      "pitch_multiset_matches": true,
+      "chord_members": 2,
+      "rest_events": 4
+    }
+  },
+  "minimum_macos": "14.0",
+  "jre": {
+    "name": "Temurin 21.0.13.1+2",
+    "binary_sha256": "848feb1906c7de79de4f8391636042193fbd46eff86e26299506c4656f62c260",
+    "source_sha256": "427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c",
+    "license": "GPL-2.0 WITH Classpath-exception-2.0 plus module notices"
+  },
+  "ocr_models": [
+    {
+      "file": "PP-OCRv6_det_small.onnx",
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "license": "Apache-2.0",
+      "provenance": "PaddleOCR models converted by RapidOCR; https://github.com/RapidAI/RapidOCR"
+    },
+    {
+      "file": "PP-OCRv6_rec_small.onnx",
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "license": "Apache-2.0",
+      "provenance": "PaddleOCR models converted by RapidOCR; https://github.com/RapidAI/RapidOCR"
+    },
+    {
+      "file": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "license": "Apache-2.0",
+      "provenance": "PaddleOCR models converted by RapidOCR; https://github.com/RapidAI/RapidOCR"
+    }
+  ],
+  "frozen_tests": {
+    "png": {
+      "notes": 6,
+      "chord": true
+    },
+    "jpg": {
+      "notes": 6,
+      "chord": true
+    },
+    "pdf": {
+      "pages": 2,
+      "notes": 12,
+      "chord": true,
+      "grand_staff_alignment": false
+    },
+    "cancel": true,
+    "unauthenticated_requests_rejected": true,
+    "review_apply_undo": true
+  },
+  "limitations": [
+    "Experimental OMR, not a general accuracy benchmark",
+    "Grand-staff pairing can fail, shifting simultaneous staves to sequential measures",
+    "All output requires manual comparison and correction"
+  ]
+}

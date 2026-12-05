@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Offline instruments. Samples are decoded before the first user gesture; no network calls. */
 (() => {
   "use strict";

@@ -1,0 +1,20 @@
+{
+  "scope": "Historical audit: Audiveris 5.11.0, integration and recognition removed from Keyano",
+  "findings": [
+    {
+      "file": "jai-core-1.1.3.jar",
+      "sha256": "8b696cf067533545f44c2f68339e24ab1a2669153ed2081aa5be8749f4d592bf",
+      "status": "excluded",
+      "reason": "Upstream build.gradle explicitly retrieves non-free JAI",
+      "source": "https://github.com/Audiveris/audiveris/blob/5.11.0/app/build.gradle"
+    },
+    {
+      "file": "jai-imageio-jpeg2000-1.4.0.jar",
+      "sha256": "07fb6e3a3040122b846c5e52520033175c3251e2ec8830df82f87cb21f388bb1",
+      "status": "excluded",
+      "reason": "Upstream identifies the JPEG 2000 module license as non-GPL-compatible; bundled JJ2000 terms restrict use to standard-conforming products",
+      "source": "https://github.com/jai-imageio/jai-imageio-core"
+    }
+  ],
+  "action": "Remove the Audiveris integration, setup downloader, OCR assets and local bridge. Keyano only imports user-provided MusicXML/MXL; no recognition engine is invoked or redistributed."
+}

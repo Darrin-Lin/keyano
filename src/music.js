@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Shared musical values, project validation and a polyphonic MusicXML writer. */
 (() => {
   "use strict";

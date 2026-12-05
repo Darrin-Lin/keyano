@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (c) 2026 Darrin Lin and contributors. See LICENSE. */
 /* Local SVG icons. Button names stay available to assistive technology and tooltips. */
 (() => {
   "use strict";
@@ -65,24 +67,24 @@
   }
   function set(el, name, label) {
     if (!el) return;
-    const caption = el.dataset.caption;
+    const caption = I18n.source(el, "data-caption");
     for (const node of [...el.childNodes])
       if (!(node.nodeType === 1 && node.tagName === "INPUT")) node.remove();
     el.insertAdjacentHTML("afterbegin", svg(name));
     if (caption) {
       const span = document.createElement("span");
       span.className = "icon-caption";
-      span.textContent = caption;
+      I18n.text(span, caption);
       el.append(span);
     }
     el.dataset.icon = name;
     el.classList.add("icon-button");
-    el.setAttribute("aria-label", label);
-    el.title = label;
+    I18n.attribute(el, "aria-label", label);
+    I18n.attribute(el, "title", label);
   }
   function init(root = document) {
     for (const el of root.querySelectorAll("[data-icon]")) {
-      const label = el.getAttribute("aria-label") || el.textContent.trim();
+      const label = I18n.source(el, "aria-label") || el.textContent.trim();
       set(el, el.dataset.icon, label);
       if (el.tagName === "LABEL") {
         el.tabIndex = 0;
